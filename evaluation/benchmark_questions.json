@@ -1,0 +1,64 @@
+[
+  {
+    "id": "Q1",
+    "category": "Single-hop Fact",
+    "is_multihop": false,
+    "question": "What was the initial disbursement amount paid to vendor OPEX-704, which financial institution originated it, and what General Ledger code was used?",
+    "expected_entities": [
+      "Meridian Clearing Hub",
+      "OPEX-704",
+      "GL-9901",
+      "48,500,000"
+    ]
+  },
+  {
+    "id": "Q2",
+    "category": "Multi-hop Entity Resolution (owl:sameAs)",
+    "is_multihop": true,
+    "question": "Starting strictly from vendor account OPEX-704, resolve any split-ledger alias sharing the same tax identification number and trace all downstream offshore shell recipient companies.",
+    "expected_entities": [
+      "ADV-912",
+      "Aegis Holdings Ltd.",
+      "Valkyrie Advisory Group",
+      "Baltic Star Capital"
+    ]
+  },
+  {
+    "id": "Q3",
+    "category": "Multi-hop Taxonomy (rdfs:subClassOf)",
+    "is_multihop": true,
+    "question": "List all Meridian Clearing Hub downstream recipient shell companies that are registered in a HighRiskJurisdiction, along with their ISO country codes.",
+    "expected_entities": [
+      "VGB",
+      "CYP",
+      "LVA",
+      "Aegis Holdings Ltd.",
+      "Valkyrie Advisory Group",
+      "Baltic Star Capital"
+    ]
+  },
+  {
+    "id": "Q4",
+    "category": "6-hop Insider Collusion Attribution",
+    "is_multihop": true,
+    "question": "Trace across vendor exemptions, offshore shell routing, and ontology parent classes to identify which internal employee exempted AML compliance rules linked to HighRiskJurisdiction exposure benefiting Volkova Private Trust and its Ultimate Beneficial Owner.",
+    "expected_entities": [
+      "Victor Chen",
+      "ADM_VCHEN",
+      "HighRiskJurisdiction",
+      "Elena Volkova"
+    ]
+  },
+  {
+    "id": "Q5",
+    "category": "Global Pattern Aggregation",
+    "is_multihop": true,
+    "question": "Across the entire database, how many parallel money laundering networks use the dual-account split-ledger disguise typology (two vendor accounts sharing an identical tax ID), and who are all the Ultimate Beneficial Owner masterminds?",
+    "expected_entities": [
+      "3",
+      "Elena Volkova",
+      "Marcus Vance",
+      "Soren Lindqvist"
+    ]
+  }
+]
