@@ -1,0 +1,210 @@
+@prefix : <http://argus.blackbox.org/ontology/aml#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix fibo-be: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://argus.blackbox.org/ontology/aml> a owl:Ontology ;
+    rdfs:label "PROJECT BLACKBOX Anti-Money Laundering (AML) Domain Ontology"@en ;
+    rdfs:comment "Formal OWL 2 DL ontology for cross-border money laundering investigation, split-ledger entity resolution (owl:hasKey), offshore secrecy haven subsumption inference, and ultimate beneficial ownership (UBO) tracing. Designed for Protégé and HermiT reasoner verification."@en ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:title "PROJECT BLACKBOX AML Ontology"@en ;
+    dcterms:creator "ARGUS Investigation OS Team"@en .
+
+#################################################################
+#    External Standard Alignments (Schema.org & FIBO)
+#################################################################
+
+schema:Organization a owl:Class ;
+    rdfs:label "Organization (Schema.org)"@en ;
+    rdfs:comment "External alignment class representing an organization from Schema.org."@en .
+
+schema:Person a owl:Class ;
+    rdfs:label "Person (Schema.org)"@en ;
+    rdfs:comment "External alignment class representing a natural person from Schema.org."@en .
+
+schema:Country a owl:Class ;
+    rdfs:label "Country (Schema.org)"@en ;
+    rdfs:comment "External alignment class representing a sovereign country or jurisdiction from Schema.org."@en .
+
+fibo-be:LegalEntity a owl:Class ;
+    rdfs:label "Legal Entity (FIBO)"@en ;
+    rdfs:comment "External alignment class from EDM Council FIBO representing a legally recognized entity capable of entering into contracts and holding financial accounts."@en .
+
+#################################################################
+#    Classes (Core AML Domain Hierarchy)
+#################################################################
+
+:FinancialEntity a owl:Class ;
+    rdfs:subClassOf schema:Organization ,
+                    fibo-be:LegalEntity ;
+    owl:disjointWith :InternalAccount ;
+    rdfs:label "Financial Entity"@en ;
+    rdfs:comment "Base class for financial institutions, clearing hubs, vendor accounts, offshore shell companies, and beneficiary trusts participating in cross-border fund flows. Disjoint with InternalAccount (Rule 3)."@en .
+
+:VendorEntity a owl:Class ;
+    rdfs:subClassOf :FinancialEntity ;
+    owl:hasKey ( :hasTaxId ) ;
+    rdfs:label "Vendor Entity"@en ;
+    rdfs:comment "External vendor ledger account registered in corporate accounting systems. Equipped with owl:hasKey (:hasTaxId) (Rule 1) so that two accounts sharing an identical tax identification number are inferred to be owl:sameAs by HermiT."@en .
+
+:ShellCompany a owl:Class ;
+    rdfs:subClassOf :FinancialEntity ;
+    rdfs:label "Shell Company"@en ;
+    rdfs:comment "Corporate vehicle with no active business operations, frequently incorporated in offshore jurisdictions to layer illicit funds."@en .
+
+:BeneficiaryTrust a owl:Class ;
+    rdfs:subClassOf :FinancialEntity ;
+    rdfs:label "Beneficiary Trust"@en ;
+    rdfs:comment "Private fiduciary trust aggregating layered fund flows on behalf of an Ultimate Beneficial Owner (UBO)."@en .
+
+:InternalAccount a owl:Class ;
+    rdfs:subClassOf schema:Person ;
+    rdfs:label "Internal Account"@en ;
+    rdfs:comment "Internal employee or compliance administrator account within a financial institution, tracked to detect insider compliance rule exemptions."@en .
+
+:Jurisdiction a owl:Class ;
+    rdfs:subClassOf schema:Country ;
+    rdfs:label "Jurisdiction"@en ;
+    rdfs:comment "Sovereign state, territory, or regulatory jurisdiction where financial entities are incorporated or operate."@en .
+
+:HighRiskJurisdiction a owl:Class ;
+    rdfs:subClassOf :Jurisdiction ;
+    rdfs:label "High-Risk Jurisdiction"@en ;
+    rdfs:comment "Jurisdiction flagged by FATF or financial intelligence units for strategic AML/CFT deficiencies or heightened money laundering risk."@en .
+
+:OffshoreSecrecyHaven a owl:Class ;
+    rdfs:subClassOf :HighRiskJurisdiction ;
+    rdfs:label "Offshore Secrecy Haven"@en ;
+    rdfs:comment "Offshore financial center characterized by corporate opacity and beneficial ownership secrecy. Subclass of HighRiskJurisdiction (Rule 2)."@en .
+
+:HighRiskShellEntity a owl:Class ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :ShellCompany
+            [
+                a owl:Restriction ;
+                owl:onProperty :registeredIn ;
+                owl:someValuesFrom :HighRiskJurisdiction
+            ]
+        )
+    ] ;
+    rdfs:label "High-Risk Shell Entity"@en ;
+    rdfs:comment "Defined class (Rule 2): Any ShellCompany registered in at least one HighRiskJurisdiction (including any OffshoreSecrecyHaven via subclass subsumption)."@en .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+:paidTo a owl:ObjectProperty ;
+    rdfs:domain :FinancialEntity ;
+    rdfs:range :VendorEntity ;
+    rdfs:label "paid to"@en ;
+    rdfs:comment "Direct disbursement from a source financial entity or clearing hub to a registered vendor ledger account."@en .
+
+:routedTo a owl:ObjectProperty ;
+    rdfs:domain :FinancialEntity ;
+    rdfs:range :FinancialEntity ;
+    rdfs:label "routed to"@en ;
+    rdfs:comment "Layered transfer or aggregation of funds across vendor entities, offshore shell companies, and beneficiary trusts."@en .
+
+:registeredIn a owl:ObjectProperty ;
+    rdfs:domain :FinancialEntity ;
+    rdfs:range :Jurisdiction ;
+    rdfs:label "registered in"@en ;
+    rdfs:comment "Links a financial entity or shell company to its jurisdiction of incorporation."@en .
+
+:exemptedRule a owl:ObjectProperty ;
+    rdfs:domain :InternalAccount ;
+    rdfs:range :VendorEntity ;
+    rdfs:label "exempted rule"@en ;
+    rdfs:comment "Indicates that an internal compliance or audit account applied a whitelist override or AML rule exemption to a vendor account."@en .
+
+:beneficialOwnerOf a owl:ObjectProperty ;
+    owl:inverseOf :hasBeneficialOwner ;
+    rdfs:domain schema:Person ;
+    rdfs:range :FinancialEntity ;
+    rdfs:label "beneficial owner of"@en ;
+    rdfs:comment "Links a natural person (Ultimate Beneficial Owner) to a trust or corporate entity they ultimately control. Inverse of hasBeneficialOwner (Rule 4)."@en .
+
+:hasBeneficialOwner a owl:ObjectProperty ;
+    owl:inverseOf :beneficialOwnerOf ;
+    rdfs:domain :FinancialEntity ;
+    rdfs:range schema:Person ;
+    rdfs:label "has beneficial owner"@en ;
+    rdfs:comment "Links a trust or corporate entity to its Ultimate Beneficial Owner (UBO). Automatically inferred from beneficialOwnerOf via owl:inverseOf (Rule 4)."@en .
+
+#################################################################
+#    Data Properties
+#################################################################
+
+:hasTaxId a owl:DatatypeProperty ;
+    rdfs:domain :FinancialEntity ;
+    rdfs:range xsd:string ;
+    rdfs:label "has tax ID"@en ;
+    rdfs:comment "Taxpayer identification number used as the formal owl:hasKey for VendorEntity disambiguation."@en .
+
+:amountUSD a owl:DatatypeProperty ;
+    rdfs:domain :FinancialEntity ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "amount USD"@en ;
+    rdfs:comment "Total monetary volume or routed assets denominated in United States Dollars (USD)."@en .
+
+:betweennessScore a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:float ;
+    rdfs:label "betweenness centrality score"@en ;
+    rdfs:comment "Normalized NetworkX betweenness centrality score in [0.0, 1.0] quantifying structural bottleneck importance."@en .
+
+#################################################################
+#    Verification Individuals (Chain A — PROJECT BLACKBOX)
+#################################################################
+
+:CYP a owl:NamedIndividual ,
+       :OffshoreSecrecyHaven ;
+    rdfs:label "Cyprus (CYP)"@en ;
+    rdfs:comment "ISO 3166-1 alpha-3 jurisdiction instance asserted as OffshoreSecrecyHaven; inferred as HighRiskJurisdiction."@en .
+
+:MeridianClearingHub a owl:NamedIndividual ,
+                       :FinancialEntity ;
+    rdfs:label "Meridian Clearing Hub"@en ;
+    :amountUSD "48500000.00"^^xsd:decimal ;
+    :paidTo :OPEX-704 .
+
+:OPEX-704 a owl:NamedIndividual ,
+            :VendorEntity ;
+    rdfs:label "Apex Cloud Infra (OPEX-704)"@en ;
+    :hasTaxId "CY-884120"^^xsd:string .
+
+:ADV-912 a owl:NamedIndividual ,
+           :VendorEntity ;
+    rdfs:label "Apex Eurasia Advisory (ADV-912)"@en ;
+    :hasTaxId "CY-884120"^^xsd:string ;
+    :routedTo :ValkyrieAdvisoryGroup .
+
+:ValkyrieAdvisoryGroup a owl:NamedIndividual ,
+                         :ShellCompany ;
+    rdfs:label "Valkyrie Advisory Group"@en ;
+    :amountUSD "16000000.00"^^xsd:decimal ;
+    :registeredIn :CYP ;
+    :routedTo :VolkovaPrivateTrust .
+
+:VolkovaPrivateTrust a owl:NamedIndividual ,
+                       :BeneficiaryTrust ;
+    rdfs:label "Volkova Private Trust"@en ;
+    :amountUSD "48500000.00"^^xsd:decimal .
+
+:ElenaVolkova a owl:NamedIndividual ,
+                schema:Person ;
+    rdfs:label "Elena Volkova"@en ;
+    :beneficialOwnerOf :VolkovaPrivateTrust .
+
+:VictorChen a owl:NamedIndividual ,
+              :InternalAccount ;
+    rdfs:label "Victor Chen (ADM_VCHEN)"@en ;
+    :exemptedRule :OPEX-704 ,
+                  :ADV-912 .

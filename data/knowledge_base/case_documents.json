@@ -1,0 +1,98 @@
+[
+  {
+    "doc_id": "CLUE_01_GL_DISBURSEMENT",
+    "source_type": "clue_card",
+    "title": "General Ledger Anomaly Disbursement Voucher (GL-9901)",
+    "content": "Forensic Audit Extract — Command Center Evidence Card 1. On 2024-09-14, Meridian Clearing Hub (FIN_MERIDIAN) executed an anomalous outbound disbursement of $48,500,000 USD classified under operational infrastructure expenses. The payment was remitted directly to vendor account Apex Cloud Infra (OPEX-704) under General Ledger reference code GL-9901. Automated transaction tracing terminated at OPEX-704 because no outbound wire transfers were recorded under the OPEX-704 account identifier."
+  },
+  {
+    "doc_id": "CLUE_02_TAX_REGISTRY_NOTE",
+    "source_type": "clue_card",
+    "title": "Vendor Tax Registry Sticky Note (Shared Tax ID CY-884120)",
+    "content": "Forensic Audit Extract — Vendor Registry Evidence Card 2. Handwritten compliance desk note recovered during physical inspection: Vendor account Apex Cloud Infra (OPEX-704, ledger code GL-9901) and advisory vendor account Apex Eurasia Advisory (ADV-912, voucher code VOUCHER-GL-9901) are registered under the exact same Cyprus corporate tax identification number CY-884120. Despite appearing in different expense ledgers, both vendor accounts represent the same legal tax entity."
+  },
+  {
+    "doc_id": "CLUE_03_FATF_TAXONOMY",
+    "source_type": "clue_card",
+    "title": "FATF Jurisdiction Risk Classification Brief",
+    "content": "Forensic Audit Extract — Regulatory Taxonomy Evidence Card 3. Under the ARGUS AML semantic classification standard aligned with FATF Recommendation 19, the British Virgin Islands (ISO code VGB), Cyprus (ISO code CYP), and Latvia (ISO code LVA) are formally categorized as instances of OffshoreSecrecyHaven. In the compliance ontology hierarchy, OffshoreSecrecyHaven is defined as a direct subclass of HighRiskJurisdiction, meaning any shell entity domiciled in VGB, CYP, or LVA inherits HighRiskJurisdiction exposure."
+  },
+  {
+    "doc_id": "CLUE_04_OFFSHORE_MEMO",
+    "source_type": "clue_card",
+    "title": "Offshore Shell Layering & Beneficiary Trust Memorandum",
+    "content": "Forensic Audit Extract — Offshore Flow Evidence Card 4. Correspondent banking intelligence reveals that Apex Eurasia Advisory (ADV-912) partitioned $48,500,000 USD across three offshore shell companies in Layer 1: $18,500,000 USD routed to Aegis Holdings Ltd. (SHELL_AEGIS, registered in British Virgin Islands, VGB), $16,000,000 USD routed to Valkyrie Advisory Group (SHELL_VALKYRIE, registered in Cyprus, CYP), and $14,000,000 USD routed to Baltic Star Capital (SHELL_BALTIC_STAR, registered in Latvia, LVA). In Layer 2, all three shell companies reconverged the entire $48,500,000 USD into Volkova Private Trust (TRUST_VOLKOVA), whose Ultimate Beneficial Owner is natural person Elena Volkova (PER_VOLKOVA)."
+  },
+  {
+    "doc_id": "CLUE_05_SHREDDED_WHITELIST",
+    "source_type": "clue_card",
+    "title": "Reconstructed Shredder Memo — Compliance Whitelist Override",
+    "content": "Forensic Audit Extract — Internal Audit Evidence Card 5. Reconstructed document fragments from the Compliance Audit shredder bin reveal an unauthorized late-night whitelist override. On 2024-09-13 at 22:14:00 UTC and 22:16:30 UTC—less than 24 hours before the $48,500,000 USD Meridian disbursement—Compliance Audit administrator Victor Chen (internal account ADM_VCHEN) manually invoked rule exemption RULE-AML-404 on both Apex Cloud Infra (OPEX-704) and Apex Eurasia Advisory (ADV-912), suppressing automated AML velocity alerts."
+  },
+  {
+    "doc_id": "CLUE_06_FATF_SUMMARY",
+    "source_type": "clue_card",
+    "title": "Investigator Quick-Reference: FATF Red Flag Summary",
+    "content": "Forensic Audit Extract — Compliance Reference Card 6. Three primary FATF AML red flags govern Project Blackbox investigations: Indicator R-14.1 covers dual-account split-ledger disguise detected via shared tax identification numbers; Indicator R-14.2 covers multi-jurisdiction shell layering through OffshoreSecrecyHaven jurisdictions (VGB, CYP, LVA) subsumed under HighRiskJurisdiction into private beneficiary trusts; Indicator R-14.3 covers privileged insider compliance overrides such as unauthorized RULE-AML-404 whitelist exemptions."
+  },
+  {
+    "doc_id": "CHAIN_B_DEPT_TREASURY",
+    "source_type": "departmental_ledger",
+    "title": "Q4 Treasury Outbound Wire Summary — Sovereign Fund Desk",
+    "content": "Internal Treasury Ledger Fragment (Nordic Desk, Ref: TR-2024-1002). On 2024-10-02, Nordic Sovereign Capital (FIN_NORDIC) authorized an outbound USD wire transfer totaling $31,000,000 USD to external technology contractor Nordic Core Systems (vendor account IT-409) for enterprise infrastructure licensing. No subsequent wire transfers were initiated from account IT-409 within domestic clearing logs."
+  },
+  {
+    "doc_id": "CHAIN_B_DEPT_IT_PROCUREMENT",
+    "source_type": "vendor_registry",
+    "title": "IT Procurement Onboarding Record — Vendor IT-409",
+    "content": "Enterprise Procurement Filing (IT Systems Division). Approved vendor profile for Nordic Core Systems (account code IT-409). Service category: Core Cloud & Network Infrastructure. Submitted corporate tax identification number on W-8BEN-E certificate: VG-551092. Billing contact listed as offshore corporate service agent."
+  },
+  {
+    "doc_id": "CHAIN_B_DEPT_MARKETING",
+    "source_type": "vendor_registry",
+    "title": "Global Marketing Vendor Master Extract — Vendor MKT-815",
+    "content": "Corporate Marketing Operations Directory (Brand Partnerships Unit). Vendor profile for Nordic Brand Partners (account code MKT-815). Service category: International Media & Brand Strategy. Corporate tax identification number recorded during onboarding: VG-551092. Account flagged as dormant for domestic invoices but active on international correspondent rails."
+  },
+  {
+    "doc_id": "CHAIN_B_OFFSHORE_CLEARING",
+    "source_type": "correspondent_wire",
+    "title": "Correspondent Banking Clearing Notice — BVI Inbound Settlement",
+    "content": "SWIFT MT103 Clearing Extract (Caribbean Offshore Corridor). Settlement confirmation indicating that Nordic Brand Partners (MKT-815) routed $31,000,000 USD in Layer 1 cross-border funds to Valkyrie Nordics Ltd. (SHELL_VALKYRIE_NORDICS), a shell company incorporated in the British Virgin Islands (jurisdiction code VGB)."
+  },
+  {
+    "doc_id": "CHAIN_B_UBO_REGISTRY",
+    "source_type": "corporate_registry",
+    "title": "BVI Confidential Beneficial Ownership Disclosure — Valkyrie Nordics",
+    "content": "Financial Intelligence Unit (FIU) Corporate Registry Leak. Statutory beneficial ownership schedule for Valkyrie Nordics Ltd. (SHELL_VALKYRIE_NORDICS, domiciled in VGB) identifies Marcus Vance (PER_VANCE) as the sole Ultimate Beneficial Owner holding 100% controlling equity and signatory authority."
+  },
+  {
+    "doc_id": "CHAIN_C_DEPT_TREASURY",
+    "source_type": "departmental_ledger",
+    "title": "Q4 Infrastructure Fund Disbursement Log — Helios Desk",
+    "content": "Treasury Operations Statement (Infrastructure Capital Desk, Ref: TR-2024-1018). On 2024-10-18, Helios Infrastructure Fund (FIN_HELIOS) disbursed $27,400,000 USD to regional shipping supplier Baltic Freight Solutions (vendor account LOG-202) for maritime logistics contracts. Domestic audit trails show no further outbound movement from LOG-202."
+  },
+  {
+    "doc_id": "CHAIN_C_DEPT_LOGISTICS",
+    "source_type": "vendor_registry",
+    "title": "Supply Chain & Logistics Vendor Tax Filing — Vendor LOG-202",
+    "content": "Logistics Procurement Compliance Archive. Registered supplier profile for Baltic Freight Solutions (account code LOG-202). Contract scope: Baltic corridor freight forwarding. Verified corporate tax identification number submitted for VAT and cross-border withholding: LV-903418."
+  },
+  {
+    "doc_id": "CHAIN_C_DEPT_CONSULTING",
+    "source_type": "vendor_registry",
+    "title": "Engineering & Structural Advisory Vendor Record — Vendor CON-667",
+    "content": "Capital Projects Advisory Registry. Vendor onboarding dossier for Helios Structural Consult (account code CON-667). Service scope: Technical feasibility and structural engineering advisory. Corporate tax identification number on file: LV-903418."
+  },
+  {
+    "doc_id": "CHAIN_C_OFFSHORE_CLEARING",
+    "source_type": "correspondent_wire",
+    "title": "Baltic Correspondent Wire Transfer Extract — Riga Settlement",
+    "content": "Cross-Border Wire Monitoring Log (Northern Europe Corridor). Outbound clearing record confirming that Helios Structural Consult (CON-667) routed $27,400,000 USD in Layer 1 funds directly to Baltic Crest Holdings (SHELL_BALTIC_CREST), a shell holding entity registered in Latvia (jurisdiction code LVA)."
+  },
+  {
+    "doc_id": "CHAIN_C_UBO_REGISTRY",
+    "source_type": "corporate_registry",
+    "title": "Latvian Corporate Registry Ownership Extract — Baltic Crest Holdings",
+    "content": "Northern European Corporate Intelligence Dossier. Beneficial ownership declaration for Baltic Crest Holdings (SHELL_BALTIC_CREST, registered in Latvia, LVA) lists Soren Lindqvist (PER_LINDQVIST) as the Ultimate Beneficial Owner exercising full control over company assets and banking mandates."
+  }
+]
