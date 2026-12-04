@@ -1,0 +1,18 @@
+# 環境變數設定檔（機密資訊請勿提交）
+.env
+
+# Python 虛擬環境與編譯快取
+.venv/
+__pycache__/
+*.pyc
+
+# 前端相依套件與打包輸出
+node_modules/
+dist/
+
+# 原始資料庫傾印檔
+data/raw/*.dump
+
+# 系統與日誌暫存檔
+.DS_Store
+*.log
