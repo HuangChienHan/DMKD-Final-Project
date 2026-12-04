@@ -1,0 +1,11 @@
+neo4j-graphrag[google-genai]
+neo4j
+google-genai
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+networkx
+python-louvain
+pandas
+matplotlib
