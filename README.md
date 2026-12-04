@@ -6,6 +6,8 @@
 [![Gemini GraphRAG](https://img.shields.io/badge/Google_Gemini-GraphRAG-4285F4?logo=google&logoColor=white)](https://ai.google.dev/)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 
+> **English** | [繁體中文](README.zh-TW.md)
+
 **PROJECT BLACKBOX (Codename: ARGUS Investigation OS)** is a next-generation cross-border Anti-Money Laundering (AML) forensic intelligence platform developed for the Data Mining and Knowledge Development (EMI) capstone project.
 
 ARGUS bridges **immersive spatial forensics (iStaging 360° VR)** with **Neo4j Knowledge Graphs**, **OWL 2 Formal Ontology Reasoning**, **NetworkX Graph Machine Learning**, and **Google Gemini GraphRAG** to uncover split-ledger corporate disguises, multi-layered offshore shell networks, and ultimate beneficial owners (UBOs) hidden within real-world FinCEN transaction noise.
