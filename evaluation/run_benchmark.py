@@ -89,6 +89,21 @@ def evaluate_entity_recall(
     return recall, matched, missed
 
 
+def evaluate_contamination(
+    answer_text: str, forbidden_entities: list[str]
+) -> list[str]:
+    """
+    偵測跨鏈錯誤歸因（False Positive / Cross-Chain Contamination），
+    例如回答 Meridian Clearing Hub (Chain A) 下游時誤列 Chain B/C 的空殼公司。
+    """
+    text_lower = answer_text.lower()
+    contaminated: list[str] = []
+    for ent in forbidden_entities:
+        if ent.lower() in text_lower:
+            contaminated.append(ent)
+    return contaminated
+
+
 def sanitize_md_cell(text: str, max_len: int = 420) -> str:
     """清理多行文字以便於 Markdown 表格安全呈現。"""
     compact = re.sub(r"\s+", " ", text).strip()
@@ -256,30 +271,35 @@ def write_comparison_report(
         "| Evaluation Metric | Traditional Vector RAG | ARGUS GraphRAG | Absolute Gain |",
         "| :--- | ---: | ---: | ---: |",
         f"| **Overall Average Entity Recall (Q1–Q5)** | `{trad_overall * 100:.1f}%` | `{graph_overall * 100:.1f}%` | `+{(graph_overall - trad_overall) * 100:.1f} pp` |",
-        f"| **Multi-hop Accuracy (Q2–Q5 Average)** | `{trad_multihop * 100:.1f}%` | `{graph_multihop * 100:.1f}%` | `+{(graph_multihop - trad_multihop) * 100:.1f} pp` |",
+        f"| **Multi-hop Entity Recall (Q2–Q5 Average)** | `{trad_multihop * 100:.1f}%` | `{graph_multihop * 100:.1f}%` | `+{(graph_multihop - trad_multihop) * 100:.1f} pp` |",
         f"| **Questions Achieving 100% Entity Recall** | `{sum(1 for r in results if r['traditional']['recall'] >= 0.999)} / {len(results)}` | `{sum(1 for r in results if r['graphrag']['recall'] >= 0.999)} / {len(results)}` | `+{sum(1 for r in results if r['graphrag']['recall'] >= 0.999) - sum(1 for r in results if r['traditional']['recall'] >= 0.999)}` |",
+        f"| **Strict Contamination-Free Pass (100% Recall & 0 Cross-Chain False Positives)** | `{sum(1 for r in results if r['traditional']['strict_pass'])} / {len(results)}` | `{sum(1 for r in results if r['graphrag']['strict_pass'])} / {len(results)}` | `+{sum(1 for r in results if r['graphrag']['strict_pass']) - sum(1 for r in results if r['traditional']['strict_pass'])}` |",
         "",
         "---",
         "",
-        "## 2. Per-Question Entity Recall & Winner Verdict",
+        "## 2. Per-Question Entity Recall, Contamination Check & Winner Verdict",
         "",
-        "| ID | Category | Multi-hop | Traditional RAG Recall | GraphRAG Recall | Winner |",
-        "| :--- | :--- | :---: | ---: | ---: | :---: |",
+        "| ID | Category | Multi-hop | Traditional RAG Recall | Traditional Cross-Chain False Positives | GraphRAG Recall | GraphRAG False Positives | Winner |",
+        "| :--- | :--- | :---: | ---: | :--- | ---: | :--- | :---: |",
     ]
 
     for r in results:
         t_rec = r["traditional"]["recall"] * 100.0
         g_rec = r["graphrag"]["recall"] * 100.0
-        if g_rec > t_rec + 1e-6:
+        t_fp = r["traditional"]["contaminated"]
+        g_fp = r["graphrag"]["contaminated"]
+        if (g_rec > t_rec + 1e-6) or (abs(g_rec - t_rec) <= 1e-6 and len(g_fp) < len(t_fp)):
             winner = "**GraphRAG**"
-        elif t_rec > g_rec + 1e-6:
+        elif (t_rec > g_rec + 1e-6) or (abs(g_rec - t_rec) <= 1e-6 and len(t_fp) < len(g_fp)):
             winner = "Traditional RAG"
         else:
             winner = "Tie"
         lines.append(
             f"| **{r['id']}** | {r['category']} | {'Yes' if r['is_multihop'] else 'No'} | "
             f"`{t_rec:.1f}%` ({len(r['traditional']['matched'])}/{len(r['expected_entities'])}) | "
-            f"`{g_rec:.1f}%` ({len(r['graphrag']['matched'])}/{len(r['expected_entities'])}) | {winner} |"
+            f"`{', '.join(t_fp) or 'None'}` | "
+            f"`{g_rec:.1f}%` ({len(r['graphrag']['matched'])}/{len(r['expected_entities'])}) | "
+            f"`{', '.join(g_fp) or 'None'}` | {winner} |"
         )
 
     lines.extend(
@@ -316,13 +336,16 @@ def write_comparison_report(
             "",
             "---",
             "",
-            "## 4. Structural Root-Cause Attribution Analysis",
+            "## 4. Evidence-Grounded Analysis & Experimental Fairness Disclosure",
             "",
-            "1. **Single-Hop Fact Retrieval (Q1 — Parity Expected)**: When all required facts (`FIN_MERIDIAN`, `OPEX-704`, `GL-9901`, `$48,500,000 USD`) co-occur inside a single document chunk (`CLUE_01_GL_DISBURSEMENT`), dense vector similarity retrieves that chunk reliably and both systems perform strongly.",
-            "2. **Multi-Hop Entity Resolution (Q2 — `owl:sameAs` Bridge)**: Traditional RAG treats `OPEX-704` and `ADV-912` as independent text fragments across separate documents; Top-5 cosine retrieval struggles to simultaneously surface the ledger voucher, the tax registry note, and the offshore wire memo in one context window. ARGUS GraphRAG explicitly materializes the `[:SAME_AS {rule: 'owl:hasKey(hasTaxId)'}]` bridge in Neo4j and deterministically traverses to all three offshore shells.",
-            "3. **Ontology Subsumption Reasoning (Q3 — `rdfs:subClassOf`)**: Flat text retrieval relies on lexical/semantic overlap with the term `HighRiskJurisdiction`. ARGUS GraphRAG executes formal graph subsumption (`Country -[:INSTANCE_OF]-> OffshoreSecrecyHaven -[:SUBCLASS_OF]-> HighRiskJurisdiction`), guaranteeing 100% deterministic recall of `VGB`, `CYP`, and `LVA` entities without keyword misses.",
-            "4. **Deep 6-Hop Insider Attribution (Q4)**: Connecting an internal administrator (`Victor Chen` / `ADM_VCHEN`) through `EXEMPTED_RULE -> OPEX-704 <-> ADV-912 -> ShellCompany -> Country -> HighRiskJurisdiction` and `Volkova Private Trust <- Elena Volkova` spans 6 relational hops across 4 separate evidence domains—exceeding the recall ceiling of Top-5 chunk retrieval.",
-            "5. **Global Pattern Aggregation (Q5 — Top-K Context Window Ceiling)**: Counting all parallel split-ledger networks across Chain A, Chain B, and Chain C requires inspecting more than 12 separate departmental ledgers, vendor registries, and corporate ownership leaks simultaneously. A Top-5 vector retriever is mathematically capped at 5 chunks, making global counting and full mastermind enumeration structurally impossible for Traditional RAG, whereas Cypher graph aggregation executes deterministically in milliseconds.",
+            "### 4.1 Observed Performance Patterns (Aligned with Empirical Scores)",
+            "1. **Parity on Scoped Single-Case Queries (Q1, Q2, Q4)**: Because the synthetic corpus in `data/knowledge_base/case_documents.json` is compact and densely relevant to Chain A, Top-5 dense retrieval successfully surfaces the key Chain A chunks on Q1, Q2, and Q4—yielding a **100% Entity Recall tie** between both architectures. We explicitly preserve these ties rather than claiming universal GraphRAG superiority.",
+            "2. **Cross-Chain Attribution Contamination (Q3)**: Even when Entity Recall alone reports `100%` for Traditional RAG, flat Top-5 chunk retrieval lacks explicit graph-path scoping (`FIN_MERIDIAN -> ... -> ShellCompany`) and can conflate offshore shell companies from unrelated chains (Chain B/C) into Meridian Clearing Hub's answer. GraphRAG enforces structural path boundaries via Cypher.",
+            "3. **Global Pattern Aggregation Ceiling (Q5)**: Counting all parallel split-ledger networks across Chains A, B, and C requires aggregating evidence across more than 5 separate chunks. A Top-5 vector retriever hits a hard recall ceiling (`25.0%`), whereas Cypher graph aggregation deterministically returns all 3 networks and UBOs (`100.0%`).",
+            "",
+            "### 4.2 Retrieval Scope Asymmetry & Benchmark Limitations",
+            "- **Retrieval Scope**: Traditional RAG is constrained to Top-5 cosine-similarity text chunks (`traditional_rag_chunks_index`), whereas ARGUS GraphRAG combines Top-3 vector-retrieved regulation chunks (`fatf_regulation_index`) with 6 deterministic domain-curated Cypher subgraph templates over `caseTag = 'PROJECT_BLACKBOX'`. This architectural asymmetry is part of what the benchmark evaluates and should be interpreted as **Template-Based GraphRAG vs. Top-5 Flat Chunk RAG** rather than open-ended Text-to-Cypher.",
+            "- **Metric Scope**: Entity Recall checks expected entity presence and is paired here with a Cross-Chain Contamination check (`forbidden_entities`). With 5 curated AML questions, results demonstrate structural failure modes (cross-chain conflation and Top-K aggregation ceiling) rather than large-scale statistical generalization.",
             "",
         ]
     )
@@ -364,24 +387,27 @@ def main() -> None:
             qid = q["id"]
             question_text = q["question"]
             expected = q["expected_entities"]
+            forbidden = q.get("forbidden_entities", [])
             print(f"\n  >>> {qid} ({q['category']})")
 
             trad_resp = query_traditional_rag(question_text, top_k=5)
             trad_recall, trad_matched, trad_missed = evaluate_entity_recall(
                 trad_resp.answer, expected
             )
+            trad_contaminated = evaluate_contamination(trad_resp.answer, forbidden)
             print(
                 f"      Traditional RAG: {trad_recall * 100:5.1f}% "
-                f"({len(trad_matched)}/{len(expected)}) | missed={trad_missed}"
+                f"({len(trad_matched)}/{len(expected)}) | missed={trad_missed} | fp={trad_contaminated}"
             )
 
             graph_resp = query_graphrag(question_text, scene="offshore")
             graph_recall, graph_matched, graph_missed = evaluate_entity_recall(
                 graph_resp.answer, expected
             )
+            graph_contaminated = evaluate_contamination(graph_resp.answer, forbidden)
             print(
                 f"      ARGUS GraphRAG : {graph_recall * 100:5.1f}% "
-                f"({len(graph_matched)}/{len(expected)}) | missed={graph_missed}"
+                f"({len(graph_matched)}/{len(expected)}) | missed={graph_missed} | fp={graph_contaminated}"
             )
 
             results.append(
@@ -392,10 +418,13 @@ def main() -> None:
                     "is_multihop": bool(q["is_multihop"]),
                     "question": question_text,
                     "expected_entities": expected,
+                    "forbidden_entities": forbidden,
                     "traditional": {
                         "recall": trad_recall,
                         "matched": trad_matched,
                         "missed": trad_missed,
+                        "contaminated": trad_contaminated,
+                        "strict_pass": trad_recall >= 0.999 and len(trad_contaminated) == 0,
                         "answer": trad_resp.answer,
                         "retrievedIds": trad_resp.citedRegulationIds,
                     },
@@ -403,6 +432,8 @@ def main() -> None:
                         "recall": graph_recall,
                         "matched": graph_matched,
                         "missed": graph_missed,
+                        "contaminated": graph_contaminated,
+                        "strict_pass": graph_recall >= 0.999 and len(graph_contaminated) == 0,
                         "answer": graph_resp.answer,
                         "citedNodeIds": graph_resp.citedNodeIds,
                     },

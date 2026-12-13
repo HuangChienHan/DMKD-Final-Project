@@ -194,7 +194,8 @@ def build_transaction_graph(session) -> tuple[nx.DiGraph, dict[str, dict[str, An
                 edge_type="FINCEN_FLOW",
             )
 
-    # 2. 讀取 PROJECT_BLACKBOX 案件金流與共犯邊（PAID_TO, ROUTED_TO, BENEFICIAL_OWNER_OF, EXEMPTED_RULE）
+    # 2. 讀取 PROJECT_BLACKBOX 案件關係邊（區分金流邊 PAID_TO/ROUTED_TO 與非金流所有權/合規邊 BENEFICIAL_OWNER_OF/EXEMPTED_RULE）
+    #    註：非金流邊金額為 0.0，絕不以任意假金額補值；Betweenness 與 Louvain 均採無權重拓樸計算。
     case_edges = session.run(
         """
         MATCH (a {caseTag: "PROJECT_BLACKBOX"})-[r:PAID_TO|ROUTED_TO|BENEFICIAL_OWNER_OF|EXEMPTED_RULE]->(b {caseTag: "PROJECT_BLACKBOX"})
@@ -203,14 +204,16 @@ def build_transaction_graph(session) -> tuple[nx.DiGraph, dict[str, dict[str, An
                elementId(b) AS dstEid, b.id AS dstId, b.name AS dstName,
                labels(b) AS dstLabels, b.jurisdictionCode AS dstCountry, b.caseTag AS dstTag,
                type(r) AS relType,
-               coalesce(toFloat(r.amount), 1000000.0) AS amount
+               coalesce(toFloat(r.amount), 0.0) AS amount
         """
     ).data()
 
     for row in case_edges:
         src_eid = row["srcEid"]
         dst_eid = row["dstEid"]
-        amount = float(row["amount"] or 1000000.0)
+        rel_type = row["relType"]
+        is_monetary = rel_type in ("PAID_TO", "ROUTED_TO")
+        amount = float(row["amount"] or 0.0) if is_monetary else 0.0
 
         register_node(
             src_eid,
@@ -229,21 +232,26 @@ def build_transaction_graph(session) -> tuple[nx.DiGraph, dict[str, dict[str, An
             row["dstTag"],
         )
 
-        node_meta[src_eid]["tx_count"] += 1
-        node_meta[src_eid]["total_volume"] += amount
-        node_meta[dst_eid]["tx_count"] += 1
-        node_meta[dst_eid]["total_volume"] += amount
+        if is_monetary:
+            node_meta[src_eid]["tx_count"] += 1
+            node_meta[src_eid]["total_volume"] += amount
+            node_meta[dst_eid]["tx_count"] += 1
+            node_meta[dst_eid]["total_volume"] += amount
 
         if G.has_edge(src_eid, dst_eid):
-            G[src_eid][dst_eid]["weight"] += max(amount, 1.0)
-            G[src_eid][dst_eid]["tx_count"] += 1
+            G[src_eid][dst_eid]["monetary_amount"] = (
+                G[src_eid][dst_eid].get("monetary_amount", 0.0) + amount
+            )
+            G[src_eid][dst_eid]["tx_count"] += 1 if is_monetary else 0
         else:
             G.add_edge(
                 src_eid,
                 dst_eid,
-                weight=max(amount, 1.0),
-                tx_count=1,
-                edge_type=row["relType"],
+                weight=1.0,
+                monetary_amount=amount,
+                tx_count=1 if is_monetary else 0,
+                edge_type=rel_type,
+                edge_domain="FUND_FLOW" if is_monetary else "OWNERSHIP_OR_COMPLIANCE",
             )
 
     # 3. 納入共享 Country 關聯（將案件空殼公司與同管轄區 FinCEN 實體於無向投影中串聯）
@@ -369,8 +377,11 @@ def write_back_to_neo4j(
     betweenness: dict[str, float],
     partition: dict[str, int],
     ml_risk: dict[str, float],
+    modularity_q: float,
+    total_communities: int,
+    total_nodes: int,
 ) -> int:
-    """以 UNWIND + elementId(n) 批次將 Graph ML 指標寫回 Neo4j 實體節點。"""
+    """以 UNWIND + elementId(n) 批次將 Graph ML 指標與全圖 Modularity Q 中繼資料寫回 Neo4j。"""
     rows = []
     for eid, meta in node_meta.items():
         # 跳過 Country 輔助橋接節點，專注回寫至金融實體與案件節點
@@ -402,6 +413,22 @@ def write_back_to_neo4j(
             rows=batch,
         ).single()
         total_updated += int(res["updated"])
+
+    # 持久化全圖 Louvain Modularity Q 與執行中繼資料，供 /api/ml/metrics 動態讀取
+    session.run(
+        """
+        MERGE (m:GraphMLMetadata {id: 'LATEST'})
+        SET m.modularityQ = $modularityQ,
+            m.totalCommunities = $totalCommunities,
+            m.totalNodes = $totalNodes,
+            m.computedAt = $computedAt,
+            m.graphScope = 'FinCEN_SAR + PROJECT_BLACKBOX (Unweighted Topology)'
+        """,
+        modularityQ=round(float(modularity_q), 6),
+        totalCommunities=int(total_communities),
+        totalNodes=int(total_nodes),
+        computedAt=datetime.now(timezone.utc).isoformat(),
+    )
     return total_updated
 
 
@@ -665,9 +692,14 @@ def generate_insights_markdown(
             "",
             "---",
             "",
-            "## 4. PROJECT BLACKBOX Case Subgraph ML Risk Overlay（案件子圖風險評分回寫結果）",
+            "## 4. PROJECT BLACKBOX Case Subgraph Structural Risk Overlay（案件子圖結構性風險評分回寫結果）",
             "",
-            "以下指標已同步透過 `UNWIND` 精準寫回 Neo4j 案件節點，供前端 Cytoscape.js **ML Risk Overlay** 動態縮放節點尺寸與標示社群群聚：",
+            "> **Formula & Methodology Note (`mlRiskScore` = Unsupervised Graph Structural Risk Index)**:  ",
+            "> - Retains the legacy API field name `mlRiskScore` for backward compatibility, but represents an **unsupervised structural centrality index** rather than a supervised ML probability of money laundering.  ",
+            "> - Formula on undirected `PROJECT_BLACKBOX` subgraph: `raw(v) = 0.70 * Betweenness(v) + 0.30 * Degree(v)`, Min-Max normalized to `[0.15, 1.00]`.  ",
+            "> - Non-monetary ownership/compliance edges (`BENEFICIAL_OWNER_OF`, `EXEMPTED_RULE`) carry `amount = 0.0`; global Betweenness & Louvain run on the unweighted heterogeneous investigative topology.",
+            "",
+            "以下指標已同步透過 `UNWIND` 精準寫回 Neo4j 案件節點（並將 `modularityQ` 持久化至 `:GraphMLMetadata {id: 'LATEST'}`），供前端 Cytoscape.js **Structural Risk Overlay** 動態縮放節點尺寸與標示社群群聚：",
             "",
             "| Node ID | Entity Name | Category | Subgraph `mlRiskScore` | Global `betweennessScore` | Louvain `communityId` |",
             "| :--- | :--- | :--- | ---: | ---: | ---: |",
@@ -785,10 +817,17 @@ def main() -> None:
                     f"BC={item['betweennessScore']:.6f} | txns={item['tx_count']:,} | C-{item['communityId']}"
                 )
 
-            # 3. 批次寫回 Neo4j
+            # 3. 批次寫回 Neo4j（含動態 Modularity Q 中繼資料）
             print("[3/5] 正在使用 UNWIND + elementId(n) 批次寫回 Neo4j...")
             updated_count = write_back_to_neo4j(
-                session, node_meta, betweenness, partition, ml_risk
+                session,
+                node_meta,
+                betweenness,
+                partition,
+                ml_risk,
+                modularity_q=modularity_q,
+                total_communities=total_communities,
+                total_nodes=G_dir.number_of_nodes(),
             )
             print(f"      寫回完成：共更新 {updated_count:,} 個節點。")
 

@@ -1024,7 +1024,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
               <span className="size-dot sm" />
               <span className="size-dot md" />
               <span className="size-dot lg" />
-              <span className="ml-scale-label">Node Size = mlRiskScore (28px – 68px)</span>
+              <span className="ml-scale-label">Node Size = Structural Risk Index (mlRiskScore, 28px – 68px)</span>
             </div>
             <div className="ml-comm-grid">
               {activeCommunities.map((cid) => (
@@ -1083,7 +1083,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
               </div>
             )}
             <div className="inspector-kv">
-              <span>ML Risk Score</span>
+              <span>Structural Risk Index</span>
               <strong className="mono">
                 {Number(selectedNode.mlRiskScore ?? 0).toFixed(3)}
               </strong>

@@ -9,6 +9,10 @@
       "OPEX-704",
       "GL-9901",
       "48,500,000"
+    ],
+    "forbidden_entities": [
+      "Nordic Sovereign Capital",
+      "Helios Infrastructure Fund"
     ]
   },
   {
@@ -21,6 +25,10 @@
       "Aegis Holdings Ltd.",
       "Valkyrie Advisory Group",
       "Baltic Star Capital"
+    ],
+    "forbidden_entities": [
+      "Valkyrie Nordics Ltd.",
+      "Baltic Crest Holdings"
     ]
   },
   {
@@ -35,6 +43,10 @@
       "Aegis Holdings Ltd.",
       "Valkyrie Advisory Group",
       "Baltic Star Capital"
+    ],
+    "forbidden_entities": [
+      "Valkyrie Nordics Ltd.",
+      "Baltic Crest Holdings"
     ]
   },
   {
@@ -47,6 +59,10 @@
       "ADM_VCHEN",
       "HighRiskJurisdiction",
       "Elena Volkova"
+    ],
+    "forbidden_entities": [
+      "Marcus Vance",
+      "Soren Lindqvist"
     ]
   },
   {
@@ -59,6 +75,7 @@
       "Elena Volkova",
       "Marcus Vance",
       "Soren Lindqvist"
-    ]
+    ],
+    "forbidden_entities": []
   }
 ]

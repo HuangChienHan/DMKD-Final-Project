@@ -5,7 +5,8 @@
 //       並清除動態標記屬性，秒速還原回第一幕開場斷鏈狀態。
 // ==============================================================================
 
-MATCH ()-[r:SAME_AS|INFERRED_HIGH_RISK]->()
+// 僅刪除兩端皆屬於 PROJECT_BLACKBOX 的動態推論邊，避免影響共用 Neo4j 資料庫中的其他案件
+MATCH (a {caseTag: "PROJECT_BLACKBOX"})-[r:SAME_AS|INFERRED_HIGH_RISK]->(b {caseTag: "PROJECT_BLACKBOX"})
 DELETE r;
 
 MATCH (n {caseTag: "PROJECT_BLACKBOX"})

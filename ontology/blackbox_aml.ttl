@@ -160,51 +160,201 @@ fibo-be:LegalEntity a owl:Class ;
     rdfs:label "betweenness centrality score"@en ;
     rdfs:comment "Normalized NetworkX betweenness centrality score in [0.0, 1.0] quantifying structural bottleneck importance."@en .
 
+:hasEntityId a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:label "has entity ID"@en ;
+    rdfs:comment "Canonical Neo4j node identifier (id or ISO-3 code) ensuring 1-to-1 alignment between this OWL ontology and data/cypher/01_init_blackbox_case.cypher."@en .
+
+:hasChainId a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string ;
+    rdfs:label "has chain ID"@en ;
+    rdfs:comment "Synthetic investigation chain identifier (CHAIN_A, CHAIN_B, CHAIN_C) within PROJECT_BLACKBOX."@en .
+
 #################################################################
-#    Verification Individuals (Chain A — PROJECT BLACKBOX)
+#    Jurisdiction Individuals (Synthetic Case-Study Assumptions)
+#    NOTE: Asserting VGB, CYP, and LVA as :OffshoreSecrecyHaven is
+#    a synthetic PROJECT_BLACKBOX scenario assumption for OWL
+#    subsumption demonstration, NOT an official FATF designation.
 #################################################################
+
+:VGB a owl:NamedIndividual ,
+       :OffshoreSecrecyHaven ;
+    rdfs:label "British Virgin Islands (VGB)"@en ;
+    :hasEntityId "VGB"^^xsd:string ;
+    rdfs:comment "Case-study assumption: ISO 3166-1 alpha-3 jurisdiction asserted as OffshoreSecrecyHaven for PROJECT_BLACKBOX subsumption demo; inferred as HighRiskJurisdiction."@en .
 
 :CYP a owl:NamedIndividual ,
        :OffshoreSecrecyHaven ;
     rdfs:label "Cyprus (CYP)"@en ;
-    rdfs:comment "ISO 3166-1 alpha-3 jurisdiction instance asserted as OffshoreSecrecyHaven; inferred as HighRiskJurisdiction."@en .
+    :hasEntityId "CYP"^^xsd:string ;
+    rdfs:comment "Case-study assumption: ISO 3166-1 alpha-3 jurisdiction asserted as OffshoreSecrecyHaven for PROJECT_BLACKBOX subsumption demo; inferred as HighRiskJurisdiction."@en .
 
-:MeridianClearingHub a owl:NamedIndividual ,
-                       :FinancialEntity ;
+:LVA a owl:NamedIndividual ,
+       :OffshoreSecrecyHaven ;
+    rdfs:label "Latvia (LVA)"@en ;
+    :hasEntityId "LVA"^^xsd:string ;
+    rdfs:comment "Case-study assumption: ISO 3166-1 alpha-3 jurisdiction asserted as OffshoreSecrecyHaven for PROJECT_BLACKBOX subsumption demo; inferred as HighRiskJurisdiction."@en .
+
+#################################################################
+#    Chain A Individuals — Primary Investigation ($48,500,000 USD)
+#################################################################
+
+:FIN_MERIDIAN a owl:NamedIndividual ,
+                :FinancialEntity ;
     rdfs:label "Meridian Clearing Hub"@en ;
+    :hasEntityId "FIN_MERIDIAN"^^xsd:string ;
+    :hasChainId "CHAIN_A"^^xsd:string ;
     :amountUSD "48500000.00"^^xsd:decimal ;
     :paidTo :OPEX-704 .
 
 :OPEX-704 a owl:NamedIndividual ,
             :VendorEntity ;
     rdfs:label "Apex Cloud Infra (OPEX-704)"@en ;
+    :hasEntityId "OPEX-704"^^xsd:string ;
+    :hasChainId "CHAIN_A"^^xsd:string ;
     :hasTaxId "CY-884120"^^xsd:string .
 
 :ADV-912 a owl:NamedIndividual ,
            :VendorEntity ;
     rdfs:label "Apex Eurasia Advisory (ADV-912)"@en ;
+    :hasEntityId "ADV-912"^^xsd:string ;
+    :hasChainId "CHAIN_A"^^xsd:string ;
     :hasTaxId "CY-884120"^^xsd:string ;
-    :routedTo :ValkyrieAdvisoryGroup .
+    :routedTo :SHELL_AEGIS ,
+              :SHELL_VALKYRIE ,
+              :SHELL_BALTIC_STAR .
 
-:ValkyrieAdvisoryGroup a owl:NamedIndividual ,
-                         :ShellCompany ;
+:SHELL_AEGIS a owl:NamedIndividual ,
+               :ShellCompany ;
+    rdfs:label "Aegis Holdings Ltd."@en ;
+    :hasEntityId "SHELL_AEGIS"^^xsd:string ;
+    :hasChainId "CHAIN_A"^^xsd:string ;
+    :amountUSD "18500000.00"^^xsd:decimal ;
+    :registeredIn :VGB ;
+    :routedTo :TRUST_VOLKOVA .
+
+:SHELL_VALKYRIE a owl:NamedIndividual ,
+                  :ShellCompany ;
     rdfs:label "Valkyrie Advisory Group"@en ;
+    :hasEntityId "SHELL_VALKYRIE"^^xsd:string ;
+    :hasChainId "CHAIN_A"^^xsd:string ;
     :amountUSD "16000000.00"^^xsd:decimal ;
     :registeredIn :CYP ;
-    :routedTo :VolkovaPrivateTrust .
+    :routedTo :TRUST_VOLKOVA .
 
-:VolkovaPrivateTrust a owl:NamedIndividual ,
-                       :BeneficiaryTrust ;
+:SHELL_BALTIC_STAR a owl:NamedIndividual ,
+                     :ShellCompany ;
+    rdfs:label "Baltic Star Capital"@en ;
+    :hasEntityId "SHELL_BALTIC_STAR"^^xsd:string ;
+    :hasChainId "CHAIN_A"^^xsd:string ;
+    :amountUSD "14000000.00"^^xsd:decimal ;
+    :registeredIn :LVA ;
+    :routedTo :TRUST_VOLKOVA .
+
+:TRUST_VOLKOVA a owl:NamedIndividual ,
+                 :BeneficiaryTrust ;
     rdfs:label "Volkova Private Trust"@en ;
+    :hasEntityId "TRUST_VOLKOVA"^^xsd:string ;
+    :hasChainId "CHAIN_A"^^xsd:string ;
     :amountUSD "48500000.00"^^xsd:decimal .
 
-:ElenaVolkova a owl:NamedIndividual ,
-                schema:Person ;
+:PER_VOLKOVA a owl:NamedIndividual ,
+               schema:Person ;
     rdfs:label "Elena Volkova"@en ;
-    :beneficialOwnerOf :VolkovaPrivateTrust .
+    :hasEntityId "PER_VOLKOVA"^^xsd:string ;
+    :hasChainId "CHAIN_A"^^xsd:string ;
+    :beneficialOwnerOf :TRUST_VOLKOVA .
 
-:VictorChen a owl:NamedIndividual ,
-              :InternalAccount ;
+:ADM_VCHEN a owl:NamedIndividual ,
+             :InternalAccount ;
     rdfs:label "Victor Chen (ADM_VCHEN)"@en ;
+    :hasEntityId "ADM_VCHEN"^^xsd:string ;
+    :hasChainId "CHAIN_A"^^xsd:string ;
     :exemptedRule :OPEX-704 ,
                   :ADV-912 .
+
+#################################################################
+#    Chain B Individuals — Autonomous Discovery 1 ($31,000,000 USD)
+#################################################################
+
+:FIN_NORDIC a owl:NamedIndividual ,
+              :FinancialEntity ;
+    rdfs:label "Nordic Sovereign Capital"@en ;
+    :hasEntityId "FIN_NORDIC"^^xsd:string ;
+    :hasChainId "CHAIN_B"^^xsd:string ;
+    :amountUSD "31000000.00"^^xsd:decimal ;
+    :paidTo :IT-409 .
+
+:IT-409 a owl:NamedIndividual ,
+          :VendorEntity ;
+    rdfs:label "Nordic Core Systems (IT-409)"@en ;
+    :hasEntityId "IT-409"^^xsd:string ;
+    :hasChainId "CHAIN_B"^^xsd:string ;
+    :hasTaxId "VG-551092"^^xsd:string .
+
+:MKT-815 a owl:NamedIndividual ,
+           :VendorEntity ;
+    rdfs:label "Nordic Brand Partners (MKT-815)"@en ;
+    :hasEntityId "MKT-815"^^xsd:string ;
+    :hasChainId "CHAIN_B"^^xsd:string ;
+    :hasTaxId "VG-551092"^^xsd:string ;
+    :routedTo :SHELL_VALKYRIE_NORDICS .
+
+:SHELL_VALKYRIE_NORDICS a owl:NamedIndividual ,
+                          :ShellCompany ;
+    rdfs:label "Valkyrie Nordics Ltd."@en ;
+    :hasEntityId "SHELL_VALKYRIE_NORDICS"^^xsd:string ;
+    :hasChainId "CHAIN_B"^^xsd:string ;
+    :amountUSD "31000000.00"^^xsd:decimal ;
+    :registeredIn :VGB .
+
+:PER_VANCE a owl:NamedIndividual ,
+             schema:Person ;
+    rdfs:label "Marcus Vance"@en ;
+    :hasEntityId "PER_VANCE"^^xsd:string ;
+    :hasChainId "CHAIN_B"^^xsd:string ;
+    :beneficialOwnerOf :SHELL_VALKYRIE_NORDICS .
+
+#################################################################
+#    Chain C Individuals — Autonomous Discovery 2 ($27,400,000 USD)
+#################################################################
+
+:FIN_HELIOS a owl:NamedIndividual ,
+              :FinancialEntity ;
+    rdfs:label "Helios Infrastructure Fund"@en ;
+    :hasEntityId "FIN_HELIOS"^^xsd:string ;
+    :hasChainId "CHAIN_C"^^xsd:string ;
+    :amountUSD "27400000.00"^^xsd:decimal ;
+    :paidTo :LOG-202 .
+
+:LOG-202 a owl:NamedIndividual ,
+           :VendorEntity ;
+    rdfs:label "Baltic Freight Solutions (LOG-202)"@en ;
+    :hasEntityId "LOG-202"^^xsd:string ;
+    :hasChainId "CHAIN_C"^^xsd:string ;
+    :hasTaxId "LV-903418"^^xsd:string .
+
+:CON-667 a owl:NamedIndividual ,
+           :VendorEntity ;
+    rdfs:label "Helios Structural Consult (CON-667)"@en ;
+    :hasEntityId "CON-667"^^xsd:string ;
+    :hasChainId "CHAIN_C"^^xsd:string ;
+    :hasTaxId "LV-903418"^^xsd:string ;
+    :routedTo :SHELL_BALTIC_CREST .
+
+:SHELL_BALTIC_CREST a owl:NamedIndividual ,
+                      :ShellCompany ;
+    rdfs:label "Baltic Crest Holdings"@en ;
+    :hasEntityId "SHELL_BALTIC_CREST"^^xsd:string ;
+    :hasChainId "CHAIN_C"^^xsd:string ;
+    :amountUSD "27400000.00"^^xsd:decimal ;
+    :registeredIn :LVA .
+
+:PER_LINDQVIST a owl:NamedIndividual ,
+                 schema:Person ;
+    rdfs:label "Soren Lindqvist"@en ;
+    :hasEntityId "PER_LINDQVIST"^^xsd:string ;
+    :hasChainId "CHAIN_C"^^xsd:string ;
+    :beneficialOwnerOf :SHELL_BALTIC_CREST .

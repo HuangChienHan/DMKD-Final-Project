@@ -1,6 +1,10 @@
-# FATF Anti-Money Laundering Red Flag Indicators & Compliance Framework
+# Project-Defined AML Red Flag Indicators & FATF Reference Framework
 
-## Indicator R-14.1: Dual-Account Disguise & Shared Tax Identification
+> **Terminology & Compliance Scope Notice**:
+> - **Project-Defined Indicator Codes (`R-14.1`, `R-14.2`, `R-14.3`)**: These codes are **PROJECT BLACKBOX internal AML Red Flag Indicator IDs** designed for this academic capstone, NOT official FATF Recommendation numbers (for reference, official FATF Recommendation 14 covers Money or Value Transfer Services). Each indicator explicitly cites the corresponding official FATF Recommendations (Rec. 10, 18, 19, 20, and 24) from the *FATF Recommendations (International Standards on Combating Money Laundering and the Financing of Terrorism & Proliferation)*, `https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html` (accessed 2026-12-04).
+> - **Jurisdiction Classification Assumption**: Classifying British Virgin Islands (`VGB`), Cyprus (`CYP`), and Latvia (`LVA`) under `:OffshoreSecrecyHaven` in this project's ontology is a **synthetic case-study modeling assumption** for demonstrating `rdfs:subClassOf` subsumption reasoning, and does **not** represent an official FATF black/grey-list designation.
+
+## Indicator R-14.1 (Project-Defined): Dual-Account Disguise & Shared Tax Identification
 
 **Regulatory Classification**: FATF Recommendation 10 (Customer Due Diligence) & Recommendation 20 (Reporting of Suspicious Transactions) — Typology: Split-Ledger Vendor Disguise
 
@@ -14,9 +18,9 @@ Immediately trigger formal entity resolution (`SAME_AS` unification) across all 
 
 ---
 
-## Indicator R-14.2: Multi-Jurisdiction Shell Layering & Offshore Secrecy Haven Subsumption
+## Indicator R-14.2 (Project-Defined): Multi-Jurisdiction Shell Layering & Offshore Secrecy Haven Subsumption
 
-**Regulatory Classification**: FATF Recommendation 19 (Higher-Risk Countries) & Recommendation 24 (Transparency and Beneficial Ownership of Legal Persons) — Typology: Multi-Jurisdiction Shell Layering (`OffshoreSecrecyHaven ⊑ HighRiskJurisdiction`)
+**Regulatory Classification**: References FATF Recommendation 19 (Higher-Risk Countries) & Recommendation 24 (Transparency and Beneficial Ownership of Legal Persons) — Typology: Multi-Jurisdiction Shell Layering (`OffshoreSecrecyHaven ⊑ HighRiskJurisdiction`, synthetic case-study ontology assumption)
 
 **Compliance Description**:
 Complex cross-border money laundering schemes frequently route illicit or misappropriated funds through a network of newly incorporated or non-operational shell companies domiciled in offshore financial centers characterized by corporate opacity, nominee directorships, and beneficial ownership secrecy. In accordance with semantic AML risk taxonomy (`OffshoreSecrecyHaven rdfs:subClassOf HighRiskJurisdiction`), any legal entity registered in an offshore secrecy haven—including but not limited to the British Virgin Islands (`VGB`), Cyprus (`CYP`), and Latvia (`LVA`)—automatically inherits `HighRiskJurisdiction` regulatory status via ontological subsumption, regardless of whether the raw transaction record explicitly carries a high-risk string flag.
@@ -28,9 +32,9 @@ Execute transitive jurisdiction subsumption (`OffshoreSecrecyHaven ⊑ HighRiskJ
 
 ---
 
-## Indicator R-14.3: Privileged Insider Compliance Override & Whitelist Exemption
+## Indicator R-14.3 (Project-Defined): Privileged Insider Compliance Override & Whitelist Exemption
 
-**Regulatory Classification**: FATF Recommendation 18 (Internal Controls and Foreign Branches and Subsidiaries) — Typology: Privileged Insider Collusion & AML Rule Suppression
+**Regulatory Classification**: References FATF Recommendation 18 (Internal Controls and Foreign Branches and Subsidiaries) — Typology: Privileged Insider Collusion & AML Rule Suppression
 
 **Compliance Description**:
 Automated transaction monitoring systems (TMS) and sanctions screening filters rely on strict segregation of duties and tamper-evident audit trails. A critical red flag of internal collusion arises when a privileged internal account—such as a Compliance Audit administrator or risk operations officer—manually applies a compliance rule exemption, threshold suppression, or vendor whitelist override (e.g., bypassing `RULE-AML-404`) on specific external vendor accounts without dual-control committee approval or documented business justification.

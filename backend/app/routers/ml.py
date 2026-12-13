@@ -25,8 +25,19 @@ from backend.app.schemas import (
 
 router = APIRouter(prefix="/api/ml", tags=["Graph ML Metrics"])
 
-# 對應 docs/GRAPH_ML_INSIGHTS.md 實測全圖 Louvain 模組度分數 Q
-GLOBAL_LOUVAIN_MODULARITY_Q: float = 0.9075
+
+def _fetch_persisted_modularity_q() -> float:
+    """從 Neo4j `:GraphMLMetadata {id: 'LATEST'}` 動態讀取最新計算的 Louvain Modularity Q。"""
+    rows = run_read(
+        """
+        MATCH (m:GraphMLMetadata {id: 'LATEST'})
+        RETURN toFloat(m.modularityQ) AS modularityQ
+        LIMIT 1
+        """
+    )
+    if rows and rows[0].get("modularityQ") is not None:
+        return round(float(rows[0]["modularityQ"]), 4)
+    return 0.0
 
 
 @router.get("/metrics", response_model=GraphMLMetricsResponse)
@@ -146,6 +157,6 @@ def get_ml_metrics() -> GraphMLMetricsResponse:
     return GraphMLMetricsResponse(
         topCentralityEntities=top_centrality,
         communities=communities,
-        modularityScore=GLOBAL_LOUVAIN_MODULARITY_Q,
+        modularityScore=_fetch_persisted_modularity_q(),
         caseRiskRanking=case_risk_ranking,
     )

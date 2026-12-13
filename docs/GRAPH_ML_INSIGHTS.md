@@ -56,9 +56,14 @@
 
 ---
 
-## 4. PROJECT BLACKBOX Case Subgraph ML Risk Overlay（案件子圖風險評分回寫結果）
+## 4. PROJECT BLACKBOX Case Subgraph Structural Risk Overlay（案件子圖結構性風險評分回寫結果）
 
-以下指標已同步透過 `UNWIND` 精準寫回 Neo4j 案件節點，供前端 Cytoscape.js **ML Risk Overlay** 動態縮放節點尺寸與標示社群群聚：
+> **Formula & Methodology Note (`mlRiskScore` = Unsupervised Graph Structural Risk Index)**:
+> - The API/schema field retains the legacy name `mlRiskScore` for backward compatibility, but it is an **unsupervised graph-based structural centrality index**, **NOT** a supervised machine learning probability of money laundering (no labeled training set or calibrated classifier is used).
+> - **Case Subgraph Formula**: On the undirected `PROJECT_BLACKBOX` subgraph, raw structural centrality is computed as `raw(v) = 0.70 * Betweenness(v) + 0.30 * Degree(v)` (weights chosen to emphasize chokepoint bridging while retaining degree differentiation for leaf/hub endpoints), then Min-Max scaled to `[0.15, 1.00]` for Cytoscape.js node-size visualization.
+> - **Edge Semantics**: Both global Betweenness Centrality and Louvain community detection run on the **unweighted heterogeneous investigative topology** (`ORIGINATOR->BENEFITS`, `PAID_TO`, `ROUTED_TO`, `BENEFICIAL_OWNER_OF`, `EXEMPTED_RULE`, `SHARED_COUNTRY`). Non-monetary ownership/compliance edges (`BENEFICIAL_OWNER_OF`, `EXEMPTED_RULE`) carry `amount = 0.0` and are never imputed with synthetic monetary volumes.
+
+以下指標已同步透過 `UNWIND` 精準寫回 Neo4j 案件節點（並將 `modularityQ` 持久化至 `:GraphMLMetadata {id: 'LATEST'}`），供前端 Cytoscape.js **Structural Risk Overlay** 動態縮放節點尺寸與標示社群群聚：
 
 | Node ID | Entity Name | Category | Subgraph `mlRiskScore` | Global `betweennessScore` | Louvain `communityId` |
 | :--- | :--- | :--- | ---: | ---: | ---: |

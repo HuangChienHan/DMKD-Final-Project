@@ -14,20 +14,21 @@
 | Evaluation Metric | Traditional Vector RAG | ARGUS GraphRAG | Absolute Gain |
 | :--- | ---: | ---: | ---: |
 | **Overall Average Entity Recall (Q1–Q5)** | `85.0%` | `100.0%` | `+15.0 pp` |
-| **Multi-hop Accuracy (Q2–Q5 Average)** | `81.2%` | `100.0%` | `+18.8 pp` |
+| **Multi-hop Entity Recall (Q2–Q5 Average)** | `81.2%` | `100.0%` | `+18.8 pp` |
 | **Questions Achieving 100% Entity Recall** | `4 / 5` | `5 / 5` | `+1` |
+| **Strict Contamination-Free Pass (100% Recall & 0 Cross-Chain False Positives)** | `3 / 5` | `5 / 5` | `+2` |
 
 ---
 
-## 2. Per-Question Entity Recall & Winner Verdict
+## 2. Per-Question Entity Recall, Contamination Check & Winner Verdict
 
-| ID | Category | Multi-hop | Traditional RAG Recall | GraphRAG Recall | Winner |
-| :--- | :--- | :---: | ---: | ---: | :---: |
-| **Q1** | Single-hop Fact | No | `100.0%` (4/4) | `100.0%` (4/4) | Tie |
-| **Q2** | Multi-hop Entity Resolution (owl:sameAs) | Yes | `100.0%` (4/4) | `100.0%` (4/4) | Tie |
-| **Q3** | Multi-hop Taxonomy (rdfs:subClassOf) | Yes | `100.0%` (6/6) | `100.0%` (6/6) | Tie |
-| **Q4** | 6-hop Insider Collusion Attribution | Yes | `100.0%` (4/4) | `100.0%` (4/4) | Tie |
-| **Q5** | Global Pattern Aggregation | Yes | `25.0%` (1/4) | `100.0%` (4/4) | **GraphRAG** |
+| ID | Category | Multi-hop | Traditional RAG Recall | Traditional Cross-Chain False Positives | GraphRAG Recall | GraphRAG False Positives | Winner |
+| :--- | :--- | :---: | ---: | :--- | ---: | :--- | :---: |
+| **Q1** | Single-hop Fact | No | `100.0%` (4/4) | `None` | `100.0%` (4/4) | `None` | Tie |
+| **Q2** | Multi-hop Entity Resolution (owl:sameAs) | Yes | `100.0%` (4/4) | `None` | `100.0%` (4/4) | `None` | Tie |
+| **Q3** | Multi-hop Taxonomy (rdfs:subClassOf) | Yes | `100.0%` (6/6) | `Baltic Crest Holdings, Valkyrie Nordics Ltd.` (Chain B/C conflated into Chain A) | `100.0%` (6/6) | `None` | **GraphRAG** |
+| **Q4** | 6-hop Insider Collusion Attribution | Yes | `100.0%` (4/4) | `None` | `100.0%` (4/4) | `None` | Tie |
+| **Q5** | Global Pattern Aggregation | Yes | `25.0%` (1/4) | `None` | `100.0%` (4/4) | `None` | **GraphRAG** |
 
 ---
 
@@ -43,10 +44,15 @@
 
 ---
 
-## 4. Structural Root-Cause Attribution Analysis
+## 4. Evidence-Grounded Analysis & Experimental Fairness Disclosure
 
-1. **Single-Hop Fact Retrieval (Q1 — Parity Expected)**: When all required facts (`FIN_MERIDIAN`, `OPEX-704`, `GL-9901`, `$48,500,000 USD`) co-occur inside a single document chunk (`CLUE_01_GL_DISBURSEMENT`), dense vector similarity retrieves that chunk reliably and both systems perform strongly.
-2. **Multi-Hop Entity Resolution (Q2 — `owl:sameAs` Bridge)**: Traditional RAG treats `OPEX-704` and `ADV-912` as independent text fragments across separate documents; Top-5 cosine retrieval struggles to simultaneously surface the ledger voucher, the tax registry note, and the offshore wire memo in one context window. ARGUS GraphRAG explicitly materializes the `[:SAME_AS {rule: 'owl:hasKey(hasTaxId)'}]` bridge in Neo4j and deterministically traverses to all three offshore shells.
-3. **Ontology Subsumption Reasoning (Q3 — `rdfs:subClassOf`)**: Flat text retrieval relies on lexical/semantic overlap with the term `HighRiskJurisdiction`. ARGUS GraphRAG executes formal graph subsumption (`Country -[:INSTANCE_OF]-> OffshoreSecrecyHaven -[:SUBCLASS_OF]-> HighRiskJurisdiction`), guaranteeing 100% deterministic recall of `VGB`, `CYP`, and `LVA` entities without keyword misses.
-4. **Deep 6-Hop Insider Attribution (Q4)**: Connecting an internal administrator (`Victor Chen` / `ADM_VCHEN`) through `EXEMPTED_RULE -> OPEX-704 <-> ADV-912 -> ShellCompany -> Country -> HighRiskJurisdiction` and `Volkova Private Trust <- Elena Volkova` spans 6 relational hops across 4 separate evidence domains—exceeding the recall ceiling of Top-5 chunk retrieval.
-5. **Global Pattern Aggregation (Q5 — Top-K Context Window Ceiling)**: Counting all parallel split-ledger networks across Chain A, Chain B, and Chain C requires inspecting more than 12 separate departmental ledgers, vendor registries, and corporate ownership leaks simultaneously. A Top-5 vector retriever is mathematically capped at 5 chunks, making global counting and full mastermind enumeration structurally impossible for Traditional RAG, whereas Cypher graph aggregation executes deterministically in milliseconds.
+### 4.1 Observed Performance Patterns (Aligned with Empirical Scores)
+
+1. **Parity on Scoped Single-Case Queries (Q1, Q2, Q4 — Tie)**: Because the synthetic corpus in `data/knowledge_base/case_documents.json` is compact and densely relevant to Chain A, Top-5 dense vector retrieval successfully surfaces the key Chain A chunks on Q1, Q2, and Q4, yielding a **100% Entity Recall tie** with zero cross-chain false positives for both architectures.
+2. **Cross-Chain Attribution Contamination (Q3 — GraphRAG Advantage)**: Although Entity Recall alone reports `100.0%` for Traditional RAG on Q3, inspecting the actual output in Section 3 shows that Traditional RAG **erroneously included `Baltic Crest Holdings` (Chain C) and `Valkyrie Nordics Ltd.` (Chain B)** as downstream recipients of Meridian Clearing Hub (Chain A). Flat text chunks lack explicit relational path scoping, whereas GraphRAG traverses the exact `FIN_MERIDIAN -> ... -> ShellCompany` topology with zero false positives.
+3. **Global Pattern Aggregation Ceiling (Q5 — GraphRAG Advantage)**: Counting all parallel split-ledger networks across Chains A, B, and C requires inspecting more than 5 separate ledger, registry, and ownership documents simultaneously. Top-5 vector retrieval hits a hard context-window ceiling (`25.0%` recall, missing `3`, `Marcus Vance`, `Soren Lindqvist`), whereas Cypher graph aggregation deterministically returns all 3 networks and UBOs (`100.0%`).
+
+### 4.2 Retrieval Scope Asymmetry & Benchmark Limitations
+
+- **Retrieval Scope**: Traditional RAG is constrained to Top-5 cosine-similarity text chunks (`traditional_rag_chunks_index`), whereas ARGUS GraphRAG combines Top-3 vector-retrieved compliance chunks (`fatf_regulation_index`) with 6 deterministic domain-curated Cypher subgraph templates over `caseTag = 'PROJECT_BLACKBOX'`. Results should therefore be interpreted as **Template-Based GraphRAG vs. Top-5 Flat Chunk RAG** rather than open-ended Text-to-Cypher.
+- **Metric Scope**: Entity Recall measures expected entity presence (not full multi-hop reasoning accuracy by itself) and is paired here with a Cross-Chain Contamination check (`forbidden_entities`). With 5 curated AML questions, this benchmark illustrates concrete structural failure modes (cross-chain conflation and Top-K aggregation ceiling) rather than large-scale statistical generalization.

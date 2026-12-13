@@ -214,18 +214,24 @@ def autonomous_scan(
             }
         )
 
-    # 查詢內鬼豁免證據供終局定罪報告引用
-    insider_rows = run_read(
-        """
-        MATCH (adm:InternalAccount {caseTag: $caseTag})-[ex:EXEMPTED_RULE]->(v:VendorEntity)
-        RETURN adm.id AS insiderId,
-               adm.name AS insiderName,
-               adm.department AS department,
-               ex.ruleCode AS ruleCode,
-               ex.timestamp AS timestamp,
-               collect(DISTINCT v.id) AS exemptedVendors
-        """,
-        {"caseTag": settings.case_tag},
+    # 查詢內鬼豁免證據（僅限本次掃描涵蓋之 Chain 範圍）供終局定罪報告引用
+    included_chain_ids = [w.chainId for w in waves]
+    insider_rows = (
+        run_read(
+            """
+            MATCH (adm:InternalAccount {caseTag: $caseTag})-[ex:EXEMPTED_RULE]->(v:VendorEntity)
+            WHERE v.chainId IN $chainIds
+            RETURN adm.id AS insiderId,
+                   adm.name AS insiderName,
+                   adm.department AS department,
+                   ex.ruleCode AS ruleCode,
+                   ex.timestamp AS timestamp,
+                   collect(DISTINCT v.id) AS exemptedVendors
+            """,
+            {"caseTag": settings.case_tag, "chainIds": included_chain_ids},
+        )
+        if included_chain_ids
+        else []
     )
     for ir in insider_rows:
         if ir["insiderId"] not in all_cited_node_ids:

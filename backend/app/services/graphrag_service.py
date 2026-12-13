@@ -509,22 +509,47 @@ def generate_conviction_report(
     )
     reg_ids = [str(r["id"]) for r in regs]
 
-    prompt = f"""You are ARGUS Autonomous AML Forensic Agent. You have just completed a full-graph autonomous ontology scan across the entire FinCEN + PROJECT_BLACKBOX Knowledge Graph using `owl:hasKey(hasTaxId)` entity resolution and `rdfs:subClassOf` HighRiskJurisdiction subsumption.
+    chain_ids = [str(w.get("chainId")) for w in waves_summary if w.get("chainId")]
+    ubo_names = sorted(
+        {
+            str(w["mastermindName"])
+            for w in waves_summary
+            if w.get("mastermindName") and str(w["mastermindName"]).lower() != "none"
+        }
+    )
+    chain_count = len(waves_summary)
+    chains_label = ", ".join(chain_ids) if chain_ids else "None"
+    ubos_label = ", ".join(ubo_names) if ubo_names else "None identified in scanned scope"
 
-DISCOVERED PARALLEL LAUNDERING NETWORKS (TOTAL: ${total_laundered_usd:,.2f} USD):
+    if chain_count == 0:
+        return (
+            "No split-ledger laundering networks were detected within the selected scan scope "
+            "(0 chains, $0.00 USD total laundered volume). No enforcement referral actions are generated.",
+            [],
+        )
+
+    prompt = f"""You are ARGUS Autonomous AML Forensic Agent. You have just completed an ontology-guided graph scan across the selected scope of the PROJECT_BLACKBOX Knowledge Graph using Cypher-materialized `owl:hasKey(hasTaxId)` entity resolution and `rdfs:subClassOf` HighRiskJurisdiction subsumption.
+
+SCAN SCOPE SUMMARY (GROUND TRUTH — DO NOT INVENT ANY OTHER CHAINS, ENTITIES, OR AMOUNTS):
+- Detected Networks Count: {chain_count}
+- Scanned Chain IDs: {chains_label}
+- Verified Total Laundered Volume: ${total_laundered_usd:,.2f} USD
+- Verified Ultimate Beneficial Owners (UBOs) in Scope: {ubos_label}
+
+DISCOVERED PARALLEL LAUNDERING NETWORKS:
 {json.dumps(waves_summary, indent=2)}
 
-INSIDER COMPLIANCE OVERRIDE EVIDENCE:
+INSIDER COMPLIANCE OVERRIDE EVIDENCE IN SCANNED SCOPE:
 {json.dumps(insider_summary, indent=2)}
 
-APPLICABLE FATF RED FLAG INDICATORS:
+APPLICABLE PROJECT-DEFINED AML RED FLAG INDICATORS (REFERENCING FATF RECOMMENDATIONS):
 {_format_regulations_for_prompt(regs)}
 
-TASK:
-Produce a formal, authoritative English **Final Multi-Network AML Conviction & Referral Report** containing:
-1. **Executive Verdict**: Summarize the 3 isomorphic split-ledger laundering networks (Chain A, Chain B, Chain C) totaling $106,900,000 USD and naming all 3 Ultimate Beneficial Owners (`Elena Volkova`, `Marcus Vance`, `Soren Lindqvist`).
-2. **Typology & Regulatory Violations**: Explicitly map the findings to **FATF Indicator R-14.1** (dual-account split-ledger disguise via shared tax IDs `CY-884120`, `VG-551092`, `LV-903418`), **FATF Indicator R-14.2** (offshore shell layering in `VGB`, `CYP`, `LVA` subsumed via `OffshoreSecrecyHaven -> HighRiskJurisdiction`), and **FATF Indicator R-14.3** (insider compliance whitelist override `RULE-AML-404` by `Victor Chen` / `ADM_VCHEN`).
-3. **Recommended Enforcement Actions**: Immediate asset freeze on `Volkova Private Trust`, `Valkyrie Nordics Ltd.`, `Baltic Crest Holdings`, and criminal referral for all 3 UBOs plus insider `ADM_VCHEN`.
+STRICT REPORTING TASK:
+Produce a formal, authoritative English **Multi-Network AML Conviction & Referral Report** strictly grounded in the JSON evidence above:
+1. **Executive Verdict**: Summarize ONLY the {chain_count} detected network(s) ({chains_label}) totaling **${total_laundered_usd:,.2f} USD**, naming ONLY the UBO(s) present in the evidence above ({ubos_label}). Do NOT mention any chains, entities, UBOs, or dollar totals that are not in the JSON payload.
+2. **Typology & Regulatory Violations**: Map ONLY the actually observed findings to the applicable indicators (`Indicator R-14.1` for shared-Tax-ID split-ledger accounts observed in `waves_summary`, `Indicator R-14.2` for offshore shell jurisdictions observed in `waves_summary`, and `Indicator R-14.3` ONLY if `INSIDER COMPLIANCE OVERRIDE EVIDENCE` is non-empty).
+3. **Recommended Enforcement Actions**: Recommend targeted asset freezes and referrals strictly for the shell companies, trusts, UBOs, and insiders (if any) present in the evidence above.
 
 Keep the report crisp, structured, and ready for executive briefing.
 """

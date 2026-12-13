@@ -176,14 +176,15 @@ def build_cytoscape_edge(
 
 
 def _query_graph_reasoning_flags() -> tuple[bool, bool]:
-    """查詢目前資料庫是否已啟用 SAME_AS 橋接與 HighRiskJurisdiction 子類別推論。"""
+    """查詢目前資料庫中 PROJECT_BLACKBOX 範圍是否已啟用 SAME_AS 橋接與 HighRiskJurisdiction 子類別推論。"""
     rows = run_read(
         """
-        OPTIONAL MATCH ()-[rSame:SAME_AS]->()
+        OPTIONAL MATCH (a {caseTag: $caseTag})-[rSame:SAME_AS]->(b {caseTag: $caseTag})
         WITH count(rSame) > 0 AS sameAsResolved
-        OPTIONAL MATCH ()-[rRisk:INFERRED_HIGH_RISK]->()
+        OPTIONAL MATCH (c {caseTag: $caseTag})-[rRisk:INFERRED_HIGH_RISK]->(d {caseTag: $caseTag})
         RETURN sameAsResolved, count(rRisk) > 0 AS subclassInferred
-        """
+        """,
+        {"caseTag": settings.case_tag},
     )
     if not rows:
         return False, False
@@ -600,11 +601,12 @@ def reset_demo_state() -> DemoResetResponse:
     executed = execute_cypher_file(settings.reset_cypher_path)
     verify_rows = run_read(
         """
-        OPTIONAL MATCH ()-[rSame:SAME_AS]->()
+        OPTIONAL MATCH (a {caseTag: $caseTag})-[rSame:SAME_AS]->(b {caseTag: $caseTag})
         WITH count(rSame) AS sameAsCount
-        OPTIONAL MATCH ()-[rRisk:INFERRED_HIGH_RISK]->()
+        OPTIONAL MATCH (c {caseTag: $caseTag})-[rRisk:INFERRED_HIGH_RISK]->(d {caseTag: $caseTag})
         RETURN sameAsCount, count(rRisk) AS inferredRiskCount
-        """
+        """,
+        {"caseTag": settings.case_tag},
     )
     same_as_remaining = int(verify_rows[0]["sameAsCount"]) if verify_rows else 0
     inferred_remaining = int(verify_rows[0]["inferredRiskCount"]) if verify_rows else 0

@@ -150,10 +150,10 @@ export const OntologyControlBar: React.FC<OntologyControlBarProps> = ({
           type="button"
           className={`control-btn ${mlOverlayEnabled ? 'active-cyan' : ''}`}
           onClick={onToggleMlOverlay}
-          title="Scale node sizes by mlRiskScore and color borders by Louvain communityId"
+          title="Scale node sizes by unsupervised Structural Risk Index (0.7×Betweenness + 0.3×Degree, API field: mlRiskScore) and color borders by Louvain communityId"
         >
           <Layers size={15} />
-          <span>ML Risk Overlay</span>
+          <span>Structural Risk</span>
         </button>
 
         <button
