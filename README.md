@@ -121,7 +121,7 @@ When all checks succeed, the terminal will output `[PASS]` across all three veri
 
 ### 4. Initialize Knowledge Graph, Vector Indices & Graph ML
 
-> **FinCEN Background Dataset**: The background graph (`4,507 :Filing`, `2,763 :Entity`, `254 :Country`) is loaded from the public ICIJ FinCEN Files Neo4j dataset prior to injecting `PROJECT_BLACKBOX`. All synthetic capstone nodes are strictly isolated via `caseTag: "PROJECT_BLACKBOX"`.
+> **FinCEN Background Dataset & Knowledge Integration**: The real-world background graph (`4,507 :Filing`, `2,763 :Entity`, `254 :Country`) is loaded from the public ICIJ FinCEN Files Neo4j dataset prior to injecting `PROJECT_BLACKBOX`. Because leaked SAR filings omit internal corporate general ledgers, split-ledger tax IDs, and UBO ownership layers, synthetic capstone cases (Chains A/B/C, isolated via `caseTag: "PROJECT_BLACKBOX"`) are joined to the FinCEN backbone through shared `:Country` nodes (`VGB`, `CYP`, `LVA`).
 
 ```bash
 # 1. Inject PROJECT_BLACKBOX Chains A/B/C & ontology hierarchy (idempotent)
@@ -165,7 +165,7 @@ Full quantitative analysis and charts are published in [`docs/GRAPH_ML_INSIGHTS.
 
 - **Graph Scope**: `2,299` nodes and `2,874` directed edges combining FinCEN SAR flows (`ORIGINATOR -> BENEFITS`), `PROJECT_BLACKBOX` case edges, and shared-jurisdiction bridges. Non-monetary edges (`BENEFICIAL_OWNER_OF`, `EXEMPTED_RULE`) carry `amount = 0.0`; both Betweenness Centrality and Louvain run on the **unweighted heterogeneous investigative topology**.
 - **Key Results**:
-  - **Louvain Community Detection**: `247` communities with **Modularity Q = `0.9075`** (dynamically persisted to `:GraphMLMetadata {id: 'LATEST'}` and served by `GET /api/ml/metrics`).
+  - **Louvain Community Detection**: `190` communities with **Modularity Q = `0.7555`** on the unweighted topology (dynamically persisted to `:GraphMLMetadata {id: 'LATEST'}` and served by `GET /api/ml/metrics`).
   - **Top Structural Transit Chokepoints**: `HSBC` (`HKG`, BC `0.000050`), `JSC Norvik Banka` (`LVA`, BC `0.000008`), `AS Expobank` (`LVA`, BC `0.000005`).
 - **Structural Risk Index (`mlRiskScore`)**: Retains the API field name `mlRiskScore` for schema compatibility, but is an **unsupervised graph structural centrality index** (`raw = 0.70 × Betweenness + 0.30 × Degree` on the undirected case subgraph, Min-Max scaled to `[0.15, 1.00]`)—**not** a supervised ML probability.
 
@@ -184,7 +184,10 @@ Full side-by-side results and fairness disclosures are published in [`evaluation
 | **Strict Contamination-Free Pass (100% Recall & 0 Cross-Chain False Positives)** | `3 / 5` | `5 / 5` | `+2` |
 
 - **Empirical Takeaway**: Both systems tie at `100%` Entity Recall on scoped Chain A queries (Q1, Q2, Q4). GraphRAG demonstrates concrete structural advantages on **Q3** (Traditional RAG erroneously conflated Chain B/C shells `Baltic Crest Holdings` and `Valkyrie Nordics Ltd.` into Meridian Clearing Hub's answer) and **Q5** (Top-5 chunk ceiling capped Traditional RAG at `25.0%` on global network aggregation vs. `100.0%` for Cypher aggregation).
-- **Retrieval Architecture Disclosure**: ARGUS GraphRAG uses **6 deterministic, domain-curated Cypher templates** combined with Top-3 regulation vector retrieval (rather than open-ended LLM Text-to-Cypher).
+- **Retrieval, Grounding & Demo Scope Disclosures**:
+  - **Template-Based GraphRAG**: Uses **6 deterministic, domain-curated Cypher templates** combined with Top-3 regulation vector retrieval (rather than open-ended LLM Text-to-Cypher).
+  - **Explainability Prototype (Evidence Highlighting)**: Graph node highlighting matches entities mentioned in the LLM answer and displays retrieved regulation chunks; sentence-level entailment verification between claims and citations is left for future work.
+  - **Local Demo Cypher Console**: The interactive Cypher Console intentionally permits `MERGE`/`SET` so presenters can execute live ontology inference macros in a controlled local demo environment; its regex guardrail is a demo safety net rather than production RBAC.
 
 ![Traditional RAG vs GraphRAG Benchmark](docs/figures/rag_vs_graphrag_benchmark.png)
 

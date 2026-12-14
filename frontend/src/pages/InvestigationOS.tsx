@@ -582,7 +582,7 @@ export const InvestigationOS: React.FC = () => {
         />
       </main>
 
-      {/* ML Metrics Drawer（顯示 Louvain Modularity Q=0.9075 與 Top-10 Betweenness Centrality） */}
+      {/* ML Metrics Drawer（顯示動態 Louvain Modularity Q 與 Top-10 Betweenness Centrality） */}
       {mlDrawerOpen && (
         <div className="ml-drawer-backdrop" onClick={() => setMlDrawerOpen(false)}>
           <aside
@@ -625,7 +625,7 @@ export const InvestigationOS: React.FC = () => {
                       <span>GLOBAL LOUVAIN MODULARITY (Q)</span>
                     </div>
                     <div className="modularity-value mono">
-                      Q = {(mlMetrics.modularityScore ?? 0.9075).toFixed(4)}
+                      Q = {mlMetrics.modularityScore != null ? mlMetrics.modularityScore.toFixed(4) : 'N/A'}
                     </div>
                     <div className="modularity-sub">
                       Strong community segregation detected across{' '}

@@ -318,12 +318,15 @@ def compute_graph_ml(
     # 1. 全圖有向中介中心性（Normalized Betweenness Centrality）
     betweenness: dict[str, float] = nx.betweenness_centrality(G_dir, normalized=True)
 
-    # 2. 無向投影圖執行 Louvain 社群偵測
+    # 2. 無向投影圖執行 Louvain 社群偵測（統一邊權重為 1.0，確保與無權重拓樸分析方法論一致）
     G_undir = G_dir.to_undirected()
+    nx.set_edge_attributes(G_undir, 1.0, "weight")
     partition: dict[str, int] = community_louvain.best_partition(
-        G_undir, random_state=42
+        G_undir, weight="weight", random_state=42
     )
-    modularity_q: float = float(community_louvain.modularity(partition, G_undir))
+    modularity_q: float = float(
+        community_louvain.modularity(partition, G_undir, weight="weight")
+    )
 
     # 3. 計算 mlRiskScore（0.0 ~ 1.0）：
     #    - 針對非案件節點：以全圖 betweennessScore 進行 Min-Max 正規化

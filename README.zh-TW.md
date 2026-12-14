@@ -122,7 +122,7 @@ python scripts/verify_env.py
 
 ### 4. 初始化知識圖譜、向量索引與圖機器學習
 
-> **FinCEN 背景資料集說明**：背景圖譜（`4,507 :Filing`、`2,763 :Entity`、`254 :Country`）來自公開之 ICIJ FinCEN Files Neo4j 資料集；本專題所有合成案件節點皆以 `caseTag: "PROJECT_BLACKBOX"` 嚴格隔離。
+> **FinCEN 背景資料集與知識整合說明**：背景圖譜（`4,507 :Filing`、`2,763 :Entity`、`254 :Country`）來自公開之 ICIJ FinCEN Files Neo4j 資料集。由於公開 SAR 資料缺乏企業內部總帳、拆單稅號與最終受益人（UBO）結構，本專題建立 Chain A/B/C 合成調查案件（以 `caseTag: "PROJECT_BLACKBOX"` 嚴格隔離），並透過共享 `:Country` 節點（`VGB`、`CYP`、`LVA`）與真實 FinCEN 背景網路銜接。
 
 ```bash
 # 1. 注入 PROJECT_BLACKBOX Chain A/B/C 與本體階層（冪等可重複執行）
@@ -166,7 +166,7 @@ cd frontend && npm install && npm run dev
 
 - **圖譜範圍與邊語意**：共 `2,299` 個節點與 `2,874` 條有向邊，整合 FinCEN SAR 交易邊（`ORIGINATOR -> BENEFITS`）、`PROJECT_BLACKBOX` 案件邊與共享國家橋接。非金流所有權／合規邊（`BENEFICIAL_OWNER_OF`、`EXEMPTED_RULE`）金額固定為 `0.0`，Betweenness 與 Louvain 皆執行於**無權重異質調查拓樸**。
 - **核心量化結果**：
-  - **Louvain 社群偵測**：共偵測 `247` 個社群，**模組度 Q = `0.9075`**（動態持久化至 `:GraphMLMetadata {id: 'LATEST'}` 並由 `GET /api/ml/metrics` 讀取）。
+  - **Louvain 社群偵測**：於無權重拓樸上共偵測 `190` 個社群，**模組度 Q = `0.7555`**（動態持久化至 `:GraphMLMetadata {id: 'LATEST'}` 並由 `GET /api/ml/metrics` 讀取）。
   - **前 3 大結構轉運咽喉**：`HSBC`（`HKG`，BC `0.000050`）、`JSC Norvik Banka`（`LVA`，BC `0.000008`）、`AS Expobank`（`LVA`，BC `0.000005`）。
 - **結構性風險指數（`mlRiskScore`）**：為維持 API Schema 相容性保留欄位名 `mlRiskScore`，實際為**非監督式圖結構中心性指標**（案件無向子圖上計算 `0.70 × Betweenness + 0.30 × Degree` 後 Min-Max 正規化至 `[0.15, 1.00]`），**並非**監督式分類模型預測之洗錢機率。
 
@@ -185,7 +185,10 @@ cd frontend && npm install && npm run dev
 | **嚴格無跨鏈污染通過率（100% Recall 且 0 錯誤歸因）** | `3 / 5` | `5 / 5` | `+2` |
 
 - **實證重點**：兩者在單一案件範圍內的 Q1、Q2、Q4 均達 `100%` 實體召回率（平手）；GraphRAG 的實質優勢體現在 **Q3**（傳統 RAG 雖命中關鍵字卻將 Chain B/C 的 `Baltic Crest Holdings` 與 `Valkyrie Nordics Ltd.` 錯誤歸因至 Meridian Clearing Hub 下游）與 **Q5**（跨三條鏈全域計數突破 Top-5 切片上限，傳統 RAG 僅 `25.0%`，GraphRAG 達 `100.0%`）。
-- **檢索架構揭露**：ARGUS GraphRAG 採用 **6 組預定義確定性 Cypher 查詢模板** 搭配 Top-3 法規向量檢索（非開放式 LLM Text-to-Cypher）。
+- **檢索架構、引用邊界與展示安全揭露**：
+  - **模板化 GraphRAG**：採用 **6 組預定義確定性 Cypher 查詢模板** 搭配 Top-3 法規向量檢索（非開放式 LLM Text-to-Cypher）。
+  - **可解釋性原型邊界**：圖譜節點高亮係依據回答中的實體匹配，法規卡片顯示向量檢索結果；系統尚未進行逐句語意蘊含（Claim-to-Evidence）驗證。
+  - **本機展示用 Cypher Console**：為支援現場互動示範 `MERGE` / `SET` 本體推論，Console 預設於受控本機環境開放特定寫入語法；現有 Regex Guardrail 屬展示防誤刪護欄，非生產環境資料庫權限隔離（RBAC）。
 
 ![Traditional RAG vs GraphRAG Benchmark](docs/figures/rag_vs_graphrag_benchmark.png)
 

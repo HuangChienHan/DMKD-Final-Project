@@ -331,6 +331,40 @@ def write_comparison_report(
         )
         lines.append(f"| **{r['id']}** | {prompt_cell} | {trad_cell} | {graph_cell} |")
 
+    # 動態彙整 Section 4.1 觀測結果，避免重跑後報告結論與實測數值脫節
+    tie_qids = [
+        r["id"]
+        for r in results
+        if abs(r["traditional"]["recall"] - r["graphrag"]["recall"]) <= 1e-6
+        and len(r["traditional"]["contaminated"]) == len(r["graphrag"]["contaminated"])
+    ]
+    contam_items = [
+        r for r in results if len(r["traditional"]["contaminated"]) > 0
+    ]
+    q5_item = next((r for r in results if r["id"] == "Q5"), None)
+
+    tie_summary = ", ".join(tie_qids) if tie_qids else "None"
+    if contam_items:
+        contam_desc = "; ".join(
+            f"**{r['id']}** (Traditional RAG Recall `{r['traditional']['recall'] * 100:.1f}%`, "
+            f"but erroneously included `{', '.join(r['traditional']['contaminated'])}`; "
+            f"GraphRAG Recall `{r['graphrag']['recall'] * 100:.1f}%`, `0` false positives)"
+            for r in contam_items
+        )
+    else:
+        contam_desc = "No cross-chain contamination was detected in this run."
+
+    if q5_item is not None:
+        q5_desc = (
+            f"Counting all parallel split-ledger networks across Chains A, B, and C requires aggregating evidence "
+            f"across more than 5 separate chunks. In this run, Top-5 vector retrieval achieved "
+            f"`{q5_item['traditional']['recall'] * 100:.1f}%` Entity Recall (missed: "
+            f"`{', '.join(q5_item['traditional']['missed']) or 'None'}`), whereas Cypher graph aggregation achieved "
+            f"`{q5_item['graphrag']['recall'] * 100:.1f}%`."
+        )
+    else:
+        q5_desc = "Global pattern aggregation across Chains A, B, and C stresses Top-K vector chunk ceilings."
+
     lines.extend(
         [
             "",
@@ -338,14 +372,15 @@ def write_comparison_report(
             "",
             "## 4. Evidence-Grounded Analysis & Experimental Fairness Disclosure",
             "",
-            "### 4.1 Observed Performance Patterns (Aligned with Empirical Scores)",
-            "1. **Parity on Scoped Single-Case Queries (Q1, Q2, Q4)**: Because the synthetic corpus in `data/knowledge_base/case_documents.json` is compact and densely relevant to Chain A, Top-5 dense retrieval successfully surfaces the key Chain A chunks on Q1, Q2, and Q4—yielding a **100% Entity Recall tie** between both architectures. We explicitly preserve these ties rather than claiming universal GraphRAG superiority.",
-            "2. **Cross-Chain Attribution Contamination (Q3)**: Even when Entity Recall alone reports `100%` for Traditional RAG, flat Top-5 chunk retrieval lacks explicit graph-path scoping (`FIN_MERIDIAN -> ... -> ShellCompany`) and can conflate offshore shell companies from unrelated chains (Chain B/C) into Meridian Clearing Hub's answer. GraphRAG enforces structural path boundaries via Cypher.",
-            "3. **Global Pattern Aggregation Ceiling (Q5)**: Counting all parallel split-ledger networks across Chains A, B, and C requires aggregating evidence across more than 5 separate chunks. A Top-5 vector retriever hits a hard recall ceiling (`25.0%`), whereas Cypher graph aggregation deterministically returns all 3 networks and UBOs (`100.0%`).",
+            "### 4.1 Observed Performance Patterns (Dynamically Derived from This Run)",
+            f"1. **Parity on Scoped Single-Case Queries ({tie_summary})**: Because the synthetic corpus in `data/knowledge_base/case_documents.json` is compact and densely relevant to Chain A, Top-5 dense retrieval can surface the key Chain A chunks on scoped queries—yielding a clean tie on `{tie_summary}`. We explicitly preserve these ties rather than claiming universal GraphRAG superiority.",
+            f"2. **Cross-Chain Attribution Contamination**: Flat Top-5 chunk retrieval lacks explicit graph-path scoping (`FIN_MERIDIAN -> ... -> ShellCompany`) and can conflate offshore shell companies from unrelated chains (Chain B/C). Observed in this run: {contam_desc}. GraphRAG enforces structural path boundaries via Cypher.",
+            f"3. **Global Pattern Aggregation Ceiling (Q5)**: {q5_desc}",
             "",
-            "### 4.2 Retrieval Scope Asymmetry & Benchmark Limitations",
+            "### 4.2 Retrieval Scope Asymmetry & Case Study Evaluation Limitations",
+            "- **Case Study Framing**: With 5 curated AML questions, this experiment is positioned as a **small-scale Case Study Evaluation** illustrating structural failure modes (cross-chain conflation and Top-K aggregation ceilings) rather than large-scale statistical generalization.",
             "- **Retrieval Scope**: Traditional RAG is constrained to Top-5 cosine-similarity text chunks (`traditional_rag_chunks_index`), whereas ARGUS GraphRAG combines Top-3 vector-retrieved regulation chunks (`fatf_regulation_index`) with 6 deterministic domain-curated Cypher subgraph templates over `caseTag = 'PROJECT_BLACKBOX'`. This architectural asymmetry is part of what the benchmark evaluates and should be interpreted as **Template-Based GraphRAG vs. Top-5 Flat Chunk RAG** rather than open-ended Text-to-Cypher.",
-            "- **Metric Scope**: Entity Recall checks expected entity presence and is paired here with a Cross-Chain Contamination check (`forbidden_entities`). With 5 curated AML questions, results demonstrate structural failure modes (cross-chain conflation and Top-K aggregation ceiling) rather than large-scale statistical generalization.",
+            "- **Metric Scope**: Entity Recall checks expected entity presence and is paired here with a keyword-based Cross-Chain Contamination check (`forbidden_entities`). Keyword matching cannot distinguish negated mentions (e.g., explicitly stating an entity does *not* belong to Chain A) and therefore serves as an automated screening signal rather than full relational correctness verification.",
             "",
         ]
     )
