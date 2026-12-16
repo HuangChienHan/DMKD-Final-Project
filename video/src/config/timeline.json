@@ -1,0 +1,2013 @@
+[
+  {
+    "id": "M01",
+    "start": 0,
+    "duration": 315,
+    "page": 1,
+    "source": "pages/1.png",
+    "title": "Project Blackbox",
+    "demo": false,
+    "audio": "voiceover/M01.wav",
+    "sfx": "audio/M01.wav",
+    "narration": "What if a missing connection could hide an entire financial network? Introducing Project Blackbox, powered by ARGUS, our interactive investigation system.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 132,
+        "text": "What if a missing connection could hide an entire financial network?",
+        "zh": "如果缺少一條連結，就能隱藏整個金融網絡呢？"
+      },
+      {
+        "from": 132,
+        "to": 201,
+        "text": "Introducing Project Blackbox,",
+        "zh": "為各位介紹 Project Blackbox"
+      },
+      {
+        "splitAtWord": 14,
+        "from": 201,
+        "to": 315,
+        "text": "powered by ARGUS, our interactive investigation system",
+        "zh": "由我們的互動調查系統 ARGUS 驅動"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "ARGUS Investigation OS",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "pages/1.png",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "- **畫面／操作：** 封面全螢幕，淡入；標題 PROJECT BLACKBOX / ARGUS Investigation OS 保持清晰。無系統點擊。",
+    "music": "music/M01.wav",
+    "speechFrames": 312,
+    "graphCue": 12
+  },
+  {
+    "id": "M02",
+    "start": 315,
+    "duration": 210,
+    "page": 2,
+    "source": "text:outline",
+    "title": "Investigation roadmap",
+    "demo": false,
+    "audio": "voiceover/M02.wav",
+    "sfx": "audio/M02.wav",
+    "narration": "We will explore our data, ontology, knowledge graph, evaluation, and interactive investigation.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 129,
+        "text": "We will explore our data, ontology, knowledge graph,",
+        "zh": "我們將探討資料、本體、知識圖譜"
+      },
+      {
+        "splitAtWord": 8,
+        "from": 129,
+        "to": 210,
+        "text": "evaluation, and interactive investigation",
+        "zh": "評估與互動式調查"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Outline",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "text:outline",
+        "wordIndex": 0,
+        "outline": [
+          "Introduction",
+          "Problem & Data",
+          "Ontology & Reasoning",
+          "System Design",
+          "Evaluation & Discovery",
+          "Demo & References"
+        ]
+      },
+      {
+        "frame": 88,
+        "label": "Meet our team",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "text:team",
+        "wordIndex": 6,
+        "members": [
+          {
+            "name": "Chien-Han Huang",
+            "studentId": "M11509105"
+          },
+          {
+            "name": "Wei-Shan Hsu",
+            "studentId": "M11509116"
+          }
+        ]
+      }
+    ],
+    "shot": "- **畫面／操作：** 以文字列出六項大綱，再切換至兩位組員的姓名與學號。",
+    "music": "music/M02.wav",
+    "speechFrames": 207,
+    "graphCue": 0
+  },
+  {
+    "id": "M03",
+    "start": 525,
+    "duration": 345,
+    "page": 4,
+    "source": "figures/4.png",
+    "title": "The broken ledger",
+    "demo": false,
+    "audio": "voiceover/M03.wav",
+    "sfx": "audio/M03.wav",
+    "narration": "Financial records often describe related entities using different identifiers. A missing relationship can stop a search even when supporting evidence exists in other documents.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 89,
+        "text": "Financial records often describe related entities",
+        "zh": "金融紀錄常以不同方式描述相關實體"
+      },
+      {
+        "splitAtWord": 6,
+        "from": 89,
+        "to": 159,
+        "text": "using different identifiers",
+        "zh": "使用的識別碼各不相同"
+      },
+      {
+        "from": 159,
+        "to": 221,
+        "text": "A missing relationship can stop a search",
+        "zh": "缺少一條關聯就可能讓搜尋中斷"
+      },
+      {
+        "splitAtWord": 16,
+        "from": 221,
+        "to": 345,
+        "text": "even when supporting evidence exists in other documents",
+        "zh": "即使其他文件中有佐證也一樣"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Payment",
+        "region": [
+          11,
+          63,
+          240,
+          90
+        ],
+        "zoom": 1.72,
+        "camera": [
+          131.0,
+          108.0
+        ],
+        "asset": "figures/4.png",
+        "wordIndex": 0
+      },
+      {
+        "frame": 150,
+        "label": "Missing link",
+        "region": [
+          249,
+          47,
+          85,
+          99
+        ],
+        "zoom": 2.05,
+        "camera": [
+          291.5,
+          96.5
+        ],
+        "asset": "figures/4.png",
+        "wordIndex": 9
+      }
+    ],
+    "shot": "- **畫面／操作：** 放大斷裂資金路徑的示意圖，先顯示付款，再停留於缺失關係；不要提前揭露 UBO。",
+    "music": "music/M03.wav",
+    "speechFrames": 342,
+    "graphCue": 0
+  },
+  {
+    "id": "M04",
+    "start": 870,
+    "duration": 330,
+    "page": 5,
+    "source": "figures/5.png",
+    "title": "Core contributions",
+    "demo": false,
+    "audio": "voiceover/M04.wav",
+    "sfx": "audio/M04.wav",
+    "narration": "Our approach combines formal ontology, graph-based retrieval, network analysis, and interactive evidence collection within a unified investigation workflow.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 94,
+        "text": "Our approach combines formal ontology,",
+        "zh": "我們的方法結合形式本體"
+      },
+      {
+        "splitAtWord": 5,
+        "from": 94,
+        "to": 183,
+        "text": "graph-based retrieval, network analysis,",
+        "zh": "圖譜檢索、網絡分析"
+      },
+      {
+        "splitAtWord": 9,
+        "from": 183,
+        "to": 236,
+        "text": "and interactive evidence collection",
+        "zh": "以及互動式證據蒐集"
+      },
+      {
+        "splitAtWord": 13,
+        "from": 236,
+        "to": 330,
+        "text": "within a unified investigation workflow",
+        "zh": "並整合在同一套調查流程中"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Ontology",
+        "region": [
+          12,
+          11,
+          236,
+          105
+        ],
+        "zoom": 1.52,
+        "camera": [
+          130.0,
+          63.5
+        ],
+        "asset": "figures/5.png",
+        "wordIndex": 0
+      },
+      {
+        "frame": 85,
+        "label": "Hybrid GraphRAG",
+        "region": [
+          251,
+          11,
+          237,
+          105
+        ],
+        "zoom": 1.52,
+        "camera": [
+          369.5,
+          63.5
+        ],
+        "asset": "figures/5.png",
+        "wordIndex": 5
+      },
+      {
+        "frame": 137,
+        "label": "Graph ML",
+        "region": [
+          251,
+          119,
+          237,
+          103
+        ],
+        "zoom": 1.52,
+        "camera": [
+          369.5,
+          170.5
+        ],
+        "asset": "figures/5.png",
+        "wordIndex": 7
+      },
+      {
+        "asset": "figures/5.png",
+        "label": "Investigation workflow",
+        "zoom": 1,
+        "region": null,
+        "camera": [
+          250,
+          117
+        ],
+        "frame": 185,
+        "wordIndex": 10
+      }
+    ],
+    "shot": "- **畫面／操作：** 依序強調 ontology、GraphRAG、Graph ML、interactive investigation 等既有貢獻項目。",
+    "music": "music/M04.wav",
+    "speechFrames": 327,
+    "graphCue": 0
+  },
+  {
+    "id": "M05",
+    "start": 1200,
+    "duration": 750,
+    "page": 6,
+    "source": "figures/6.png",
+    "title": "Dataset & data analysis",
+    "demo": false,
+    "audio": "voiceover/M05.wav",
+    "sfx": "audio/M05.wav",
+    "narration": "Our dataset combines FinCEN records with three synthetic investigation networks. The real-world data contains 4,507 suspicious activity reports and 2,763 entities. The synthetic cases total $106.9 million. Shared country nodes connect the data layers, while individual investigation networks remain distinct.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 59,
+        "text": "Our dataset combines FinCEN records",
+        "zh": "我們的資料集結合了 FinCEN 紀錄"
+      },
+      {
+        "splitAtWord": 5,
+        "from": 59,
+        "to": 158,
+        "text": "with three synthetic investigation networks",
+        "zh": "與三個合成調查網絡"
+      },
+      {
+        "from": 158,
+        "to": 310,
+        "text": "The real-world data contains 4,507 suspicious activity reports",
+        "zh": "真實資料包含 4,507 份可疑活動報告"
+      },
+      {
+        "splitAtWord": 18,
+        "from": 310,
+        "to": 429,
+        "text": "and 2,763 entities",
+        "zh": "以及 2,763 個實體"
+      },
+      {
+        "from": 429,
+        "to": 568,
+        "text": "The synthetic cases total $106.9 million",
+        "zh": "合成案件總金額為 1 億 690 萬美元"
+      },
+      {
+        "from": 568,
+        "to": 651,
+        "text": "Shared country nodes connect the data layers,",
+        "zh": "共用的國家節點連結各個資料層"
+      },
+      {
+        "splitAtWord": 34,
+        "from": 651,
+        "to": 750,
+        "text": "while individual investigation networks remain distinct",
+        "zh": "各調查網絡仍各自獨立"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "FinCEN records",
+        "region": [
+          9,
+          9,
+          237,
+          196
+        ],
+        "zoom": 1.14,
+        "camera": [
+          127.5,
+          107.0
+        ],
+        "asset": "figures/6.png",
+        "wordIndex": 0
+      },
+      {
+        "frame": 420,
+        "label": "Synthetic cases",
+        "region": [
+          253,
+          9,
+          238,
+          196
+        ],
+        "zoom": 1.14,
+        "camera": [
+          372.0,
+          107.0
+        ],
+        "asset": "figures/6.png",
+        "wordIndex": 21
+      },
+      {
+        "frame": 559,
+        "label": "Shared Country nodes",
+        "region": [
+          9,
+          204,
+          482,
+          23
+        ],
+        "zoom": 1,
+        "camera": [
+          250.0,
+          215.5
+        ],
+        "asset": "figures/6.png",
+        "wordIndex": 27
+      }
+    ],
+    "shot": "- **畫面／操作：** 00:40 真實 FinCEN 資料區；00:52 合成案件區；01:00 強調共享 Country 節點與三條獨立案件鏈。使用現有資料圖，不將真實資料金額與合成案例相加。",
+    "music": "music/M05.wav",
+    "speechFrames": 747,
+    "graphCue": 0
+  },
+  {
+    "id": "M06",
+    "start": 1950,
+    "duration": 555,
+    "page": 7,
+    "source": "figures/7.png",
+    "title": "Ontology design",
+    "demo": false,
+    "audio": "voiceover/M06.wav",
+    "sfx": "audio/M06.wav",
+    "narration": "Our OWL ontology defines financial entities, jurisdictions, and their relationships. A shell company registered in a high-risk jurisdiction satisfies our HighRiskShellEntity class definition. These jurisdiction classifications are synthetic assumptions defined specifically for this project.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 106,
+        "text": "Our OWL ontology defines financial entities,",
+        "zh": "我們的 OWL 本體定義了金融實體"
+      },
+      {
+        "splitAtWord": 6,
+        "from": 106,
+        "to": 175,
+        "text": "jurisdictions, and their relationships",
+        "zh": "司法管轄區及其相互關係"
+      },
+      {
+        "from": 175,
+        "to": 261,
+        "text": "A shell company registered in a high-risk jurisdiction",
+        "zh": "在高風險司法管轄區登記的空殼公司"
+      },
+      {
+        "splitAtWord": 18,
+        "from": 261,
+        "to": 394,
+        "text": "satisfies our HighRiskShellEntity class definition",
+        "zh": "符合我們對 HighRiskShellEntity 類別的定義"
+      },
+      {
+        "from": 394,
+        "to": 482,
+        "text": "These jurisdiction classifications are synthetic assumptions",
+        "zh": "這些管轄區分類是模擬假設"
+      },
+      {
+        "splitAtWord": 29,
+        "from": 482,
+        "to": 555,
+        "text": "defined specifically for this project",
+        "zh": "專為本專案而設定"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "VendorEntity",
+        "region": [
+          15,
+          117,
+          66,
+          36
+        ],
+        "zoom": 3,
+        "camera": [
+          48.0,
+          135.0
+        ],
+        "asset": "figures/7.png",
+        "wordIndex": 0
+      },
+      {
+        "frame": 97,
+        "label": "Jurisdiction",
+        "region": [
+          234,
+          72,
+          85,
+          130
+        ],
+        "zoom": 1.65,
+        "camera": [
+          276.5,
+          137.0
+        ],
+        "asset": "figures/7.png",
+        "wordIndex": 6
+      },
+      {
+        "frame": 166,
+        "label": "ShellCompany",
+        "region": [
+          80,
+          117,
+          66,
+          36
+        ],
+        "zoom": 3,
+        "camera": [
+          113.0,
+          135.0
+        ],
+        "asset": "figures/7.png",
+        "wordIndex": 10
+      },
+      {
+        "frame": 194,
+        "label": "registeredIn",
+        "region": [
+          330,
+          154,
+          157,
+          26
+        ],
+        "zoom": 2.65,
+        "camera": [
+          408.5,
+          167.0
+        ],
+        "asset": "figures/7.png",
+        "wordIndex": 13
+      },
+      {
+        "asset": "figures/7.png",
+        "label": "HighRiskShellEntity",
+        "zoom": 2,
+        "region": [
+          18,
+          164,
+          201,
+          36
+        ],
+        "camera": [
+          118.5,
+          182.0
+        ],
+        "frame": 252,
+        "wordIndex": 18
+      },
+      {
+        "asset": "figures/7.png",
+        "label": "Synthetic assumptions",
+        "zoom": 1,
+        "region": [
+          9,
+          205,
+          482,
+          21
+        ],
+        "camera": [
+          250.0,
+          215.5
+        ],
+        "frame": 385,
+        "wordIndex": 23
+      }
+    ],
+    "shot": "- **畫面／操作：** 依序放大 VendorEntity、ShellCompany、Jurisdiction、registeredIn；畫面可加上兩種不同色框區別公司及國家。",
+    "music": "music/M06.wav",
+    "speechFrames": 552,
+    "graphCue": 0
+  },
+  {
+    "id": "M07",
+    "start": 2505,
+    "duration": 645,
+    "page": 8,
+    "source": "figures/8.png",
+    "title": "Semantic reasoning",
+    "demo": false,
+    "audio": "voiceover/M07.wav",
+    "sfx": "audio/M07.wav",
+    "narration": "We implement two key reasoning mechanisms. A shared tax identifier supports entity resolution through an OWL key. Subclass reasoning supports semantic classification. We validate our formal ontology using the HermiT reasoner, then materialize selected reasoning results in Neo4j using Cypher rules.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 93,
+        "text": "We implement two key reasoning mechanisms",
+        "zh": "我們實作了兩種關鍵推理機制"
+      },
+      {
+        "from": 93,
+        "to": 187,
+        "text": "A shared tax identifier supports entity resolution",
+        "zh": "共用的稅籍編號有助於實體解析"
+      },
+      {
+        "splitAtWord": 13,
+        "from": 187,
+        "to": 263,
+        "text": "through an OWL key",
+        "zh": "做法是將它用作 OWL 識別鍵"
+      },
+      {
+        "from": 263,
+        "to": 366,
+        "text": "Subclass reasoning supports semantic classification",
+        "zh": "子類別推理支援語意分類"
+      },
+      {
+        "from": 366,
+        "to": 475,
+        "text": "We validate our formal ontology using the HermiT reasoner,",
+        "zh": "我們用 HermiT 推理器驗證形式本體"
+      },
+      {
+        "splitAtWord": 31,
+        "from": 475,
+        "to": 548,
+        "text": "then materialize selected reasoning results",
+        "zh": "再將選定的推理結果物化"
+      },
+      {
+        "splitAtWord": 36,
+        "from": 548,
+        "to": 645,
+        "text": "in Neo4j using Cypher rules",
+        "zh": "在 Neo4j 中以 Cypher 規則實作"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "owl:hasKey  /  owl:sameAs",
+        "region": [
+          10,
+          10,
+          236,
+          150
+        ],
+        "zoom": 1.46,
+        "camera": [
+          128.0,
+          85.0
+        ],
+        "asset": "figures/8.png",
+        "wordIndex": 0
+      },
+      {
+        "frame": 254,
+        "label": "rdfs:subClassOf",
+        "region": [
+          248,
+          10,
+          242,
+          150
+        ],
+        "zoom": 1.46,
+        "camera": [
+          369.0,
+          85.0
+        ],
+        "asset": "figures/8.png",
+        "wordIndex": 17
+      },
+      {
+        "frame": 357,
+        "label": "HermiT reasoner",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "media/02_hermit_reasoner.png",
+        "wordIndex": 22
+      },
+      {
+        "frame": 429,
+        "label": "Same individual",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "media/03_sameas_chain_a.png",
+        "wordIndex": 29
+      },
+      {
+        "frame": 480,
+        "label": "Equivalent class",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "media/08_equivalent_class.png",
+        "wordIndex": 32
+      },
+      {
+        "frame": 539,
+        "label": "Offline verification",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "figures/8.png",
+        "wordIndex": 36
+      }
+    ],
+    "shot": "- **畫面／操作：** 01:23 放大 owl:hasKey / owl:sameAs 規則；01:30 放大 rdfs:subClassOf 規則；01:36 切入既有 Protégé/HermiT 驗證截圖，突出一致性、同一性及分類結果；01:43 回投影片。",
+    "music": "music/M07.wav",
+    "speechFrames": 642,
+    "graphCue": 0
+  },
+  {
+    "id": "M08",
+    "start": 3150,
+    "duration": 405,
+    "page": 9,
+    "source": "figures/9.png",
+    "title": "Knowledge graph construction",
+    "demo": false,
+    "audio": "voiceover/M08.wav",
+    "sfx": "audio/M08.wav",
+    "narration": "We map the financial records into a unified Neo4j knowledge graph. It preserves transaction paths, entity identifiers, and shared country nodes, allowing investigators to explore financial relationships directly.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 137,
+        "text": "We map the financial records into a unified Neo4j knowledge graph",
+        "zh": "我們把金融紀錄整合成一張 Neo4j 知識圖譜"
+      },
+      {
+        "from": 137,
+        "to": 241,
+        "text": "It preserves transaction paths, entity identifiers,",
+        "zh": "圖譜保留交易路徑與實體識別碼"
+      },
+      {
+        "splitAtWord": 17,
+        "from": 241,
+        "to": 293,
+        "text": "and shared country nodes,",
+        "zh": "不同實體共用國家節點"
+      },
+      {
+        "splitAtWord": 21,
+        "from": 293,
+        "to": 405,
+        "text": "allowing investigators to explore financial relationships directly",
+        "zh": "調查員可直接探索金融關聯"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "FinCEN",
+        "region": [
+          8,
+          11,
+          153,
+          196
+        ],
+        "zoom": 1.14,
+        "camera": [
+          84.5,
+          109.0
+        ],
+        "asset": "figures/9.png",
+        "wordIndex": 0
+      },
+      {
+        "frame": 128,
+        "label": "Neo4j  /  Chain A",
+        "region": [
+          261,
+          11,
+          230,
+          196
+        ],
+        "zoom": 1.14,
+        "camera": [
+          376.0,
+          109.0
+        ],
+        "asset": "figures/9.png",
+        "trace": [
+          "M512.61 105.44 H535.94",
+          "M691.63 189.15 H568.97",
+          "M499.73 214.44 V240.91",
+          "M636.39 268.43 H568.97"
+        ],
+        "wordIndex": 11
+      },
+      {
+        "frame": 239,
+        "label": "Shared Country node",
+        "region": [
+          170,
+          74,
+          83,
+          79
+        ],
+        "zoom": 2.45,
+        "camera": [
+          211.5,
+          113.5
+        ],
+        "asset": "figures/9.png",
+        "wordIndex": 18
+      },
+      {
+        "asset": "figures/9.png",
+        "label": "Transaction paths",
+        "zoom": 1,
+        "region": null,
+        "camera": [
+          250,
+          117
+        ],
+        "trace": [
+          "M219.66 162.54 H257.28",
+          "M434.39 189.15 H382.49"
+        ],
+        "frame": 284,
+        "wordIndex": 21
+      }
+    ],
+    "shot": "- **畫面／操作：** 顯示 KG 建構圖，從資料輸入、映射至 Neo4j；用游標或框線強調共享 Country 節點。",
+    "music": "music/M08.wav",
+    "speechFrames": 402,
+    "graphCue": 0
+  },
+  {
+    "id": "M09",
+    "start": 3555,
+    "duration": 495,
+    "page": 10,
+    "source": "figures/10.png",
+    "title": "Hybrid GraphRAG",
+    "demo": false,
+    "audio": "voiceover/M09.wav",
+    "sfx": "audio/M09.wav",
+    "narration": "Our GraphRAG system combines vector retrieval with structured Cypher queries. The language model receives relevant anti-money laundering indicators and graph evidence. A dedicated guardrail prevents unsupported conclusions when the required investigation path is missing.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 86,
+        "text": "Our GraphRAG system combines vector retrieval",
+        "zh": "我們的 GraphRAG 系統結合向量檢索"
+      },
+      {
+        "splitAtWord": 6,
+        "from": 86,
+        "to": 155,
+        "text": "with structured Cypher queries",
+        "zh": "與結構化 Cypher 查詢"
+      },
+      {
+        "from": 155,
+        "to": 257,
+        "text": "The language model receives relevant anti-money laundering indicators",
+        "zh": "語言模型會取得相關的洗錢防制指標"
+      },
+      {
+        "splitAtWord": 18,
+        "from": 257,
+        "to": 314,
+        "text": "and graph evidence",
+        "zh": "以及圖譜證據"
+      },
+      {
+        "from": 314,
+        "to": 401,
+        "text": "A dedicated guardrail prevents unsupported conclusions",
+        "zh": "專門的防護機制會阻止缺乏依據的結論"
+      },
+      {
+        "splitAtWord": 27,
+        "from": 401,
+        "to": 495,
+        "text": "when the required investigation path is missing",
+        "zh": "在必要的調查路徑缺失時啟動"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "User question",
+        "region": [
+          8,
+          12,
+          78,
+          146
+        ],
+        "zoom": 1.48,
+        "camera": [
+          47.0,
+          85.0
+        ],
+        "asset": "figures/10.png",
+        "wordIndex": 0
+      },
+      {
+        "frame": 50,
+        "label": "AML vector retrieval",
+        "region": [
+          167,
+          15,
+          99,
+          54
+        ],
+        "zoom": 2.5,
+        "camera": [
+          216.5,
+          42.0
+        ],
+        "asset": "figures/10.png",
+        "wordIndex": 4
+      },
+      {
+        "frame": 86,
+        "label": "Predefined Cypher",
+        "region": [
+          251,
+          84,
+          93,
+          50
+        ],
+        "zoom": 2.5,
+        "camera": [
+          297.5,
+          109.0
+        ],
+        "asset": "figures/10.png",
+        "wordIndex": 7
+      },
+      {
+        "frame": 146,
+        "label": "LLM synthesis",
+        "region": [
+          352,
+          41,
+          139,
+          99
+        ],
+        "zoom": 1.98,
+        "camera": [
+          421.5,
+          90.5
+        ],
+        "asset": "figures/10.png",
+        "wordIndex": 10
+      },
+      {
+        "frame": 305,
+        "label": "Broken-ledger guardrail",
+        "region": [
+          156,
+          140,
+          95,
+          37
+        ],
+        "zoom": 2.8,
+        "camera": [
+          203.5,
+          158.5
+        ],
+        "asset": "figures/10.png",
+        "wordIndex": 21
+      }
+    ],
+    "shot": "- **畫面／操作：** 顯示架構圖；依序強調使用者問題、向量檢索專題 AML 指標、預定義 Cypher 查詢、LLM 回答。",
+    "music": "music/M09.wav",
+    "speechFrames": 492,
+    "graphCue": 0
+  },
+  {
+    "id": "M10",
+    "start": 4050,
+    "duration": 660,
+    "page": 11,
+    "source": "figures/11.png",
+    "title": "Flat RAG vs. GraphRAG",
+    "demo": false,
+    "audio": "voiceover/M10.wav",
+    "sfx": "audio/M10.wav",
+    "narration": "We evaluate Flat RAG and GraphRAG using the same five questions and model settings. Average recall increases from 85% to 100%. Cross-chain errors decrease from 2 to 0 in question 3. Global aggregation recall improves from 25% to 100%.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 81,
+        "text": "We evaluate Flat RAG and GraphRAG",
+        "zh": "我們比較 Flat RAG 與 GraphRAG"
+      },
+      {
+        "splitAtWord": 6,
+        "from": 81,
+        "to": 199,
+        "text": "using the same five questions and model settings",
+        "zh": "兩者使用相同的五個問題與模型設定"
+      },
+      {
+        "from": 199,
+        "to": 326,
+        "text": "Average recall increases from 85% to 100%",
+        "zh": "平均召回率從 85% 提升至 100%"
+      },
+      {
+        "from": 326,
+        "to": 500,
+        "text": "Cross-chain errors decrease from 2 to 0 in question 3",
+        "zh": "第三題的跨鏈錯誤從 2 次降至 0 次"
+      },
+      {
+        "from": 500,
+        "to": 648,
+        "text": "Global aggregation recall improves from 25% to 100%",
+        "zh": "全域聚合召回率從 25% 升至 100%"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Same model  /  Five questions",
+        "region": [
+          10,
+          113,
+          480,
+          114
+        ],
+        "zoom": 1,
+        "camera": [
+          250.0,
+          170.0
+        ],
+        "asset": "figures/11.png",
+        "wordIndex": 0
+      },
+      {
+        "frame": 190,
+        "label": "Macro recall",
+        "region": [
+          10,
+          10,
+          236,
+          54
+        ],
+        "zoom": 1.84,
+        "camera": [
+          128.0,
+          37.0
+        ],
+        "asset": "figures/11.png",
+        "wordIndex": 14
+      },
+      {
+        "frame": 317,
+        "label": "Q3  /  Cross-chain errors",
+        "region": [
+          10,
+          64,
+          236,
+          50
+        ],
+        "zoom": 1.84,
+        "camera": [
+          128.0,
+          89.0
+        ],
+        "asset": "figures/11.png",
+        "wordIndex": 21
+      },
+      {
+        "frame": 491,
+        "label": "Q5  /  Global recall",
+        "region": [
+          253,
+          64,
+          237,
+          50
+        ],
+        "zoom": 1.84,
+        "camera": [
+          371.5,
+          89.0
+        ],
+        "asset": "figures/11.png",
+        "wordIndex": 31
+      }
+    ],
+    "shot": "- **畫面／操作：** 顯示最新 benchmark 圖表；02:15 強調同五題及模型；02:22 Macro Recall 85%→100%；02:28 Q3 跨案件錯誤 2→0；02:33 Q5 25%→100%。",
+    "music": "music/M10.wav",
+    "speechFrames": 643,
+    "graphCue": 0
+  },
+  {
+    "id": "M11",
+    "start": 4710,
+    "duration": 390,
+    "page": 11,
+    "source": "media/TestD.mp4",
+    "title": "Flat RAG — Initial State",
+    "demo": false,
+    "audio": "voiceover/M11.wav",
+    "sfx": "audio/M11.wav",
+    "narration": "Flat RAG also performs well when the required facts exist in text documents. Our strongest measured improvements are in global aggregation and cross-chain error control.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 64,
+        "text": "Flat RAG also performs well",
+        "zh": "Flat RAG 也能有良好表現"
+      },
+      {
+        "splitAtWord": 5,
+        "from": 64,
+        "to": 184,
+        "text": "when the required facts exist in text documents",
+        "zh": "前提是文字文件中有所需事實"
+      },
+      {
+        "from": 184,
+        "to": 244,
+        "text": "Our strongest measured improvements",
+        "zh": "實測中改善最顯著的項目"
+      },
+      {
+        "splitAtWord": 17,
+        "from": 244,
+        "to": 294,
+        "text": "are in global aggregation",
+        "zh": "是全域聚合"
+      },
+      {
+        "splitAtWord": 21,
+        "from": 294,
+        "to": 369,
+        "text": "and cross-chain error control",
+        "zh": "以及跨鏈錯誤控制"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Archive  /  Test D",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "media/TestD.mp4",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "Test D 實錄，放大 Flat RAG 回覆與 Elena Volkova。原錄影列出檢索來源，未顯示 Chunk 編號。",
+    "music": "music/M11.wav",
+    "speechFrames": 364,
+    "graphCue": 0
+  },
+  {
+    "id": "M12",
+    "start": 5100,
+    "duration": 750,
+    "page": 12,
+    "source": "figures/12.png",
+    "title": "Graph ML & knowledge discovery",
+    "demo": false,
+    "audio": "voiceover/M12.wav",
+    "sfx": "audio/M12.wav",
+    "narration": "We apply betweenness centrality to identify entities connecting different parts of the network. Louvain community detection discovers 190 communities with modularity around 0.756. Three of the top five central entities are associated with Latvia. These results provide structural clues for further investigation. They do not establish criminal activity.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 55,
+        "text": "We apply betweenness centrality",
+        "zh": "我們運用中介中心性"
+      },
+      {
+        "splitAtWord": 4,
+        "from": 55,
+        "to": 180,
+        "text": "to identify entities connecting different parts of the network",
+        "zh": "找出連接網絡不同部分的實體"
+      },
+      {
+        "from": 180,
+        "to": 293,
+        "text": "Louvain community detection discovers 190 communities",
+        "zh": "Louvain 社群偵測找出 190 個社群"
+      },
+      {
+        "splitAtWord": 19,
+        "from": 293,
+        "to": 424,
+        "text": "with modularity around 0.756",
+        "zh": "模組度約為 0.756"
+      },
+      {
+        "from": 424,
+        "to": 490,
+        "text": "Three of the top five central entities",
+        "zh": "中心性最高的五個實體中有三個"
+      },
+      {
+        "splitAtWord": 30,
+        "from": 490,
+        "to": 562,
+        "text": "are associated with Latvia",
+        "zh": "與拉脫維亞有關"
+      },
+      {
+        "from": 562,
+        "to": 678,
+        "text": "These results provide structural clues for further investigation",
+        "zh": "這些結果為後續調查提供結構線索"
+      },
+      {
+        "from": 678,
+        "to": 750,
+        "text": "They do not establish criminal activity",
+        "zh": "但無法證明有犯罪行為"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Betweenness centrality",
+        "region": [
+          9,
+          50,
+          256,
+          140
+        ],
+        "zoom": 1.55,
+        "camera": [
+          137.0,
+          120.0
+        ],
+        "asset": "figures/12.png",
+        "wordIndex": 0
+      },
+      {
+        "frame": 171,
+        "label": "Louvain communities",
+        "region": [
+          264,
+          50,
+          228,
+          140
+        ],
+        "zoom": 1.55,
+        "camera": [
+          378.0,
+          120.0
+        ],
+        "asset": "figures/12.png",
+        "wordIndex": 13
+      },
+      {
+        "asset": "figures/12.png",
+        "label": "190 communities   /   Q = 0.7555",
+        "zoom": 1.48,
+        "region": [
+          174,
+          9,
+          317,
+          40
+        ],
+        "camera": [
+          332.5,
+          29.0
+        ],
+        "frame": 284,
+        "wordIndex": 19
+      },
+      {
+        "asset": "figures/12.png",
+        "label": "Latvia   /   3 of 5",
+        "zoom": 1,
+        "region": [
+          9,
+          189,
+          482,
+          38
+        ],
+        "camera": [
+          250.0,
+          208.0
+        ],
+        "frame": 415,
+        "wordIndex": 23
+      }
+    ],
+    "shot": "- **畫面／操作：** 02:50 Betweenness Centrality 排名；03:00 Louvain communities；03:10 強調 `190 communities`、`Q = 0.7555` 及 Latvia 的結構性觀察。最後 1 秒停在圖表，硬切 Demo。",
+    "music": "music/M12.wav",
+    "speechFrames": 747,
+    "graphCue": 0
+  },
+  {
+    "id": "D01",
+    "start": 5850,
+    "duration": 195,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "ARGUS  |  PROJECT BLACKBOX",
+    "demo": true,
+    "audio": "voiceover/D01.wav",
+    "sfx": "audio/D01.wav",
+    "narration": "A $48.5 million transfer. The money trail stops here.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 107,
+        "text": "A $48.5 million transfer",
+        "zh": "一筆 4,850 萬美元的轉帳"
+      },
+      {
+        "from": 107,
+        "to": 182,
+        "text": "The money trail stops here",
+        "zh": "資金線索在這裡中斷了"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "ACT 1 — The Broken Ledger",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D01.wav",
+    "speechFrames": 177,
+    "graphCue": 0
+  },
+  {
+    "id": "D02",
+    "start": 6045,
+    "duration": 150,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "Trace OPEX-704",
+    "demo": true,
+    "audio": "voiceover/D02.wav",
+    "sfx": "audio/D02.wav",
+    "narration": "The direct graph query finds no downstream path.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 126,
+        "text": "The direct graph query finds no downstream path",
+        "zh": "直接查詢圖譜，找不到下游路徑"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Cypher Console   /   Macro 01",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D02.wav",
+    "speechFrames": 121,
+    "graphCue": 0
+  },
+  {
+    "id": "D03",
+    "start": 6195,
+    "duration": 225,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "GraphRAG  /  Initial query",
+    "demo": true,
+    "audio": "voiceover/D03.wav",
+    "sfx": "audio/D03.wav",
+    "narration": "GraphRAG identifies the missing evidence and cannot yet determine the beneficial owner.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 85,
+        "text": "GraphRAG identifies the missing evidence",
+        "zh": "GraphRAG 指出證據缺口"
+      },
+      {
+        "splitAtWord": 5,
+        "from": 85,
+        "to": 186,
+        "text": "and cannot yet determine the beneficial owner",
+        "zh": "目前仍無法確認實質受益人"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Capture the original agent response",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D03.wav",
+    "speechFrames": 181,
+    "graphCue": 61
+  },
+  {
+    "id": "D04",
+    "start": 6420,
+    "duration": 210,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "Supplier Tax ID Cross-Check",
+    "demo": true,
+    "audio": "voiceover/D04.wav",
+    "sfx": "audio/D04.wav",
+    "narration": "But a document in the virtual investigation room reveals a shared tax ID.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 103,
+        "text": "But a document in the virtual investigation room",
+        "zh": "但虛擬調查室裡的一份文件"
+      },
+      {
+        "splitAtWord": 8,
+        "from": 103,
+        "to": 186,
+        "text": "reveals a shared tax ID",
+        "zh": "揭露了共用的稅籍編號"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "iStaging   /   Supplier records",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D04.wav",
+    "speechFrames": 181,
+    "graphCue": 0
+  },
+  {
+    "id": "D05",
+    "start": 6630,
+    "duration": 270,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "owl:sameAs Merge",
+    "demo": true,
+    "audio": "voiceover/D05.wav",
+    "sfx": "audio/D05.wav",
+    "narration": "We apply the entity resolution rule. A new SAME_AS relationship connects the two vendor records.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 94,
+        "text": "We apply the entity resolution rule",
+        "zh": "我們套用實體解析規則"
+      },
+      {
+        "from": 94,
+        "to": 155,
+        "text": "A new SAME_AS relationship",
+        "zh": "新建立的 SAME_AS 關係"
+      },
+      {
+        "splitAtWord": 10,
+        "from": 155,
+        "to": 226,
+        "text": "connects the two vendor records",
+        "zh": "連結了兩筆供應商紀錄"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Cypher Console   /   Macro 02",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D05.wav",
+    "speechFrames": 221,
+    "graphCue": 109
+  },
+  {
+    "id": "D06",
+    "start": 6900,
+    "duration": 150,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "Offshore Shell Company Structure",
+    "demo": true,
+    "audio": "voiceover/D06.wav",
+    "sfx": "audio/D06.wav",
+    "narration": "The offshore documents support the recovered financial trail.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 128,
+        "text": "The offshore documents support the recovered financial trail",
+        "zh": "離岸文件佐證了重新追查到的資金流向"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "iStaging   /   Offshore memo",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D06.wav",
+    "speechFrames": 123,
+    "graphCue": 0
+  },
+  {
+    "id": "D07",
+    "start": 7050,
+    "duration": 360,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "GraphRAG  /  Repeat query",
+    "demo": true,
+    "audio": "voiceover/D07.wav",
+    "sfx": "audio/D07.wav",
+    "narration": "Now we ask the same question again. GraphRAG reveals three shell companies, a private trust, and Elena Volkova as the ultimate beneficial owner.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 102,
+        "text": "Now we ask the same question again",
+        "zh": "現在，我們再問一次相同的問題"
+      },
+      {
+        "from": 102,
+        "to": 186,
+        "text": "GraphRAG reveals three shell companies,",
+        "zh": "GraphRAG 揭示了三間空殼公司"
+      },
+      {
+        "splitAtWord": 12,
+        "from": 186,
+        "to": 234,
+        "text": "a private trust,",
+        "zh": "一個私人信託"
+      },
+      {
+        "splitAtWord": 15,
+        "from": 234,
+        "to": 348,
+        "text": "and Elena Volkova as the ultimate beneficial owner",
+        "zh": "以及最終實質受益人 Elena Volkova"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Replay the identical question",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D07.wav",
+    "speechFrames": 343,
+    "graphCue": 102
+  },
+  {
+    "id": "D08",
+    "start": 7410,
+    "duration": 120,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "Jurisdiction Taxonomy",
+    "demo": true,
+    "audio": "voiceover/D08.wav",
+    "sfx": "audio/D08.wav",
+    "narration": "The jurisdiction taxonomy provides another clue.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 100,
+        "text": "The jurisdiction taxonomy provides another clue",
+        "zh": "司法管轄區的分類體系提供了另一條線索"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "iStaging   /   Class hierarchy",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D08.wav",
+    "speechFrames": 95,
+    "graphCue": 0
+  },
+  {
+    "id": "D09",
+    "start": 7530,
+    "duration": 225,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "rdfs:subClassOf",
+    "demo": true,
+    "audio": "voiceover/D09.wav",
+    "sfx": "audio/D09.wav",
+    "narration": "Using subclass reasoning, we materialize risk relationships under our synthetic ontology.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 68,
+        "text": "Using subclass reasoning,",
+        "zh": "透過子類別推理"
+      },
+      {
+        "splitAtWord": 3,
+        "from": 68,
+        "to": 131,
+        "text": "we materialize risk relationships",
+        "zh": "我們將風險關係物化"
+      },
+      {
+        "splitAtWord": 7,
+        "from": 131,
+        "to": 206,
+        "text": "under our synthetic ontology",
+        "zh": "依據的是我們的合成本體"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Offshore Vault   /   Macro 03",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D09.wav",
+    "speechFrames": 201,
+    "graphCue": 68
+  },
+  {
+    "id": "D10",
+    "start": 7755,
+    "duration": 135,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "AML Red Flags Handbook",
+    "demo": true,
+    "audio": "voiceover/D10.wav",
+    "sfx": "audio/D10.wav",
+    "narration": "Our anti-money laundering indicators guide the evidence review.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 120,
+        "text": "Our anti-money laundering indicators guide the evidence review",
+        "zh": "洗錢防制指標引導我們審查證據"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Project-defined indicators",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D10.wav",
+    "speechFrames": 115,
+    "graphCue": 0
+  },
+  {
+    "id": "D11",
+    "start": 7890,
+    "duration": 135,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "Rule Change Approval Log",
+    "demo": true,
+    "audio": "voiceover/D11.wav",
+    "sfx": "audio/D11.wav",
+    "narration": "An audit log reveals a compliance rule override.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 120,
+        "text": "An audit log reveals a compliance rule override",
+        "zh": "稽核紀錄顯示，有人覆寫了合規規則"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Control override — review required",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D11.wav",
+    "speechFrames": 115,
+    "graphCue": 0
+  },
+  {
+    "id": "D12",
+    "start": 8025,
+    "duration": 300,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "Global Syndicate Scan",
+    "demo": true,
+    "audio": "voiceover/D12.wav",
+    "sfx": "audio/D12.wav",
+    "narration": "Finally, a global scan uncovers three investigation networks, totaling $106.9 million.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 154,
+        "text": "Finally, a global scan uncovers three investigation networks,",
+        "zh": "最後，全域掃描找出三個調查網絡"
+      },
+      {
+        "splitAtWord": 8,
+        "from": 154,
+        "to": 276,
+        "text": "totaling $106.9 million",
+        "zh": "合計 1 億 690 萬美元"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "3 networks | $106.9M initial disbursements",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D12.wav",
+    "speechFrames": 271,
+    "graphCue": 50
+  },
+  {
+    "id": "D13",
+    "start": 8325,
+    "duration": 120,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "Structural Risk",
+    "demo": true,
+    "audio": "voiceover/D13.wav",
+    "sfx": "audio/D13.wav",
+    "narration": "Network metrics guide further investigation.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 108,
+        "text": "Network metrics guide further investigation",
+        "zh": "網絡指標為後續調查指引方向"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Overlay   /   ML Metrics",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D13.wav",
+    "speechFrames": 103,
+    "graphCue": 0
+  },
+  {
+    "id": "D14",
+    "start": 8445,
+    "duration": 105,
+    "page": 13,
+    "source": "edl:demo",
+    "title": "ARGUS — Evidence to Insight",
+    "demo": true,
+    "audio": "voiceover/D14.wav",
+    "sfx": "audio/D14.wav",
+    "narration": "ARGUS from Evidence to Insight.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 92,
+        "text": "ARGUS from Evidence to Insight",
+        "zh": "ARGUS，從證據到洞察"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Final graph hold",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "edl:demo",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "共用 Demo EDL，依旁白分段。實際畫面與補錄警告見 [DEMO.md](DEMO.md)。",
+    "music": "music/D14.wav",
+    "speechFrames": 87,
+    "graphCue": 0
+  },
+  {
+    "id": "M13",
+    "start": 8550,
+    "duration": 450,
+    "page": 14,
+    "source": "media/qr.png",
+    "title": "References & project resources",
+    "demo": false,
+    "audio": "voiceover/M13.wav",
+    "sfx": "audio/M13.wav",
+    "narration": "ARGUS connects formal knowledge, graph retrieval, and interactive investigation. Our results demonstrate benefits in global aggregation and evidence exploration. Human review remains essential. Thank you for watching.",
+    "subtitles": [
+      {
+        "from": 0,
+        "to": 109,
+        "text": "ARGUS connects formal knowledge, graph retrieval,",
+        "zh": "ARGUS 結合形式化知識、圖譜檢索"
+      },
+      {
+        "splitAtWord": 6,
+        "from": 109,
+        "to": 175,
+        "text": "and interactive investigation",
+        "zh": "以及互動式調查"
+      },
+      {
+        "from": 175,
+        "to": 272,
+        "text": "Our results demonstrate benefits in global aggregation",
+        "zh": "結果顯示，這有助於全域聚合"
+      },
+      {
+        "splitAtWord": 16,
+        "from": 272,
+        "to": 339,
+        "text": "and evidence exploration",
+        "zh": "以及證據探索"
+      },
+      {
+        "from": 339,
+        "to": 410,
+        "text": "Human review remains essential",
+        "zh": "人工覆核仍然不可或缺"
+      },
+      {
+        "from": 410,
+        "to": 450,
+        "text": "Thank you for watching",
+        "zh": "感謝觀看"
+      }
+    ],
+    "keys": [
+      {
+        "frame": 0,
+        "label": "Project repository",
+        "region": null,
+        "zoom": 1,
+        "camera": [
+          250,
+          117
+        ],
+        "asset": "media/qr.png",
+        "wordIndex": 0
+      }
+    ],
+    "shot": "- **畫面／操作：** 硬切 References，保留 GitHub QR 與來源文字；如需結論疊字，避免遮住 QR。最後 2 秒定格。",
+    "references": [
+      "ICIJ — FinCEN Files",
+      "FIBO & Schema.org",
+      "W3C — OWL 2",
+      "Lewis et al. (2020) — RAG",
+      "Edge et al. (2024) — GraphRAG",
+      "Brandes (2001) — Betweenness Centrality",
+      "Blondel et al. (2008) — Louvain"
+    ],
+    "music": "music/M13.wav",
+    "speechFrames": 446,
+    "graphCue": 0
+  }
+]

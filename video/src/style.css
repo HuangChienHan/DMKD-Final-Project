@@ -1,0 +1,110 @@
+.stage {
+  background: radial-gradient(ellipse at 70% 40%, #16303e, #08131f 70%);
+  color: #f1f7fa;
+  font-family: Arial, sans-serif;
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#86cde409 1px, transparent 1px),
+    linear-gradient(90deg, #86cde409 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.mono {
+  font:
+    600 24px Menlo,
+    monospace;
+  letter-spacing: 2px;
+  color: #69e4d4;
+}
+.head {
+  position: absolute;
+  top: 33px;
+  left: 74px;
+  right: 74px;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+.panel {
+  position: absolute;
+  top: 127px;
+  width: 1600px;
+  height: 749px;
+  left: 160px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fafafa;
+}
+.sub {
+  color: #f1f7fa;
+  position: absolute;
+  inset: 916px 72px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  font: 400 44px/56px Arial, "PingFang TC", "Noto Sans CJK TC", sans-serif;
+  white-space: nowrap;
+}
+.sub [lang="zh-Hant"] {
+  color: #b6eee7;
+}
+.references {
+  position: absolute;
+  inset: 140px 140px 208px;
+  display: grid;
+  grid-template-columns: 1fr 430px;
+  align-items: center;
+  gap: 104px;
+}
+.references ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.references li {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  font-size: 42px;
+  height: 96px;
+  border-bottom: 1px solid #355161;
+}
+.repository {
+  background: #f8fafc;
+  border-radius: 22px;
+  padding: 15px;
+}
+.intro-text {
+  position: absolute;
+  inset: 145px 130px 210px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 100px;
+  align-content: center;
+}
+.outline-entry {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 154px;
+  font-size: 49px;
+  border-bottom: 1px solid #355161;
+}
+.team-entry {
+  display: grid;
+  gap: 32px;
+  border-top: 2px solid #355161;
+  padding-top: 44px;
+}
+.team-entry strong {
+  font-size: 72px;
+  letter-spacing: -2px;
+}
+.team-entry .mono:last-child {
+  font-size: 34px;
+  color: #c0d3df;
+}

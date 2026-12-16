@@ -1,0 +1,28 @@
+{
+  "name": "argus-video-production",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "esbuild": "0.28.1",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "typescript": "7.0.2"
+  },
+  "scripts": {
+    "score": "python3 generate_music.py && npm run prepare-media",
+    "prepare-media": "python3 scripts/validate_timeline.py",
+    "studio": "npm run prepare-media && remotion studio src/Root.tsx",
+    "master": "npm run prepare-media && remotion render src/Root.tsx Master output/ARGUS_5min.mp4 --codec=h264 --concurrency=6 --crf=16 --audio-codec=aac --audio-bitrate=256k",
+    "demo": "bash scripts/extract_demo.sh",
+    "check": "tsc && python3 scripts/validate_timeline.py",
+    "verify": "python3 scripts/validate_timeline.py --files",
+    "subtitles": "npm run prepare-media && esbuild scripts/subtitles.ts --bundle --platform=node --outfile=output/subtitles.cjs && node output/subtitles.cjs",
+    "postmaster": "bash scripts/finalize_master.sh",
+    "conform": "python3 scripts/conform.py && python3 scripts/check_edl.py"
+  }
+}

@@ -1,0 +1,1070 @@
+{
+  "fps": 30,
+  "masterIn": 5850,
+  "sources": {
+    "vr": "src/screen recording/螢幕錄影 2026-12-16 下午1.39.51.mov",
+    "web": "src/screen recording/螢幕錄影 2026-12-16 下午1.43.26.mov"
+  },
+  "window": [
+    448,
+    282,
+    1664,
+    936
+  ],
+  "popup": [
+    1090,
+    320,
+    380,
+    806
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0,
+      "title": "Command Center",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          0.28,
+          4.28,
+          90
+        ]
+      ],
+      "camera": [],
+      "frames": 90
+    },
+    {
+      "id": "S02",
+      "start": 90,
+      "title": "Open ARGUS",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          4.28,
+          5.03,
+          24
+        ],
+        [
+          6.14,
+          7.5,
+          36
+        ]
+      ],
+      "camera": [],
+      "portal": {
+        "at": 42,
+        "frames": 18,
+        "direction": "in",
+        "overlayAt": 23,
+        "source": [
+          1.1,
+          2.3
+        ]
+      },
+      "frames": 60
+    },
+    {
+      "id": "S03",
+      "start": 150,
+      "title": "Macro 1  /  Trace OPEX-704",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          2.3,
+          3,
+          20
+        ],
+        [
+          4.65,
+          6.4,
+          44
+        ],
+        [
+          7.3,
+          8.7,
+          45
+        ],
+        [
+          8.7,
+          9.6,
+          71
+        ]
+      ],
+      "camera": [
+        [
+          0,
+          1280,
+          750,
+          1
+        ],
+        [
+          20,
+          375,
+          345,
+          1.95
+        ],
+        [
+          34,
+          608,
+          1210,
+          2.05
+        ],
+        [
+          74,
+          623,
+          1210,
+          2.05
+        ],
+        [
+          104,
+          1000,
+          1360,
+          2.3
+        ],
+        [
+          121,
+          930,
+          310,
+          2.26
+        ]
+      ],
+      "frames": 180
+    },
+    {
+      "id": "S04",
+      "start": 330,
+      "title": "GraphRAG  /  Before",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          10.52,
+          11.64,
+          36
+        ],
+        [
+          17.88,
+          19.4,
+          75
+        ],
+        [
+          18.95,
+          18.95,
+          99
+        ]
+      ],
+      "camera": [
+        [
+          0,
+          2190,
+          1380,
+          2.7
+        ],
+        [
+          35,
+          2190,
+          1380,
+          2.7
+        ],
+        [
+          36,
+          2190,
+          470,
+          3.32
+        ],
+        [
+          104,
+          2190,
+          470,
+          3.32
+        ],
+        [
+          136,
+          2190,
+          1005,
+          3.32
+        ],
+        [
+          192,
+          2190,
+          1005,
+          3.32
+        ],
+        [
+          209,
+          1280,
+          750,
+          1
+        ]
+      ],
+      "frames": 210
+    },
+    {
+      "id": "S05",
+      "start": 540,
+      "title": "Locate the supplier file",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          8.75,
+          9.98,
+          26
+        ],
+        [
+          10,
+          13.98,
+          44
+        ],
+        [
+          14.12,
+          14.9,
+          20
+        ]
+      ],
+      "camera": [],
+      "portal": {
+        "at": 0,
+        "frames": 17,
+        "direction": "out",
+        "overlayAt": 0,
+        "source": [
+          19,
+          19.75
+        ]
+      },
+      "paper": {
+        "at": 74,
+        "frames": 16,
+        "direction": "in"
+      },
+      "frames": 90
+    },
+    {
+      "id": "S06",
+      "start": 630,
+      "title": "Supplier Tax ID Cross-Check",
+      "mode": "EvidenceView",
+      "cuts": [],
+      "camera": [],
+      "image": "demo/2.png",
+      "box": [
+        40,
+        388,
+        865,
+        431
+      ],
+      "purpose": "Compare the two vendor records.",
+      "tags": [
+        "OPEX-704",
+        "ADV-912",
+        "CY-884120"
+      ],
+      "warning": "",
+      "frames": 150,
+      "evidenceId": "EV-01"
+    },
+    {
+      "id": "S07",
+      "start": 780,
+      "title": "Return to the console",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          17.83,
+          19.22,
+          30
+        ],
+        [
+          19.22,
+          20.12,
+          10
+        ],
+        [
+          28,
+          28.8,
+          20,
+          "web"
+        ]
+      ],
+      "camera": [],
+      "paper": {
+        "at": 0,
+        "frames": 15,
+        "direction": "out"
+      },
+      "frames": 60
+    },
+    {
+      "id": "S08",
+      "start": 840,
+      "title": "Macro 2  /  Resolve identity",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          28.8,
+          30.9,
+          42
+        ],
+        [
+          32.7,
+          35.5,
+          28
+        ],
+        [
+          35.5,
+          37.55,
+          43
+        ],
+        [
+          38.6,
+          40.45,
+          39
+        ],
+        [
+          40,
+          40,
+          58
+        ]
+      ],
+      "camera": [
+        [
+          0,
+          750,
+          1160,
+          1.75
+        ],
+        [
+          40,
+          586,
+          1160,
+          2.1
+        ],
+        [
+          82,
+          597,
+          1160,
+          2.02
+        ],
+        [
+          111,
+          950,
+          1290,
+          2
+        ],
+        [
+          127,
+          944,
+          800,
+          1.17
+        ],
+        [
+          164,
+          545,
+          1090,
+          2.05
+        ]
+      ],
+      "frames": 210
+    },
+    {
+      "id": "S09",
+      "start": 1050,
+      "title": "Locate the offshore memo",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          33.45,
+          35.5,
+          17
+        ],
+        [
+          36.82,
+          37.63,
+          21
+        ],
+        [
+          38.71,
+          39.64,
+          22
+        ]
+      ],
+      "camera": [],
+      "paper": {
+        "at": 44,
+        "frames": 16,
+        "direction": "in"
+      },
+      "frames": 60
+    },
+    {
+      "id": "S10",
+      "start": 1110,
+      "title": "Offshore shell structure",
+      "mode": "EvidenceView",
+      "cuts": [],
+      "camera": [],
+      "image": "demo/4.png",
+      "box": [
+        60,
+        984,
+        824,
+        746
+      ],
+      "purpose": "Trace the three transfers to the trust.",
+      "tags": [
+        "VGB",
+        "CYP",
+        "LVA",
+        "Volkova Private Trust"
+      ],
+      "warning": "",
+      "frames": 120,
+      "evidenceId": "EV-02"
+    },
+    {
+      "id": "S11",
+      "start": 1230,
+      "title": "Repeat the original query",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          42.15,
+          43.26,
+          21
+        ],
+        [
+          43.62,
+          44.99,
+          39,
+          "web"
+        ]
+      ],
+      "camera": [
+        [
+          21,
+          2190,
+          1340,
+          2.72
+        ]
+      ],
+      "paper": {
+        "at": 0,
+        "frames": 15,
+        "direction": "out"
+      },
+      "frames": 60
+    },
+    {
+      "id": "S12",
+      "start": 1290,
+      "title": "GraphRAG  /  After",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          51.27,
+          51.27,
+          49
+        ],
+        [
+          55.03,
+          55.03,
+          76
+        ],
+        [
+          56,
+          56,
+          55
+        ]
+      ],
+      "camera": [
+        [
+          0,
+          2190,
+          535,
+          3.32
+        ],
+        [
+          48,
+          2190,
+          550,
+          3.32
+        ],
+        [
+          49,
+          2190,
+          700,
+          3.32
+        ],
+        [
+          78,
+          2190,
+          700,
+          3.32
+        ],
+        [
+          96,
+          2190,
+          930,
+          3.32
+        ],
+        [
+          124,
+          2190,
+          930,
+          3.32
+        ],
+        [
+          125,
+          2190,
+          720,
+          3.32
+        ]
+      ],
+      "frames": 180
+    },
+    {
+      "id": "S13",
+      "start": 1470,
+      "title": "Beneficial ownership",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          56,
+          56,
+          90
+        ]
+      ],
+      "camera": [],
+      "compare": [
+        {
+          "time": 19,
+          "box": [
+            1887,
+            965,
+            643,
+            249
+          ],
+          "label": "BEFORE   /   Missing link"
+        },
+        {
+          "time": 56,
+          "box": [
+            1887,
+            655,
+            643,
+            146
+          ],
+          "label": "AFTER   /   Beneficial owner"
+        }
+      ],
+      "frames": 90
+    },
+    {
+      "id": "S14",
+      "start": 1560,
+      "title": "Offshore Vault",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          21.5,
+          23.25,
+          13
+        ],
+        [
+          26.54,
+          27.66,
+          24
+        ],
+        [
+          29.3,
+          30.1,
+          23
+        ]
+      ],
+      "camera": [],
+      "paper": {
+        "at": 44,
+        "frames": 16,
+        "direction": "in"
+      },
+      "frames": 60
+    },
+    {
+      "id": "S15",
+      "start": 1620,
+      "title": "Jurisdiction taxonomy",
+      "mode": "EvidenceView",
+      "cuts": [],
+      "camera": [],
+      "image": "demo/3.png",
+      "box": [
+        138,
+        191,
+        670,
+        772
+      ],
+      "purpose": "Check the parent class.",
+      "tags": [
+        "rdfs:subClassOf",
+        "HighRiskJurisdiction"
+      ],
+      "warning": "",
+      "frames": 90,
+      "evidenceId": "EV-03"
+    },
+    {
+      "id": "S16",
+      "start": 1710,
+      "title": "Return to ARGUS",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          32.6,
+          33.55,
+          20
+        ],
+        [
+          45.32,
+          46.04,
+          19
+        ],
+        [
+          46.75,
+          47.7,
+          21
+        ]
+      ],
+      "camera": [],
+      "paper": {
+        "at": 0,
+        "frames": 15,
+        "direction": "out"
+      },
+      "portal": {
+        "at": 42,
+        "frames": 18,
+        "direction": "in",
+        "overlayAt": 39,
+        "source": [
+          60.69,
+          61.39
+        ]
+      },
+      "frames": 60
+    },
+    {
+      "id": "S17",
+      "start": 1770,
+      "title": "Macro 3  /  Materialize risk links",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          61.39,
+          64.83,
+          42
+        ],
+        [
+          67.8,
+          71.7,
+          24
+        ],
+        [
+          71.7,
+          74.1,
+          38
+        ],
+        [
+          75.5,
+          77.85,
+          61
+        ]
+      ],
+      "camera": [
+        [
+          0,
+          1280,
+          750,
+          1
+        ],
+        [
+          18,
+          845,
+          1125,
+          1.7
+        ],
+        [
+          43,
+          570,
+          1120,
+          2
+        ],
+        [
+          72,
+          594,
+          1150,
+          2
+        ],
+        [
+          82,
+          990,
+          1360,
+          2
+        ],
+        [
+          100,
+          990,
+          1360,
+          2
+        ],
+        [
+          104,
+          902,
+          654,
+          1.8
+        ],
+        [
+          138,
+          799,
+          647,
+          2.05
+        ]
+      ],
+      "frames": 165
+    },
+    {
+      "id": "S18",
+      "start": 1935,
+      "title": "Audit Forensics",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          54.2,
+          55.8,
+          10
+        ],
+        [
+          59.8,
+          61,
+          15
+        ],
+        [
+          62.04,
+          62.94,
+          20
+        ]
+      ],
+      "camera": [],
+      "paper": {
+        "at": 29,
+        "frames": 16,
+        "direction": "in"
+      },
+      "frames": 45
+    },
+    {
+      "id": "S19",
+      "start": 1980,
+      "title": "AML indicators",
+      "mode": "EvidenceView",
+      "cuts": [],
+      "camera": [],
+      "image": "demo/6.png",
+      "box": [
+        93,
+        433,
+        809,
+        1392
+      ],
+      "purpose": "Review the project-defined indicators.",
+      "tags": [
+        "R-14.1",
+        "R-14.2",
+        "R-14.3"
+      ],
+      "warning": "2.5 s for three clauses. Read the IDs only; pause for the full wording.",
+      "frames": 75,
+      "evidenceId": "EV-04",
+      "strips": [
+        [
+          111,
+          443,
+          756,
+          131
+        ],
+        [
+          111,
+          899,
+          756,
+          131
+        ],
+        [
+          111,
+          1436,
+          756,
+          141
+        ]
+      ]
+    },
+    {
+      "id": "S20",
+      "start": 2055,
+      "title": "Open the audit log",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          65.59,
+          66.72,
+          19
+        ],
+        [
+          66.72,
+          67.88,
+          21
+        ],
+        [
+          69.49,
+          70.2,
+          20
+        ]
+      ],
+      "camera": [],
+      "paper": {
+        "at": 0,
+        "frames": 15,
+        "direction": "out"
+      },
+      "reopen": {
+        "at": 44,
+        "frames": 16,
+        "direction": "in"
+      },
+      "frames": 60
+    },
+    {
+      "id": "S21",
+      "start": 2115,
+      "title": "Rule exemption",
+      "mode": "EvidenceView",
+      "cuts": [],
+      "camera": [],
+      "image": "demo/5.png",
+      "box": [
+        122,
+        1033,
+        756,
+        318
+      ],
+      "purpose": "Check the command approved by ADM_VCHEN.",
+      "tags": [
+        "EXEMPT_CLASS",
+        "DISABLE_AUTO_BLOCK"
+      ],
+      "warning": "Short hold. The log has no visible RULE-AML-404 field.",
+      "frames": 75,
+      "evidenceId": "EV-05"
+    },
+    {
+      "id": "S22",
+      "start": 2190,
+      "title": "Return to ARGUS",
+      "mode": "ImmersiveView",
+      "cuts": [
+        [
+          72.59,
+          73.61,
+          19
+        ],
+        [
+          76.99,
+          77.58,
+          20
+        ],
+        [
+          79.9,
+          80.6,
+          21
+        ]
+      ],
+      "camera": [],
+      "paper": {
+        "at": 0,
+        "frames": 15,
+        "direction": "out"
+      },
+      "portal": {
+        "at": 42,
+        "frames": 18,
+        "direction": "in",
+        "overlayAt": 36,
+        "source": [
+          93.22,
+          93.92
+        ]
+      },
+      "frames": 60
+    },
+    {
+      "id": "S23",
+      "start": 2250,
+      "title": "Macro 4  /  Global Syndicate Scan",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          93.92,
+          97.92,
+          43
+        ],
+        [
+          100.3,
+          101.4,
+          12
+        ],
+        [
+          105.9,
+          108.28,
+          50
+        ]
+      ],
+      "camera": [
+        [
+          0,
+          1280,
+          750,
+          1
+        ],
+        [
+          21,
+          1136,
+          1150,
+          1.75
+        ],
+        [
+          44,
+          613,
+          1150,
+          2.04
+        ],
+        [
+          70,
+          619,
+          1150,
+          2.04
+        ],
+        [
+          81,
+          1003,
+          1300,
+          1.93
+        ]
+      ],
+      "frames": 105
+    },
+    {
+      "id": "S24",
+      "start": 2355,
+      "title": "Global graph",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          108.28,
+          112.12,
+          120
+        ]
+      ],
+      "camera": [
+        [
+          0,
+          1050,
+          780,
+          1.03
+        ],
+        [
+          32,
+          925,
+          815,
+          1.1
+        ]
+      ],
+      "annotation": "3 networks  /  $106.9M initial disbursements",
+      "frames": 120
+    },
+    {
+      "id": "S25",
+      "start": 2475,
+      "title": "Structural Risk  /  Node details",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          112.12,
+          114.46,
+          60
+        ]
+      ],
+      "camera": [
+        [
+          0,
+          940,
+          780,
+          1.12
+        ],
+        [
+          21,
+          426,
+          410,
+          2.77
+        ]
+      ],
+      "warning": "Only the node inspector is recorded. No Structural Risk overlay click.",
+      "frames": 60
+    },
+    {
+      "id": "S26",
+      "start": 2535,
+      "title": "ML metrics  /  Node details",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          114.46,
+          116.35,
+          38
+        ],
+        [
+          116.85,
+          118.5,
+          37
+        ]
+      ],
+      "camera": [
+        [
+          0,
+          426,
+          410,
+          2.77
+        ]
+      ],
+      "warning": "Node metrics only. No dedicated ML Metrics panel click.",
+      "frames": 75
+    },
+    {
+      "id": "S27",
+      "start": 2610,
+      "title": "ARGUS  /  Evidence to Insight",
+      "mode": "InvestigationView",
+      "cuts": [
+        [
+          111.24,
+          111.24,
+          90
+        ]
+      ],
+      "camera": [
+        [
+          0,
+          910,
+          750,
+          1.1
+        ]
+      ],
+      "frames": 90
+    }
+  ]
+}

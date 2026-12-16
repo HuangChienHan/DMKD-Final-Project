@@ -1,0 +1,7 @@
+node_modules/
+.venv/
+.DS_Store
+output/
+
+# Archived audition assets, superseded by the production timeline
+public/score-preview/

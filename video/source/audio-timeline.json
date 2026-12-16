@@ -1,0 +1,456 @@
+{
+  "source": "src/Dubbing.mp3",
+  "sourceSeconds": 328.202449,
+  "sampleRate": 48000,
+  "scenes": [
+    {
+      "id": "M01",
+      "sourceIn": 0,
+      "sourceOut": 11.417415,
+      "removedPauses": [
+        [
+          4.205896,
+          4.398005
+        ]
+      ],
+      "tempo": 1.0772852687140115,
+      "seconds": 10.431396,
+      "startFrame": 0,
+      "slotFrames": 315,
+      "voice": "voiceover/M01.wav",
+      "music": "music/M01.wav",
+      "sfx": "audio/M01.wav"
+    },
+    {
+      "id": "M02",
+      "sourceIn": 11.53059,
+      "sourceOut": 19.049365,
+      "removedPauses": [],
+      "tempo": 1.0865305876685936,
+      "seconds": 6.9295,
+      "startFrame": 315,
+      "slotFrames": 210,
+      "voice": "voiceover/M02.wav",
+      "music": "music/M02.wav",
+      "sfx": "audio/M02.wav"
+    },
+    {
+      "id": "M03",
+      "sourceIn": 19.743673,
+      "sourceOut": 31.474739,
+      "removedPauses": [],
+      "tempo": 1.0272383975481612,
+      "seconds": 11.427396,
+      "startFrame": 525,
+      "slotFrames": 345,
+      "voice": "voiceover/M03.wav",
+      "music": "music/M03.wav",
+      "sfx": "audio/M03.wav"
+    },
+    {
+      "id": "M04",
+      "sourceIn": 31.736281,
+      "sourceOut": 43.722472,
+      "removedPauses": [
+        [
+          34.960679999999996,
+          35.050974999999994
+        ]
+      ],
+      "tempo": 1.0893696581196581,
+      "seconds": 10.932104,
+      "startFrame": 870,
+      "slotFrames": 330,
+      "voice": "voiceover/M04.wav",
+      "music": "music/M04.wav",
+      "sfx": "audio/M04.wav"
+    },
+    {
+      "id": "M05",
+      "sourceIn": 44.553628,
+      "sourceOut": 73.37693900000001,
+      "removedPauses": [
+        [
+          50.194694,
+          50.236281
+        ],
+        [
+          60.735306,
+          61.078162999999996
+        ],
+        [
+          66.09764200000001,
+          66.250091
+        ]
+      ],
+      "tempo": 1.1350897873194221,
+      "seconds": 24.927979,
+      "startFrame": 1200,
+      "slotFrames": 750,
+      "voice": "voiceover/M05.wav",
+      "music": "music/M05.wav",
+      "sfx": "audio/M05.wav"
+    },
+    {
+      "id": "M06",
+      "sourceIn": 74.362925,
+      "sourceOut": 95.870249,
+      "removedPauses": [
+        [
+          89.14197300000001,
+          89.230726
+        ]
+      ],
+      "tempo": 1.1627895403546868,
+      "seconds": 18.433542,
+      "startFrame": 1950,
+      "slotFrames": 555,
+      "voice": "voiceover/M06.wav",
+      "music": "music/M06.wav",
+      "sfx": "audio/M06.wav"
+    },
+    {
+      "id": "M07",
+      "sourceIn": 96.57746,
+      "sourceOut": 121.355918,
+      "removedPauses": [
+        [
+          99.657483,
+          99.755442
+        ],
+        [
+          105.86328800000001,
+          105.969615
+        ],
+        [
+          110.294898,
+          110.928685
+        ]
+      ],
+      "tempo": 1.1176645658263304,
+      "seconds": 21.433833,
+      "startFrame": 2505,
+      "slotFrames": 645,
+      "voice": "voiceover/M07.wav",
+      "music": "music/M07.wav",
+      "sfx": "audio/M07.wav"
+    },
+    {
+      "id": "M08",
+      "sourceIn": 122.197982,
+      "sourceOut": 137.89873,
+      "removedPauses": [],
+      "tempo": 1.169951564828614,
+      "seconds": 13.422208,
+      "startFrame": 3150,
+      "slotFrames": 405,
+      "voice": "voiceover/M08.wav",
+      "music": "music/M08.wav",
+      "sfx": "audio/M08.wav"
+    },
+    {
+      "id": "M09",
+      "sourceIn": 138.603673,
+      "sourceOut": 157.622132,
+      "removedPauses": [
+        [
+          144.130522,
+          144.190136
+        ],
+        [
+          150.272404,
+          150.353787
+        ]
+      ],
+      "tempo": 1.1496612362971983,
+      "seconds": 16.428146,
+      "startFrame": 3555,
+      "slotFrames": 495,
+      "voice": "voiceover/M09.wav",
+      "music": "music/M09.wav",
+      "sfx": "audio/M09.wav"
+    },
+    {
+      "id": "M10",
+      "sourceIn": 158.30646299999998,
+      "sourceOut": 180.87786799999998,
+      "removedPauses": [
+        [
+          164.391927,
+          164.576054
+        ],
+        [
+          169.46,
+          169.57346900000002
+        ],
+        [
+          174.780249,
+          174.957256
+        ]
+      ],
+      "tempo": 1.0080653132603405,
+      "seconds": 21.917833,
+      "startFrame": 4050,
+      "slotFrames": 660,
+      "voice": "voiceover/M10.wav",
+      "music": "music/M10.wav",
+      "sfx": "audio/M10.wav"
+    },
+    {
+      "id": "M11",
+      "sourceIn": 181.53124699999998,
+      "sourceOut": 193.707687,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 12.176438,
+      "startFrame": 4710,
+      "slotFrames": 390,
+      "voice": "voiceover/M11.wav",
+      "music": "music/M11.wav",
+      "sfx": "audio/M11.wav"
+    },
+    {
+      "id": "M12",
+      "sourceIn": 194.579456,
+      "sourceOut": 224.42516999999998,
+      "removedPauses": [
+        [
+          200.743447,
+          200.923832
+        ],
+        [
+          210.61154200000001,
+          210.836735
+        ],
+        [
+          216.019841,
+          216.395465
+        ],
+        [
+          221.152313,
+          221.395442
+        ]
+      ],
+      "tempo": 1.1565559791332263,
+      "seconds": 24.924479,
+      "startFrame": 5100,
+      "slotFrames": 750,
+      "voice": "voiceover/M12.wav",
+      "music": "music/M12.wav",
+      "sfx": "audio/M12.wav"
+    },
+    {
+      "id": "D01",
+      "sourceIn": 225.032154,
+      "sourceOut": 230.95340099999999,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 5.92125,
+      "startFrame": 5850,
+      "slotFrames": 195,
+      "voice": "voiceover/D01.wav",
+      "music": "music/D01.wav",
+      "sfx": "audio/D01.wav"
+    },
+    {
+      "id": "D02",
+      "sourceIn": 231.28433099999998,
+      "sourceOut": 235.334104,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 4.049771,
+      "startFrame": 6045,
+      "slotFrames": 150,
+      "voice": "voiceover/D02.wav",
+      "music": "music/D02.wav",
+      "sfx": "audio/D02.wav"
+    },
+    {
+      "id": "D03",
+      "sourceIn": 235.61675699999998,
+      "sourceOut": 241.693583,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 6.076833,
+      "startFrame": 6195,
+      "slotFrames": 225,
+      "voice": "voiceover/D03.wav",
+      "music": "music/D03.wav",
+      "sfx": "audio/D03.wav"
+    },
+    {
+      "id": "D04",
+      "sourceIn": 241.84741499999998,
+      "sourceOut": 247.888503,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 6.041083,
+      "startFrame": 6420,
+      "slotFrames": 210,
+      "voice": "voiceover/D04.wav",
+      "music": "music/D04.wav",
+      "sfx": "audio/D04.wav"
+    },
+    {
+      "id": "D05",
+      "sourceIn": 248.596848,
+      "sourceOut": 255.981066,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 7.384208,
+      "startFrame": 6630,
+      "slotFrames": 270,
+      "voice": "voiceover/D05.wav",
+      "music": "music/D05.wav",
+      "sfx": "audio/D05.wav"
+    },
+    {
+      "id": "D06",
+      "sourceIn": 256.15997699999997,
+      "sourceOut": 260.298707,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 4.138729,
+      "startFrame": 6900,
+      "slotFrames": 150,
+      "voice": "voiceover/D06.wav",
+      "music": "music/D06.wav",
+      "sfx": "audio/D06.wav"
+    },
+    {
+      "id": "D07",
+      "sourceIn": 260.77380999999997,
+      "sourceOut": 272.863787,
+      "removedPauses": [
+        [
+          263.87823099999997,
+          264.514943
+        ]
+      ],
+      "tempo": 1,
+      "seconds": 11.453271,
+      "startFrame": 7050,
+      "slotFrames": 360,
+      "voice": "voiceover/D07.wav",
+      "music": "music/D07.wav",
+      "sfx": "audio/D07.wav"
+    },
+    {
+      "id": "D08",
+      "sourceIn": 273.74539699999997,
+      "sourceOut": 276.940975,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 3.195583,
+      "startFrame": 7410,
+      "slotFrames": 120,
+      "voice": "voiceover/D08.wav",
+      "music": "music/D08.wav",
+      "sfx": "audio/D08.wav"
+    },
+    {
+      "id": "D09",
+      "sourceIn": 277.172041,
+      "sourceOut": 283.897075,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 6.725042,
+      "startFrame": 7530,
+      "slotFrames": 225,
+      "voice": "voiceover/D09.wav",
+      "music": "music/D09.wav",
+      "sfx": "audio/D09.wav"
+    },
+    {
+      "id": "D10",
+      "sourceIn": 284.80224499999997,
+      "sourceOut": 288.680862,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 3.878604,
+      "startFrame": 7755,
+      "slotFrames": 135,
+      "voice": "voiceover/D10.wav",
+      "music": "music/D10.wav",
+      "sfx": "audio/D10.wav"
+    },
+    {
+      "id": "D11",
+      "sourceIn": 288.882744,
+      "sourceOut": 292.73632699999996,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 3.853583,
+      "startFrame": 7890,
+      "slotFrames": 135,
+      "voice": "voiceover/D11.wav",
+      "music": "music/D11.wav",
+      "sfx": "audio/D11.wav"
+    },
+    {
+      "id": "D12",
+      "sourceIn": 293.199433,
+      "sourceOut": 302.352494,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 9.153063,
+      "startFrame": 8025,
+      "slotFrames": 300,
+      "voice": "voiceover/D12.wav",
+      "music": "music/D12.wav",
+      "sfx": "audio/D12.wav"
+    },
+    {
+      "id": "D13",
+      "sourceIn": 302.645147,
+      "sourceOut": 306.09696099999996,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 3.451813,
+      "startFrame": 8325,
+      "slotFrames": 120,
+      "voice": "voiceover/D13.wav",
+      "music": "music/D13.wav",
+      "sfx": "audio/D13.wav"
+    },
+    {
+      "id": "D14",
+      "sourceIn": 307.01811799999996,
+      "sourceOut": 309.94712,
+      "removedPauses": [],
+      "tempo": 1,
+      "seconds": 2.929,
+      "startFrame": 8445,
+      "slotFrames": 105,
+      "voice": "voiceover/D14.wav",
+      "music": "music/D14.wav",
+      "sfx": "audio/D14.wav"
+    },
+    {
+      "id": "M13",
+      "sourceIn": 310.796916,
+      "sourceOut": 328.16,
+      "removedPauses": [
+        [
+          316.63535099999996,
+          317.370204
+        ],
+        [
+          322.85328799999996,
+          323.606122
+        ],
+        [
+          326.07784599999997,
+          326.791066
+        ]
+      ],
+      "tempo": 1.0162324061662198,
+      "seconds": 14.917979,
+      "startFrame": 8550,
+      "slotFrames": 450,
+      "voice": "voiceover/M13.wav",
+      "music": "music/M13.wav",
+      "sfx": "audio/M13.wav"
+    }
+  ]
+}

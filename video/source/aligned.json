@@ -1,0 +1,2721 @@
+{
+  "M01": [
+    {
+      "word": "What",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": "if",
+      "start": 0.18,
+      "end": 0.32
+    },
+    {
+      "word": "a",
+      "start": 0.32,
+      "end": 0.4
+    },
+    {
+      "word": "missing",
+      "start": 0.4,
+      "end": 0.66
+    },
+    {
+      "word": "connection",
+      "start": 0.66,
+      "end": 1.22
+    },
+    {
+      "word": "could",
+      "start": 1.22,
+      "end": 1.5
+    },
+    {
+      "word": "hide",
+      "start": 1.5,
+      "end": 1.84
+    },
+    {
+      "word": "an",
+      "start": 1.84,
+      "end": 2.04
+    },
+    {
+      "word": "entire",
+      "start": 2.04,
+      "end": 2.5
+    },
+    {
+      "word": "financial",
+      "start": 2.5,
+      "end": 3.1
+    },
+    {
+      "word": "network?",
+      "start": 3.1,
+      "end": 4.4
+    },
+    {
+      "word": "Introducing",
+      "start": 4.4,
+      "end": 5.06
+    },
+    {
+      "word": "Project",
+      "start": 5.06,
+      "end": 5.52
+    },
+    {
+      "word": "Blackbox,",
+      "start": 5.52,
+      "end": 6.7
+    },
+    {
+      "word": "powered",
+      "start": 6.7,
+      "end": 7.06
+    },
+    {
+      "word": "by",
+      "start": 7.06,
+      "end": 7.28
+    },
+    {
+      "word": "ARGUS,",
+      "start": 7.28,
+      "end": 8.22
+    },
+    {
+      "word": "our",
+      "start": 8.22,
+      "end": 8.4
+    },
+    {
+      "word": "interactive",
+      "start": 8.4,
+      "end": 8.88
+    },
+    {
+      "word": "investigation",
+      "start": 8.88,
+      "end": 9.54
+    },
+    {
+      "word": "system.",
+      "start": 9.54,
+      "end": 10.4
+    }
+  ],
+  "M02": [
+    {
+      "word": "We",
+      "start": 0.0,
+      "end": 0.68
+    },
+    {
+      "word": "will",
+      "start": 0.68,
+      "end": 0.8
+    },
+    {
+      "word": "explore",
+      "start": 0.8,
+      "end": 1.22
+    },
+    {
+      "word": "our",
+      "start": 1.22,
+      "end": 1.52
+    },
+    {
+      "word": "data,",
+      "start": 1.52,
+      "end": 2.28
+    },
+    {
+      "word": "ontology,",
+      "start": 2.28,
+      "end": 3.24
+    },
+    {
+      "word": "knowledge",
+      "start": 3.24,
+      "end": 3.58
+    },
+    {
+      "word": "graph,",
+      "start": 3.58,
+      "end": 4.3
+    },
+    {
+      "word": "evaluation,",
+      "start": 4.3,
+      "end": 5.14
+    },
+    {
+      "word": "and",
+      "start": 5.14,
+      "end": 5.24
+    },
+    {
+      "word": "interactive",
+      "start": 5.24,
+      "end": 5.68
+    },
+    {
+      "word": "investigation.",
+      "start": 5.68,
+      "end": 6.9
+    }
+  ],
+  "M03": [
+    {
+      "word": "Financial",
+      "start": 0.0,
+      "end": 0.48
+    },
+    {
+      "word": "records",
+      "start": 0.48,
+      "end": 1.04
+    },
+    {
+      "word": "often",
+      "start": 1.04,
+      "end": 1.58
+    },
+    {
+      "word": "describe",
+      "start": 1.58,
+      "end": 1.96
+    },
+    {
+      "word": "related",
+      "start": 1.96,
+      "end": 2.46
+    },
+    {
+      "word": "entities",
+      "start": 2.46,
+      "end": 2.98
+    },
+    {
+      "word": "using",
+      "start": 2.98,
+      "end": 3.34
+    },
+    {
+      "word": "different",
+      "start": 3.34,
+      "end": 3.72
+    },
+    {
+      "word": "identifiers.",
+      "start": 3.72,
+      "end": 5.3
+    },
+    {
+      "word": "A",
+      "start": 5.3,
+      "end": 5.5
+    },
+    {
+      "word": "missing",
+      "start": 5.5,
+      "end": 5.74
+    },
+    {
+      "word": "relationship",
+      "start": 5.74,
+      "end": 6.38
+    },
+    {
+      "word": "can",
+      "start": 6.38,
+      "end": 6.6
+    },
+    {
+      "word": "stop",
+      "start": 6.6,
+      "end": 6.88
+    },
+    {
+      "word": "a",
+      "start": 6.88,
+      "end": 7.04
+    },
+    {
+      "word": "search",
+      "start": 7.04,
+      "end": 7.38
+    },
+    {
+      "word": "even",
+      "start": 7.38,
+      "end": 8.34
+    },
+    {
+      "word": "when",
+      "start": 8.34,
+      "end": 8.56
+    },
+    {
+      "word": "supporting",
+      "start": 8.56,
+      "end": 8.98
+    },
+    {
+      "word": "evidence",
+      "start": 8.98,
+      "end": 9.38
+    },
+    {
+      "word": "exists",
+      "start": 9.38,
+      "end": 9.8
+    },
+    {
+      "word": "in",
+      "start": 9.8,
+      "end": 10.26
+    },
+    {
+      "word": "other",
+      "start": 10.26,
+      "end": 10.46
+    },
+    {
+      "word": "documents.",
+      "start": 10.46,
+      "end": 11.4
+    }
+  ],
+  "M04": [
+    {
+      "word": "Our",
+      "start": 0.0,
+      "end": 0.68
+    },
+    {
+      "word": "approach",
+      "start": 0.68,
+      "end": 0.98
+    },
+    {
+      "word": "combines",
+      "start": 0.98,
+      "end": 1.46
+    },
+    {
+      "word": "formal",
+      "start": 1.46,
+      "end": 1.88
+    },
+    {
+      "word": "ontology,",
+      "start": 1.88,
+      "end": 3.12
+    },
+    {
+      "word": "graph-based",
+      "start": 3.12,
+      "end": 3.66
+    },
+    {
+      "word": "retrieval,",
+      "start": 3.66,
+      "end": 4.86
+    },
+    {
+      "word": "network",
+      "start": 4.86,
+      "end": 5.14
+    },
+    {
+      "word": "analysis,",
+      "start": 5.14,
+      "end": 6.1
+    },
+    {
+      "word": "and",
+      "start": 6.1,
+      "end": 6.46
+    },
+    {
+      "word": "interactive",
+      "start": 6.46,
+      "end": 6.96
+    },
+    {
+      "word": "evidence",
+      "start": 6.96,
+      "end": 7.34
+    },
+    {
+      "word": "collection",
+      "start": 7.34,
+      "end": 7.88
+    },
+    {
+      "word": "within",
+      "start": 7.88,
+      "end": 8.6
+    },
+    {
+      "word": "a",
+      "start": 8.6,
+      "end": 8.76
+    },
+    {
+      "word": "unified",
+      "start": 8.76,
+      "end": 9.24
+    },
+    {
+      "word": "investigation",
+      "start": 9.24,
+      "end": 9.84
+    },
+    {
+      "word": "workflow.",
+      "start": 9.84,
+      "end": 10.9
+    }
+  ],
+  "M05": [
+    {
+      "word": "Our",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "dataset",
+      "start": 0.24,
+      "end": 0.5
+    },
+    {
+      "word": "combines",
+      "start": 0.5,
+      "end": 1.18
+    },
+    {
+      "word": "FinCEN",
+      "start": 1.18,
+      "end": 1.6
+    },
+    {
+      "word": "records",
+      "start": 1.6,
+      "end": 1.96
+    },
+    {
+      "word": "with",
+      "start": 1.96,
+      "end": 2.52
+    },
+    {
+      "word": "three",
+      "start": 2.52,
+      "end": 2.86
+    },
+    {
+      "word": "synthetic",
+      "start": 2.86,
+      "end": 3.32
+    },
+    {
+      "word": "investigation",
+      "start": 3.32,
+      "end": 3.96
+    },
+    {
+      "word": "networks.",
+      "start": 3.96,
+      "end": 5.28
+    },
+    {
+      "word": "The",
+      "start": 5.28,
+      "end": 5.52
+    },
+    {
+      "word": "real-world",
+      "start": 5.52,
+      "end": 5.98
+    },
+    {
+      "word": "data",
+      "start": 5.98,
+      "end": 6.34
+    },
+    {
+      "word": "contains",
+      "start": 6.34,
+      "end": 6.76
+    },
+    {
+      "word": "4,507",
+      "start": 6.76,
+      "end": 8.92
+    },
+    {
+      "word": "suspicious",
+      "start": 8.92,
+      "end": 9.34
+    },
+    {
+      "word": "activity",
+      "start": 9.34,
+      "end": 9.96
+    },
+    {
+      "word": "reports",
+      "start": 9.96,
+      "end": 10.34
+    },
+    {
+      "word": "and",
+      "start": 10.34,
+      "end": 11.16
+    },
+    {
+      "word": "2,763",
+      "start": 11.16,
+      "end": 13.24
+    },
+    {
+      "word": "entities.",
+      "start": 13.24,
+      "end": 14.3
+    },
+    {
+      "word": "The",
+      "start": 14.3,
+      "end": 14.4
+    },
+    {
+      "word": "synthetic",
+      "start": 14.4,
+      "end": 14.72
+    },
+    {
+      "word": "cases",
+      "start": 14.72,
+      "end": 15.18
+    },
+    {
+      "word": "total",
+      "start": 15.18,
+      "end": 15.46
+    },
+    {
+      "word": "$106.9",
+      "start": 15.46,
+      "end": 17.34
+    },
+    {
+      "word": "million.",
+      "start": 17.34,
+      "end": 18.94
+    },
+    {
+      "word": "Shared",
+      "start": 18.94,
+      "end": 19.46
+    },
+    {
+      "word": "country",
+      "start": 19.46,
+      "end": 19.84
+    },
+    {
+      "word": "nodes",
+      "start": 19.84,
+      "end": 20.1
+    },
+    {
+      "word": "connect",
+      "start": 20.1,
+      "end": 20.44
+    },
+    {
+      "word": "the",
+      "start": 20.44,
+      "end": 20.68
+    },
+    {
+      "word": "data",
+      "start": 20.68,
+      "end": 20.88
+    },
+    {
+      "word": "layers,",
+      "start": 20.88,
+      "end": 21.7
+    },
+    {
+      "word": "while",
+      "start": 21.7,
+      "end": 21.9
+    },
+    {
+      "word": "individual",
+      "start": 21.9,
+      "end": 22.32
+    },
+    {
+      "word": "investigation",
+      "start": 22.32,
+      "end": 23.02
+    },
+    {
+      "word": "networks",
+      "start": 23.02,
+      "end": 23.64
+    },
+    {
+      "word": "remain",
+      "start": 23.64,
+      "end": 24.06
+    },
+    {
+      "word": "distinct.",
+      "start": 24.06,
+      "end": 24.9
+    }
+  ],
+  "M06": [
+    {
+      "word": "Our",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "OWL",
+      "start": 0.24,
+      "end": 0.98
+    },
+    {
+      "word": "ontology",
+      "start": 0.98,
+      "end": 1.58
+    },
+    {
+      "word": "defines",
+      "start": 1.58,
+      "end": 2.0
+    },
+    {
+      "word": "financial",
+      "start": 2.0,
+      "end": 2.56
+    },
+    {
+      "word": "entities,",
+      "start": 2.56,
+      "end": 3.52
+    },
+    {
+      "word": "jurisdictions,",
+      "start": 3.52,
+      "end": 3.98
+    },
+    {
+      "word": "and",
+      "start": 3.98,
+      "end": 4.44
+    },
+    {
+      "word": "their",
+      "start": 4.44,
+      "end": 4.56
+    },
+    {
+      "word": "relationships.",
+      "start": 4.56,
+      "end": 5.84
+    },
+    {
+      "word": "A",
+      "start": 5.84,
+      "end": 6.22
+    },
+    {
+      "word": "shell",
+      "start": 6.22,
+      "end": 6.38
+    },
+    {
+      "word": "company",
+      "start": 6.38,
+      "end": 6.76
+    },
+    {
+      "word": "registered",
+      "start": 6.76,
+      "end": 7.24
+    },
+    {
+      "word": "in",
+      "start": 7.24,
+      "end": 7.48
+    },
+    {
+      "word": "a",
+      "start": 7.48,
+      "end": 7.6
+    },
+    {
+      "word": "high-risk",
+      "start": 7.6,
+      "end": 8.02
+    },
+    {
+      "word": "jurisdiction",
+      "start": 8.02,
+      "end": 8.7
+    },
+    {
+      "word": "satisfies",
+      "start": 8.7,
+      "end": 9.64
+    },
+    {
+      "word": "our",
+      "start": 9.64,
+      "end": 10.0
+    },
+    {
+      "word": "HighRiskShellEntity",
+      "start": 10.0,
+      "end": 11.42
+    },
+    {
+      "word": "class",
+      "start": 11.42,
+      "end": 11.72
+    },
+    {
+      "word": "definition.",
+      "start": 11.72,
+      "end": 13.14
+    },
+    {
+      "word": "These",
+      "start": 13.14,
+      "end": 13.48
+    },
+    {
+      "word": "jurisdiction",
+      "start": 13.48,
+      "end": 13.96
+    },
+    {
+      "word": "classifications",
+      "start": 13.96,
+      "end": 14.76
+    },
+    {
+      "word": "are",
+      "start": 14.76,
+      "end": 15.06
+    },
+    {
+      "word": "synthetic",
+      "start": 15.06,
+      "end": 15.44
+    },
+    {
+      "word": "assumptions",
+      "start": 15.44,
+      "end": 16.06
+    },
+    {
+      "word": "defined",
+      "start": 16.06,
+      "end": 16.46
+    },
+    {
+      "word": "specifically",
+      "start": 16.46,
+      "end": 17.14
+    },
+    {
+      "word": "for",
+      "start": 17.14,
+      "end": 17.44
+    },
+    {
+      "word": "this",
+      "start": 17.44,
+      "end": 17.58
+    },
+    {
+      "word": "project.",
+      "start": 17.58,
+      "end": 18.4
+    }
+  ],
+  "M07": [
+    {
+      "word": "We",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "implement",
+      "start": 0.22,
+      "end": 0.6
+    },
+    {
+      "word": "two",
+      "start": 0.6,
+      "end": 0.96
+    },
+    {
+      "word": "key",
+      "start": 0.96,
+      "end": 1.28
+    },
+    {
+      "word": "reasoning",
+      "start": 1.28,
+      "end": 1.7
+    },
+    {
+      "word": "mechanisms.",
+      "start": 1.7,
+      "end": 3.1
+    },
+    {
+      "word": "A",
+      "start": 3.1,
+      "end": 3.24
+    },
+    {
+      "word": "shared",
+      "start": 3.24,
+      "end": 3.6
+    },
+    {
+      "word": "tax",
+      "start": 3.6,
+      "end": 3.94
+    },
+    {
+      "word": "identifier",
+      "start": 3.94,
+      "end": 4.54
+    },
+    {
+      "word": "supports",
+      "start": 4.54,
+      "end": 5.1
+    },
+    {
+      "word": "entity",
+      "start": 5.1,
+      "end": 5.58
+    },
+    {
+      "word": "resolution",
+      "start": 5.58,
+      "end": 6.24
+    },
+    {
+      "word": "through",
+      "start": 6.24,
+      "end": 6.66
+    },
+    {
+      "word": "an",
+      "start": 6.66,
+      "end": 6.82
+    },
+    {
+      "word": "OWL",
+      "start": 6.82,
+      "end": 7.62
+    },
+    {
+      "word": "key.",
+      "start": 7.62,
+      "end": 8.76
+    },
+    {
+      "word": "Subclass",
+      "start": 8.76,
+      "end": 9.26
+    },
+    {
+      "word": "reasoning",
+      "start": 9.26,
+      "end": 9.76
+    },
+    {
+      "word": "supports",
+      "start": 9.76,
+      "end": 10.2
+    },
+    {
+      "word": "semantic",
+      "start": 10.2,
+      "end": 10.76
+    },
+    {
+      "word": "classification.",
+      "start": 10.76,
+      "end": 12.2
+    },
+    {
+      "word": "We",
+      "start": 12.2,
+      "end": 12.36
+    },
+    {
+      "word": "validate",
+      "start": 12.36,
+      "end": 12.8
+    },
+    {
+      "word": "our",
+      "start": 12.8,
+      "end": 13.04
+    },
+    {
+      "word": "formal",
+      "start": 13.04,
+      "end": 13.42
+    },
+    {
+      "word": "ontology",
+      "start": 13.42,
+      "end": 14.04
+    },
+    {
+      "word": "using",
+      "start": 14.04,
+      "end": 14.4
+    },
+    {
+      "word": "the",
+      "start": 14.4,
+      "end": 14.6
+    },
+    {
+      "word": "HermiT",
+      "start": 14.6,
+      "end": 14.98
+    },
+    {
+      "word": "reasoner,",
+      "start": 14.98,
+      "end": 15.82
+    },
+    {
+      "word": "then",
+      "start": 15.82,
+      "end": 16.3
+    },
+    {
+      "word": "materialize",
+      "start": 16.3,
+      "end": 17.02
+    },
+    {
+      "word": "selected",
+      "start": 17.02,
+      "end": 17.5
+    },
+    {
+      "word": "reasoning",
+      "start": 17.5,
+      "end": 17.92
+    },
+    {
+      "word": "results",
+      "start": 17.92,
+      "end": 18.28
+    },
+    {
+      "word": "in",
+      "start": 18.28,
+      "end": 18.62
+    },
+    {
+      "word": "Neo4j",
+      "start": 18.62,
+      "end": 19.52
+    },
+    {
+      "word": "using",
+      "start": 19.52,
+      "end": 20.28
+    },
+    {
+      "word": "Cypher",
+      "start": 20.28,
+      "end": 20.74
+    },
+    {
+      "word": "rules.",
+      "start": 20.74,
+      "end": 21.4
+    }
+  ],
+  "M08": [
+    {
+      "word": "We",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "map",
+      "start": 0.22,
+      "end": 0.38
+    },
+    {
+      "word": "the",
+      "start": 0.38,
+      "end": 0.58
+    },
+    {
+      "word": "financial",
+      "start": 0.58,
+      "end": 0.94
+    },
+    {
+      "word": "records",
+      "start": 0.94,
+      "end": 1.36
+    },
+    {
+      "word": "into",
+      "start": 1.36,
+      "end": 1.66
+    },
+    {
+      "word": "a",
+      "start": 1.66,
+      "end": 1.84
+    },
+    {
+      "word": "unified",
+      "start": 1.84,
+      "end": 2.28
+    },
+    {
+      "word": "Neo4j",
+      "start": 2.28,
+      "end": 3.28
+    },
+    {
+      "word": "knowledge",
+      "start": 3.28,
+      "end": 3.68
+    },
+    {
+      "word": "graph.",
+      "start": 3.68,
+      "end": 4.58
+    },
+    {
+      "word": "It",
+      "start": 4.58,
+      "end": 4.9
+    },
+    {
+      "word": "preserves",
+      "start": 4.9,
+      "end": 5.3
+    },
+    {
+      "word": "transaction",
+      "start": 5.3,
+      "end": 5.88
+    },
+    {
+      "word": "paths,",
+      "start": 5.88,
+      "end": 6.76
+    },
+    {
+      "word": "entity",
+      "start": 6.76,
+      "end": 7.0
+    },
+    {
+      "word": "identifiers,",
+      "start": 7.0,
+      "end": 8.04
+    },
+    {
+      "word": "and",
+      "start": 8.04,
+      "end": 8.28
+    },
+    {
+      "word": "shared",
+      "start": 8.28,
+      "end": 8.58
+    },
+    {
+      "word": "country",
+      "start": 8.58,
+      "end": 8.92
+    },
+    {
+      "word": "nodes,",
+      "start": 8.92,
+      "end": 9.78
+    },
+    {
+      "word": "allowing",
+      "start": 9.78,
+      "end": 10.2
+    },
+    {
+      "word": "investigators",
+      "start": 10.2,
+      "end": 10.84
+    },
+    {
+      "word": "to",
+      "start": 10.84,
+      "end": 11.1
+    },
+    {
+      "word": "explore",
+      "start": 11.1,
+      "end": 11.46
+    },
+    {
+      "word": "financial",
+      "start": 11.46,
+      "end": 11.82
+    },
+    {
+      "word": "relationships",
+      "start": 11.82,
+      "end": 12.58
+    },
+    {
+      "word": "directly.",
+      "start": 12.58,
+      "end": 13.4
+    }
+  ],
+  "M09": [
+    {
+      "word": "Our",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "GraphRAG",
+      "start": 0.28,
+      "end": 0.96
+    },
+    {
+      "word": "system",
+      "start": 0.96,
+      "end": 1.4
+    },
+    {
+      "word": "combines",
+      "start": 1.4,
+      "end": 1.96
+    },
+    {
+      "word": "vector",
+      "start": 1.96,
+      "end": 2.28
+    },
+    {
+      "word": "retrieval",
+      "start": 2.28,
+      "end": 2.86
+    },
+    {
+      "word": "with",
+      "start": 2.86,
+      "end": 3.16
+    },
+    {
+      "word": "structured",
+      "start": 3.16,
+      "end": 3.6
+    },
+    {
+      "word": "Cypher",
+      "start": 3.6,
+      "end": 4.06
+    },
+    {
+      "word": "queries.",
+      "start": 4.06,
+      "end": 5.18
+    },
+    {
+      "word": "The",
+      "start": 5.18,
+      "end": 5.4
+    },
+    {
+      "word": "language",
+      "start": 5.4,
+      "end": 5.7
+    },
+    {
+      "word": "model",
+      "start": 5.7,
+      "end": 6.04
+    },
+    {
+      "word": "receives",
+      "start": 6.04,
+      "end": 6.44
+    },
+    {
+      "word": "relevant",
+      "start": 6.44,
+      "end": 6.92
+    },
+    {
+      "word": "anti-money",
+      "start": 6.92,
+      "end": 7.68
+    },
+    {
+      "word": "laundering",
+      "start": 7.68,
+      "end": 8.06
+    },
+    {
+      "word": "indicators",
+      "start": 8.06,
+      "end": 8.58
+    },
+    {
+      "word": "and",
+      "start": 8.58,
+      "end": 9.0
+    },
+    {
+      "word": "graph",
+      "start": 9.0,
+      "end": 9.26
+    },
+    {
+      "word": "evidence.",
+      "start": 9.26,
+      "end": 10.48
+    },
+    {
+      "word": "A",
+      "start": 10.48,
+      "end": 10.68
+    },
+    {
+      "word": "dedicated",
+      "start": 10.68,
+      "end": 11.1
+    },
+    {
+      "word": "guardrail",
+      "start": 11.1,
+      "end": 11.68
+    },
+    {
+      "word": "prevents",
+      "start": 11.68,
+      "end": 11.98
+    },
+    {
+      "word": "unsupported",
+      "start": 11.98,
+      "end": 12.74
+    },
+    {
+      "word": "conclusions",
+      "start": 12.74,
+      "end": 13.36
+    },
+    {
+      "word": "when",
+      "start": 13.36,
+      "end": 13.92
+    },
+    {
+      "word": "the",
+      "start": 13.92,
+      "end": 14.02
+    },
+    {
+      "word": "required",
+      "start": 14.02,
+      "end": 14.44
+    },
+    {
+      "word": "investigation",
+      "start": 14.44,
+      "end": 14.96
+    },
+    {
+      "word": "path",
+      "start": 14.96,
+      "end": 15.44
+    },
+    {
+      "word": "is",
+      "start": 15.44,
+      "end": 15.74
+    },
+    {
+      "word": "missing.",
+      "start": 15.74,
+      "end": 16.4
+    }
+  ],
+  "M10": [
+    {
+      "word": "We",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "evaluate",
+      "start": 0.24,
+      "end": 0.76
+    },
+    {
+      "word": "Flat",
+      "start": 0.76,
+      "end": 1.18
+    },
+    {
+      "word": "RAG",
+      "start": 1.18,
+      "end": 1.72
+    },
+    {
+      "word": "and",
+      "start": 1.72,
+      "end": 1.94
+    },
+    {
+      "word": "GraphRAG",
+      "start": 1.94,
+      "end": 2.7
+    },
+    {
+      "word": "using",
+      "start": 2.7,
+      "end": 3.02
+    },
+    {
+      "word": "the",
+      "start": 3.02,
+      "end": 3.22
+    },
+    {
+      "word": "same",
+      "start": 3.22,
+      "end": 3.54
+    },
+    {
+      "word": "five",
+      "start": 3.54,
+      "end": 3.98
+    },
+    {
+      "word": "questions",
+      "start": 3.98,
+      "end": 4.54
+    },
+    {
+      "word": "and",
+      "start": 4.54,
+      "end": 4.84
+    },
+    {
+      "word": "model",
+      "start": 4.84,
+      "end": 5.12
+    },
+    {
+      "word": "settings.",
+      "start": 5.12,
+      "end": 6.64
+    },
+    {
+      "word": "Average",
+      "start": 6.64,
+      "end": 6.96
+    },
+    {
+      "word": "recall",
+      "start": 6.96,
+      "end": 7.4
+    },
+    {
+      "word": "increases",
+      "start": 7.4,
+      "end": 8.1
+    },
+    {
+      "word": "from",
+      "start": 8.1,
+      "end": 8.42
+    },
+    {
+      "word": "85%",
+      "start": 8.42,
+      "end": 9.36
+    },
+    {
+      "word": "to",
+      "start": 9.36,
+      "end": 9.38
+    },
+    {
+      "word": "100%.",
+      "start": 9.38,
+      "end": 10.86
+    },
+    {
+      "word": "Cross-chain",
+      "start": 10.86,
+      "end": 11.94
+    },
+    {
+      "word": "errors",
+      "start": 11.94,
+      "end": 12.42
+    },
+    {
+      "word": "decrease",
+      "start": 12.42,
+      "end": 12.94
+    },
+    {
+      "word": "from",
+      "start": 12.94,
+      "end": 13.32
+    },
+    {
+      "word": "2",
+      "start": 13.32,
+      "end": 13.76
+    },
+    {
+      "word": "to",
+      "start": 13.76,
+      "end": 14.08
+    },
+    {
+      "word": "0",
+      "start": 14.08,
+      "end": 14.48
+    },
+    {
+      "word": "in",
+      "start": 14.48,
+      "end": 14.84
+    },
+    {
+      "word": "question",
+      "start": 14.84,
+      "end": 15.24
+    },
+    {
+      "word": "3.",
+      "start": 15.24,
+      "end": 16.68
+    },
+    {
+      "word": "Global",
+      "start": 16.68,
+      "end": 17.12
+    },
+    {
+      "word": "aggregation",
+      "start": 17.12,
+      "end": 17.88
+    },
+    {
+      "word": "recall",
+      "start": 17.88,
+      "end": 18.3
+    },
+    {
+      "word": "improves",
+      "start": 18.3,
+      "end": 18.9
+    },
+    {
+      "word": "from",
+      "start": 18.9,
+      "end": 19.28
+    },
+    {
+      "word": "25%",
+      "start": 19.28,
+      "end": 20.24
+    },
+    {
+      "word": "to",
+      "start": 20.24,
+      "end": 20.32
+    },
+    {
+      "word": "100%.",
+      "start": 20.32,
+      "end": 21.44
+    }
+  ],
+  "M11": [
+    {
+      "word": "Flat",
+      "start": 0.0,
+      "end": 0.44
+    },
+    {
+      "word": "RAG",
+      "start": 0.44,
+      "end": 0.94
+    },
+    {
+      "word": "also",
+      "start": 0.94,
+      "end": 1.3
+    },
+    {
+      "word": "performs",
+      "start": 1.3,
+      "end": 1.7
+    },
+    {
+      "word": "well",
+      "start": 1.7,
+      "end": 2.12
+    },
+    {
+      "word": "when",
+      "start": 2.12,
+      "end": 2.4
+    },
+    {
+      "word": "the",
+      "start": 2.4,
+      "end": 2.52
+    },
+    {
+      "word": "required",
+      "start": 2.52,
+      "end": 2.96
+    },
+    {
+      "word": "facts",
+      "start": 2.96,
+      "end": 3.32
+    },
+    {
+      "word": "exist",
+      "start": 3.32,
+      "end": 3.88
+    },
+    {
+      "word": "in",
+      "start": 3.88,
+      "end": 4.24
+    },
+    {
+      "word": "text",
+      "start": 4.24,
+      "end": 4.56
+    },
+    {
+      "word": "documents.",
+      "start": 4.56,
+      "end": 6.12
+    },
+    {
+      "word": "Our",
+      "start": 6.12,
+      "end": 6.52
+    },
+    {
+      "word": "strongest",
+      "start": 6.52,
+      "end": 7.06
+    },
+    {
+      "word": "measured",
+      "start": 7.06,
+      "end": 7.58
+    },
+    {
+      "word": "improvements",
+      "start": 7.58,
+      "end": 8.12
+    },
+    {
+      "word": "are",
+      "start": 8.12,
+      "end": 8.46
+    },
+    {
+      "word": "in",
+      "start": 8.46,
+      "end": 8.62
+    },
+    {
+      "word": "global",
+      "start": 8.62,
+      "end": 8.96
+    },
+    {
+      "word": "aggregation",
+      "start": 8.96,
+      "end": 9.8
+    },
+    {
+      "word": "and",
+      "start": 9.8,
+      "end": 10.18
+    },
+    {
+      "word": "cross-chain",
+      "start": 10.18,
+      "end": 10.86
+    },
+    {
+      "word": "error",
+      "start": 10.86,
+      "end": 11.26
+    },
+    {
+      "word": "control.",
+      "start": 11.26,
+      "end": 12.14
+    }
+  ],
+  "M12": [
+    {
+      "word": "We",
+      "start": 0.0,
+      "end": 0.22
+    },
+    {
+      "word": "apply",
+      "start": 0.22,
+      "end": 0.5
+    },
+    {
+      "word": "betweenness",
+      "start": 0.5,
+      "end": 1.18
+    },
+    {
+      "word": "centrality",
+      "start": 1.18,
+      "end": 1.84
+    },
+    {
+      "word": "to",
+      "start": 1.84,
+      "end": 2.1
+    },
+    {
+      "word": "identify",
+      "start": 2.1,
+      "end": 2.48
+    },
+    {
+      "word": "entities",
+      "start": 2.48,
+      "end": 3.08
+    },
+    {
+      "word": "connecting",
+      "start": 3.08,
+      "end": 3.44
+    },
+    {
+      "word": "different",
+      "start": 3.44,
+      "end": 3.94
+    },
+    {
+      "word": "parts",
+      "start": 3.94,
+      "end": 4.28
+    },
+    {
+      "word": "of",
+      "start": 4.28,
+      "end": 4.54
+    },
+    {
+      "word": "the",
+      "start": 4.54,
+      "end": 4.64
+    },
+    {
+      "word": "network.",
+      "start": 4.64,
+      "end": 6.0
+    },
+    {
+      "word": "Louvain",
+      "start": 6.0,
+      "end": 6.3
+    },
+    {
+      "word": "community",
+      "start": 6.3,
+      "end": 6.8
+    },
+    {
+      "word": "detection",
+      "start": 6.8,
+      "end": 7.32
+    },
+    {
+      "word": "discovers",
+      "start": 7.32,
+      "end": 7.78
+    },
+    {
+      "word": "190",
+      "start": 7.78,
+      "end": 8.62
+    },
+    {
+      "word": "communities",
+      "start": 8.62,
+      "end": 9.76
+    },
+    {
+      "word": "with",
+      "start": 9.76,
+      "end": 10.46
+    },
+    {
+      "word": "modularity",
+      "start": 10.46,
+      "end": 11.2
+    },
+    {
+      "word": "around",
+      "start": 11.2,
+      "end": 11.44
+    },
+    {
+      "word": "0.756.",
+      "start": 11.44,
+      "end": 14.12
+    },
+    {
+      "word": "Three",
+      "start": 14.12,
+      "end": 14.46
+    },
+    {
+      "word": "of",
+      "start": 14.46,
+      "end": 14.66
+    },
+    {
+      "word": "the",
+      "start": 14.66,
+      "end": 14.8
+    },
+    {
+      "word": "top",
+      "start": 14.8,
+      "end": 15.04
+    },
+    {
+      "word": "five",
+      "start": 15.04,
+      "end": 15.46
+    },
+    {
+      "word": "central",
+      "start": 15.46,
+      "end": 15.88
+    },
+    {
+      "word": "entities",
+      "start": 15.88,
+      "end": 16.34
+    },
+    {
+      "word": "are",
+      "start": 16.34,
+      "end": 16.62
+    },
+    {
+      "word": "associated",
+      "start": 16.62,
+      "end": 17.2
+    },
+    {
+      "word": "with",
+      "start": 17.2,
+      "end": 17.5
+    },
+    {
+      "word": "Latvia.",
+      "start": 17.5,
+      "end": 18.72
+    },
+    {
+      "word": "These",
+      "start": 18.72,
+      "end": 18.98
+    },
+    {
+      "word": "results",
+      "start": 18.98,
+      "end": 19.36
+    },
+    {
+      "word": "provide",
+      "start": 19.36,
+      "end": 19.68
+    },
+    {
+      "word": "structural",
+      "start": 19.68,
+      "end": 20.22
+    },
+    {
+      "word": "clues",
+      "start": 20.22,
+      "end": 20.56
+    },
+    {
+      "word": "for",
+      "start": 20.56,
+      "end": 20.92
+    },
+    {
+      "word": "further",
+      "start": 20.92,
+      "end": 21.22
+    },
+    {
+      "word": "investigation.",
+      "start": 21.22,
+      "end": 22.6
+    },
+    {
+      "word": "They",
+      "start": 22.6,
+      "end": 22.8
+    },
+    {
+      "word": "do",
+      "start": 22.8,
+      "end": 22.94
+    },
+    {
+      "word": "not",
+      "start": 22.94,
+      "end": 23.14
+    },
+    {
+      "word": "establish",
+      "start": 23.14,
+      "end": 23.64
+    },
+    {
+      "word": "criminal",
+      "start": 23.64,
+      "end": 23.98
+    },
+    {
+      "word": "activity.",
+      "start": 23.98,
+      "end": 24.9
+    }
+  ],
+  "D01": [
+    {
+      "word": "A",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": "$48.5",
+      "start": 0.18,
+      "end": 1.6
+    },
+    {
+      "word": "million",
+      "start": 1.6,
+      "end": 2.06
+    },
+    {
+      "word": "transfer.",
+      "start": 2.06,
+      "end": 3.56
+    },
+    {
+      "word": "The",
+      "start": 3.56,
+      "end": 4.18
+    },
+    {
+      "word": "money",
+      "start": 4.18,
+      "end": 4.42
+    },
+    {
+      "word": "trail",
+      "start": 4.42,
+      "end": 4.74
+    },
+    {
+      "word": "stops",
+      "start": 4.74,
+      "end": 5.14
+    },
+    {
+      "word": "here.",
+      "start": 5.14,
+      "end": 5.9
+    }
+  ],
+  "D02": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.64
+    },
+    {
+      "word": "direct",
+      "start": 0.64,
+      "end": 1.0
+    },
+    {
+      "word": "graph",
+      "start": 1.0,
+      "end": 1.4
+    },
+    {
+      "word": "query",
+      "start": 1.4,
+      "end": 1.82
+    },
+    {
+      "word": "finds",
+      "start": 1.82,
+      "end": 2.24
+    },
+    {
+      "word": "no",
+      "start": 2.24,
+      "end": 2.6
+    },
+    {
+      "word": "downstream",
+      "start": 2.6,
+      "end": 3.1
+    },
+    {
+      "word": "path.",
+      "start": 3.1,
+      "end": 4.02
+    }
+  ],
+  "D03": [
+    {
+      "word": "GraphRAG",
+      "start": 0.0,
+      "end": 1.16
+    },
+    {
+      "word": "identifies",
+      "start": 1.16,
+      "end": 1.72
+    },
+    {
+      "word": "the",
+      "start": 1.72,
+      "end": 2.02
+    },
+    {
+      "word": "missing",
+      "start": 2.02,
+      "end": 2.3
+    },
+    {
+      "word": "evidence",
+      "start": 2.3,
+      "end": 2.82
+    },
+    {
+      "word": "and",
+      "start": 2.82,
+      "end": 3.44
+    },
+    {
+      "word": "cannot",
+      "start": 3.44,
+      "end": 3.78
+    },
+    {
+      "word": "yet",
+      "start": 3.78,
+      "end": 4.1
+    },
+    {
+      "word": "determine",
+      "start": 4.1,
+      "end": 4.6
+    },
+    {
+      "word": "the",
+      "start": 4.6,
+      "end": 4.82
+    },
+    {
+      "word": "beneficial",
+      "start": 4.82,
+      "end": 5.3
+    },
+    {
+      "word": "owner.",
+      "start": 5.3,
+      "end": 6.04
+    }
+  ],
+  "D04": [
+    {
+      "word": "But",
+      "start": 0.0,
+      "end": 0.88
+    },
+    {
+      "word": "a",
+      "start": 0.88,
+      "end": 0.98
+    },
+    {
+      "word": "document",
+      "start": 0.98,
+      "end": 1.5
+    },
+    {
+      "word": "in",
+      "start": 1.5,
+      "end": 1.72
+    },
+    {
+      "word": "the",
+      "start": 1.72,
+      "end": 1.82
+    },
+    {
+      "word": "virtual",
+      "start": 1.82,
+      "end": 2.16
+    },
+    {
+      "word": "investigation",
+      "start": 2.16,
+      "end": 2.76
+    },
+    {
+      "word": "room",
+      "start": 2.76,
+      "end": 3.44
+    },
+    {
+      "word": "reveals",
+      "start": 3.44,
+      "end": 3.84
+    },
+    {
+      "word": "a",
+      "start": 3.84,
+      "end": 4.2
+    },
+    {
+      "word": "shared",
+      "start": 4.2,
+      "end": 4.64
+    },
+    {
+      "word": "tax",
+      "start": 4.64,
+      "end": 5.12
+    },
+    {
+      "word": "ID.",
+      "start": 5.12,
+      "end": 6.02
+    }
+  ],
+  "D05": [
+    {
+      "word": "We",
+      "start": 0.0,
+      "end": 0.28
+    },
+    {
+      "word": "apply",
+      "start": 0.28,
+      "end": 0.62
+    },
+    {
+      "word": "the",
+      "start": 0.62,
+      "end": 0.88
+    },
+    {
+      "word": "entity",
+      "start": 0.88,
+      "end": 1.2
+    },
+    {
+      "word": "resolution",
+      "start": 1.2,
+      "end": 1.76
+    },
+    {
+      "word": "rule.",
+      "start": 1.76,
+      "end": 3.14
+    },
+    {
+      "word": "A",
+      "start": 3.14,
+      "end": 3.36
+    },
+    {
+      "word": "new",
+      "start": 3.36,
+      "end": 3.64
+    },
+    {
+      "word": "SAME_AS",
+      "start": 3.64,
+      "end": 4.44
+    },
+    {
+      "word": "relationship",
+      "start": 4.44,
+      "end": 5.18
+    },
+    {
+      "word": "connects",
+      "start": 5.18,
+      "end": 5.64
+    },
+    {
+      "word": "the",
+      "start": 5.64,
+      "end": 5.98
+    },
+    {
+      "word": "two",
+      "start": 5.98,
+      "end": 6.18
+    },
+    {
+      "word": "vendor",
+      "start": 6.18,
+      "end": 6.46
+    },
+    {
+      "word": "records.",
+      "start": 6.46,
+      "end": 7.36
+    }
+  ],
+  "D06": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.64
+    },
+    {
+      "word": "offshore",
+      "start": 0.64,
+      "end": 1.02
+    },
+    {
+      "word": "documents",
+      "start": 1.02,
+      "end": 1.62
+    },
+    {
+      "word": "support",
+      "start": 1.62,
+      "end": 2.12
+    },
+    {
+      "word": "the",
+      "start": 2.12,
+      "end": 2.38
+    },
+    {
+      "word": "recovered",
+      "start": 2.38,
+      "end": 2.78
+    },
+    {
+      "word": "financial",
+      "start": 2.78,
+      "end": 3.28
+    },
+    {
+      "word": "trail.",
+      "start": 3.28,
+      "end": 4.1
+    }
+  ],
+  "D07": [
+    {
+      "word": "Now",
+      "start": 0.0,
+      "end": 0.82
+    },
+    {
+      "word": "we",
+      "start": 0.82,
+      "end": 1.1
+    },
+    {
+      "word": "ask",
+      "start": 1.1,
+      "end": 1.26
+    },
+    {
+      "word": "the",
+      "start": 1.26,
+      "end": 1.48
+    },
+    {
+      "word": "same",
+      "start": 1.48,
+      "end": 1.74
+    },
+    {
+      "word": "question",
+      "start": 1.74,
+      "end": 2.26
+    },
+    {
+      "word": "again.",
+      "start": 2.26,
+      "end": 3.4
+    },
+    {
+      "word": "GraphRAG",
+      "start": 3.4,
+      "end": 4.04
+    },
+    {
+      "word": "reveals",
+      "start": 4.04,
+      "end": 4.3
+    },
+    {
+      "word": "three",
+      "start": 4.3,
+      "end": 4.86
+    },
+    {
+      "word": "shell",
+      "start": 4.86,
+      "end": 5.22
+    },
+    {
+      "word": "companies,",
+      "start": 5.22,
+      "end": 6.2
+    },
+    {
+      "word": "a",
+      "start": 6.2,
+      "end": 6.28
+    },
+    {
+      "word": "private",
+      "start": 6.28,
+      "end": 6.66
+    },
+    {
+      "word": "trust,",
+      "start": 6.66,
+      "end": 7.8
+    },
+    {
+      "word": "and",
+      "start": 7.8,
+      "end": 7.9
+    },
+    {
+      "word": "Elena",
+      "start": 7.9,
+      "end": 8.2
+    },
+    {
+      "word": "Volkova",
+      "start": 8.2,
+      "end": 9.04
+    },
+    {
+      "word": "as",
+      "start": 9.04,
+      "end": 9.42
+    },
+    {
+      "word": "the",
+      "start": 9.42,
+      "end": 9.56
+    },
+    {
+      "word": "ultimate",
+      "start": 9.56,
+      "end": 10.02
+    },
+    {
+      "word": "beneficial",
+      "start": 10.02,
+      "end": 10.62
+    },
+    {
+      "word": "owner.",
+      "start": 10.62,
+      "end": 11.42
+    }
+  ],
+  "D08": [
+    {
+      "word": "The",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": "jurisdiction",
+      "start": 0.18,
+      "end": 0.64
+    },
+    {
+      "word": "taxonomy",
+      "start": 0.64,
+      "end": 1.52
+    },
+    {
+      "word": "provides",
+      "start": 1.52,
+      "end": 1.94
+    },
+    {
+      "word": "another",
+      "start": 1.94,
+      "end": 2.42
+    },
+    {
+      "word": "clue.",
+      "start": 2.42,
+      "end": 3.16
+    }
+  ],
+  "D09": [
+    {
+      "word": "Using",
+      "start": 0.0,
+      "end": 0.7
+    },
+    {
+      "word": "subclass",
+      "start": 0.7,
+      "end": 1.32
+    },
+    {
+      "word": "reasoning,",
+      "start": 1.32,
+      "end": 2.26
+    },
+    {
+      "word": "we",
+      "start": 2.26,
+      "end": 2.52
+    },
+    {
+      "word": "materialize",
+      "start": 2.52,
+      "end": 3.36
+    },
+    {
+      "word": "risk",
+      "start": 3.36,
+      "end": 3.68
+    },
+    {
+      "word": "relationships",
+      "start": 3.68,
+      "end": 4.36
+    },
+    {
+      "word": "under",
+      "start": 4.36,
+      "end": 4.82
+    },
+    {
+      "word": "our",
+      "start": 4.82,
+      "end": 4.98
+    },
+    {
+      "word": "synthetic",
+      "start": 4.98,
+      "end": 5.42
+    },
+    {
+      "word": "ontology.",
+      "start": 5.42,
+      "end": 6.7
+    }
+  ],
+  "D10": [
+    {
+      "word": "Our",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "word": "anti-money",
+      "start": 0.24,
+      "end": 1.0
+    },
+    {
+      "word": "laundering",
+      "start": 1.0,
+      "end": 1.52
+    },
+    {
+      "word": "indicators",
+      "start": 1.52,
+      "end": 2.04
+    },
+    {
+      "word": "guide",
+      "start": 2.04,
+      "end": 2.44
+    },
+    {
+      "word": "the",
+      "start": 2.44,
+      "end": 2.72
+    },
+    {
+      "word": "evidence",
+      "start": 2.72,
+      "end": 3.04
+    },
+    {
+      "word": "review.",
+      "start": 3.04,
+      "end": 3.84
+    }
+  ],
+  "D11": [
+    {
+      "word": "An",
+      "start": 0.0,
+      "end": 0.64
+    },
+    {
+      "word": "audit",
+      "start": 0.64,
+      "end": 0.94
+    },
+    {
+      "word": "log",
+      "start": 0.94,
+      "end": 1.24
+    },
+    {
+      "word": "reveals",
+      "start": 1.24,
+      "end": 1.6
+    },
+    {
+      "word": "a",
+      "start": 1.6,
+      "end": 1.86
+    },
+    {
+      "word": "compliance",
+      "start": 1.86,
+      "end": 2.38
+    },
+    {
+      "word": "rule",
+      "start": 2.38,
+      "end": 2.78
+    },
+    {
+      "word": "override.",
+      "start": 2.78,
+      "end": 3.82
+    }
+  ],
+  "D12": [
+    {
+      "word": "Finally,",
+      "start": 0.0,
+      "end": 1.22
+    },
+    {
+      "word": "a",
+      "start": 1.22,
+      "end": 1.28
+    },
+    {
+      "word": "global",
+      "start": 1.28,
+      "end": 1.66
+    },
+    {
+      "word": "scan",
+      "start": 1.66,
+      "end": 2.12
+    },
+    {
+      "word": "uncovers",
+      "start": 2.12,
+      "end": 2.74
+    },
+    {
+      "word": "three",
+      "start": 2.74,
+      "end": 3.18
+    },
+    {
+      "word": "investigation",
+      "start": 3.18,
+      "end": 4.02
+    },
+    {
+      "word": "networks,",
+      "start": 4.02,
+      "end": 5.14
+    },
+    {
+      "word": "totaling",
+      "start": 5.14,
+      "end": 5.7
+    },
+    {
+      "word": "$106.9",
+      "start": 5.7,
+      "end": 7.72
+    },
+    {
+      "word": "million.",
+      "start": 7.72,
+      "end": 9.02
+    }
+  ],
+  "D13": [
+    {
+      "word": "Network",
+      "start": 0.0,
+      "end": 0.92
+    },
+    {
+      "word": "metrics",
+      "start": 0.92,
+      "end": 1.4
+    },
+    {
+      "word": "guide",
+      "start": 1.4,
+      "end": 1.76
+    },
+    {
+      "word": "further",
+      "start": 1.76,
+      "end": 2.16
+    },
+    {
+      "word": "investigation.",
+      "start": 2.16,
+      "end": 3.42
+    }
+  ],
+  "D14": [
+    {
+      "word": "ARGUS",
+      "start": 0.0,
+      "end": 0.68
+    },
+    {
+      "word": "from",
+      "start": 0.68,
+      "end": 1.12
+    },
+    {
+      "word": "Evidence",
+      "start": 1.12,
+      "end": 1.68
+    },
+    {
+      "word": "to",
+      "start": 1.68,
+      "end": 2.04
+    },
+    {
+      "word": "Insight.",
+      "start": 2.04,
+      "end": 2.9
+    }
+  ],
+  "M13": [
+    {
+      "word": "ARGUS",
+      "start": 0.0,
+      "end": 0.52
+    },
+    {
+      "word": "connects",
+      "start": 0.52,
+      "end": 0.78
+    },
+    {
+      "word": "formal",
+      "start": 0.78,
+      "end": 1.28
+    },
+    {
+      "word": "knowledge,",
+      "start": 1.28,
+      "end": 2.28
+    },
+    {
+      "word": "graph",
+      "start": 2.28,
+      "end": 2.52
+    },
+    {
+      "word": "retrieval,",
+      "start": 2.52,
+      "end": 3.62
+    },
+    {
+      "word": "and",
+      "start": 3.62,
+      "end": 3.76
+    },
+    {
+      "word": "interactive",
+      "start": 3.76,
+      "end": 4.32
+    },
+    {
+      "word": "investigation.",
+      "start": 4.32,
+      "end": 5.84
+    },
+    {
+      "word": "Our",
+      "start": 5.84,
+      "end": 6.0
+    },
+    {
+      "word": "results",
+      "start": 6.0,
+      "end": 6.36
+    },
+    {
+      "word": "demonstrate",
+      "start": 6.36,
+      "end": 7.06
+    },
+    {
+      "word": "benefits",
+      "start": 7.06,
+      "end": 7.6
+    },
+    {
+      "word": "in",
+      "start": 7.6,
+      "end": 7.88
+    },
+    {
+      "word": "global",
+      "start": 7.88,
+      "end": 8.24
+    },
+    {
+      "word": "aggregation",
+      "start": 8.24,
+      "end": 9.08
+    },
+    {
+      "word": "and",
+      "start": 9.08,
+      "end": 9.42
+    },
+    {
+      "word": "evidence",
+      "start": 9.42,
+      "end": 9.8
+    },
+    {
+      "word": "exploration.",
+      "start": 9.8,
+      "end": 11.3
+    },
+    {
+      "word": "Human",
+      "start": 11.3,
+      "end": 11.58
+    },
+    {
+      "word": "review",
+      "start": 11.58,
+      "end": 11.96
+    },
+    {
+      "word": "remains",
+      "start": 11.96,
+      "end": 12.44
+    },
+    {
+      "word": "essential.",
+      "start": 12.44,
+      "end": 13.68
+    },
+    {
+      "word": "Thank",
+      "start": 13.68,
+      "end": 13.8
+    },
+    {
+      "word": "you",
+      "start": 13.8,
+      "end": 13.98
+    },
+    {
+      "word": "for",
+      "start": 13.98,
+      "end": 14.12
+    },
+    {
+      "word": "watching.",
+      "start": 14.12,
+      "end": 14.88
+    }
+  ]
+}
