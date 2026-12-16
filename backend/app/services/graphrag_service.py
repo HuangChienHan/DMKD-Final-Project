@@ -354,13 +354,13 @@ def _extract_cited_node_ids(
 
 
 def _format_regulations_for_prompt(regs: list[dict[str, Any]]) -> str:
-    """格式化檢索到的 FATF 條文供 Gemini 參考。"""
+    """格式化檢索到的專案定義 AML 指標供 Gemini 參考。"""
     if not regs:
-        return "No FATF regulations retrieved."
+        return "No project-defined AML investigation indicators retrieved."
     blocks = []
     for idx, reg in enumerate(regs, start=1):
         blocks.append(
-            f"[Regulation #{idx}] ID={reg['id']} | {reg['code']}: {reg['title']} "
+            f"[Project-Defined AML Indicator #{idx}] ID={reg['id']} | {reg['code']}: {reg['title']} "
             f"(cosine_score={reg['score']:.4f})\n{reg['text']}"
         )
     return "\n\n".join(blocks)
@@ -404,7 +404,7 @@ def query_graphrag(query: str, scene: SceneType = "command") -> AgentChatRespons
             "OPTIONAL MATCH (v)-[out]->(downstream) "
             "RETURN src, p, v, count(downstream) AS downstreamCount // Result: 0 downstream edges"
         )
-        prompt = f"""You are ARGUS, a senior Anti-Money Laundering (AML) forensic compliance investigator operating on a live Neo4j Knowledge Graph.
+        prompt = f"""You are ARGUS, an AML investigation assistant reporting on a live Neo4j Knowledge Graph for a synthetic case study (PROJECT_BLACKBOX).
 
 INVESTIGATOR QUESTION:
 {query}
@@ -412,15 +412,30 @@ INVESTIGATOR QUESTION:
 LIVE NEO4J GRAPH TRAVERSAL RESULT (VERIFIED FACTS):
 {json.dumps(broken_ctx, indent=2)}
 
-RETRIEVED FATF RED FLAG REGULATIONS (Top-3):
+RETRIEVED PROJECT-DEFINED AML INVESTIGATION INDICATORS (Top-3):
 {_format_regulations_for_prompt(regs)}
 
-STRICT COMPLIANCE INSTRUCTIONS:
-1. Respond strictly in professional English suitable for an AML compliance audit.
-2. Report the verified fact: Meridian Clearing Hub (`FIN_MERIDIAN`) disbursed $48,500,000 USD to Apex Cloud Infra (`OPEX-704`, General Ledger `GL-9901`, Tax ID `CY-884120`) on 2024-09-14.
-3. Explicitly state that the live graph query found **0 downstream outbound transfers** from `OPEX-704`, meaning the audit trail is **PATH_TERMINATED** at `OPEX-704` and the Ultimate Beneficial Owner (UBO) cannot currently be traced.
-4. Do NOT speculate about or name any unlinked offshore entities that do not appear in the live graph traversal above.
-5. Cite the relevant FATF indicator (e.g., Indicator R-14.1 on split-ledger disguise) and recommend executing physical/VR forensic evidence review and `owl:sameAs` entity resolution on shared Tax ID `CY-884120` to bridge the ledger break.
+STRICT SEMANTIC GROUNDING & COMPLIANCE INSTRUCTIONS:
+1. Respond concisely in clear, professional English suitable for a live demonstration. Do NOT include any arbitrary report date.
+2. Organize the response using these 5 concise sections:
+   - **Investigation Status**
+   - **Verified Graph Facts**
+   - **Missing Relationships**
+   - **Supported AML Indicators**
+   - **Missing Evidence & Recommended Next Steps**
+3. **Investigation Status**: Explicitly state that the investigation status is **PATH_TERMINATED** at `Apex Cloud Infra (OPEX-704)`.
+4. **Verified Graph Facts**: Report ONLY the verified facts present in the JSON above (e.g., `Meridian Clearing Hub (FIN_MERIDIAN)` disbursed `$48,500,000 USD` to `Apex Cloud Infra (OPEX-704)`, ledger code `GL-9901`, Tax ID `CY-884120`, on `2024-09-14`, with `0` outbound downstream transfers). Do NOT invent any transaction amounts, dates, voucher identifiers, or other metadata not present in the JSON.
+5. **Missing Relationships (Strict Broken-Ledger Guardrail)**:
+   - Explain clearly that `OPEX-704` has **0 outbound downstream transfers** and no `SAME_AS` entity-resolution bridge is currently materialized in Neo4j.
+   - Do NOT identify any disconnected downstream companies as confirmed recipients.
+   - Do NOT identify an Ultimate Beneficial Owner (UBO) through an unavailable path.
+6. **Supported AML Indicators**:
+   - Treat `Indicator R-14.1`, `Indicator R-14.2`, and `Indicator R-14.3` strictly as **project-defined AML investigation indicators**, NOT legally binding regulations or official FATF articles.
+   - Note that the broken ledger motivates checking for potential split-ledger linkage under `Indicator R-14.1`, while `Indicator R-14.2` (shell layering / jurisdiction subsumption) and `Indicator R-14.3` (insider rule override) are **not supported** by the currently traversed `PATH_TERMINATED` subgraph.
+   - Do NOT infer `OffshoreSecrecyHaven` or `HighRiskJurisdiction` subsumption solely from the `CY-` prefix of `taxId`; no jurisdiction or shell-company nodes were reached in this traversal.
+7. **Missing Evidence & Recommended Next Steps**:
+   - Recommend further evidence collection (such as physical/VR forensic document review and evaluating `owl:sameAs` entity resolution on shared Tax ID `CY-884120`) as next steps requiring authorized human review.
+   - Do NOT claim criminal conduct, intent, or insider collusion is proven, and do NOT claim assets must be frozen or credentials revoked under FATF requirements.
 """
         resp = client.models.generate_content(
             model=settings.gemini_chat_model,
@@ -444,13 +459,16 @@ STRICT COMPLIANCE INSTRUCTIONS:
         "-> INSTANCE_OF -> SUBCLASS_OF*1.. -> HighRiskJurisdiction & EXEMPTED_RULE)"
     )
 
-    prompt = f"""You are ARGUS, a senior Anti-Money Laundering (AML) forensic compliance auditor operating a live Neo4j Knowledge Graph enhanced with OWL 2 DL ontology reasoning.
+    inferred_risk_count = int(reasoning_state.get("totalInferredRiskEdges") or 0)
+    inferred_risk_materialized = inferred_risk_count > 0
+
+    prompt = f"""You are ARGUS, an AML investigation assistant operating on a live Neo4j Knowledge Graph enhanced with OWL 2 DL ontology semantics for a synthetic case study (PROJECT_BLACKBOX).
 
 CURRENT INVESTIGATION SCENE: {scene}
-LIVE ONTOLOGY REASONING STATE:
+LIVE ONTOLOGY REASONING STATE (NEO4J MATERIALIZATION STATUS):
 - OPEX-704 owl:sameAs Active: {reasoning_state.get('opexSameAsActive')}
-- Total Active SAME_AS Bridges: {reasoning_state.get('totalSameAsEdges')}
-- Total INFERRED_HIGH_RISK Links: {reasoning_state.get('totalInferredRiskEdges')}
+- Total Materialized SAME_AS Edges in Neo4j: {reasoning_state.get('totalSameAsEdges')}
+- INFERRED_HIGH_RISK Edges Materialized in Neo4j: {inferred_risk_materialized} (count={inferred_risk_count}, flaggedHighRiskNodes={reasoning_state.get('flaggedHighRiskNodes')})
 
 INVESTIGATOR QUESTION:
 {query}
@@ -458,16 +476,48 @@ INVESTIGATOR QUESTION:
 LIVE NEO4J MULTI-HOP SUBGRAPH EVIDENCE (GROUND TRUTH):
 {json.dumps(graph_context, indent=2)}
 
-RETRIEVED FATF RED FLAG REGULATIONS (Top-3):
+RETRIEVED PROJECT-DEFINED AML INVESTIGATION INDICATORS (Top-3):
 {_format_regulations_for_prompt(regs)}
 
-STRICT AUDIT REPORTING INSTRUCTIONS:
-1. Respond in clear, authoritative, professional English (AML forensic compliance tone).
-2. Base your answer strictly on the LIVE NEO4J MULTI-HOP SUBGRAPH EVIDENCE and RETRIEVED FATF REGULATIONS above.
-3. For EVERY entity referenced in your answer, ALWAYS write BOTH its full canonical English name AND its node ID in parentheses (for example: `Aegis Holdings Ltd. (SHELL_AEGIS)`, `Valkyrie Advisory Group (SHELL_VALKYRIE)`, `Baltic Star Capital (SHELL_BALTIC_STAR)`, `Victor Chen (ADM_VCHEN)`, `Elena Volkova (PER_VOLKOVA)`). Never list only IDs without full names.
-4. Explicitly include ISO jurisdiction codes (`VGB`, `CYP`, `LVA`), ledger/voucher codes (`GL-9901`), shared Tax IDs, USD amounts, and ontology classes (`OffshoreSecrecyHaven`, `HighRiskJurisdiction`) whenever relevant to the question.
-5. When answering multi-hop, taxonomy, insider collusion, or global pattern aggregation questions, explicitly enumerate every matching entity and hop in the evidence chain and cite applicable FATF indicators (`Indicator R-14.1`, `Indicator R-14.2`, `Indicator R-14.3`).
-6. Keep the response well-structured and concise (2-4 short paragraphs or bullet points).
+STRICT SEMANTIC GROUNDING & REPORTING INSTRUCTIONS (THESE OVERRIDE ANY LOOSER WORDING IN RETRIEVED INDICATOR TEXT):
+1. **Ontology Type Safety**:
+   - `ShellCompany` is a financial entity class.
+   - `OffshoreSecrecyHaven` is a jurisdiction class, and `OffshoreSecrecyHaven` is a subclass of `HighRiskJurisdiction` (`OffshoreSecrecyHaven rdfs:subClassOf HighRiskJurisdiction`).
+   - A `ShellCompany` is linked to a jurisdiction (`Country`) via `REGISTERED_IN`.
+   - A `ShellCompany` registered in a `HighRiskJurisdiction` satisfies the formally defined OWL class condition `HighRiskShellEntity` (`ShellCompany` with `registeredIn some HighRiskJurisdiction`).
+   - **NEVER** classify a `ShellCompany` directly as an `OffshoreSecrecyHaven` or a `HighRiskJurisdiction`.
+   - Clearly distinguish formally defined OWL classes (defined in the ontology) from the selected inference rules actually materialized in Neo4j (`SAME_AS` edges and `INFERRED_HIGH_RISK` edges / `isInferredHighRisk` flags).
+   - ONLY claim that `SAME_AS` or `INFERRED_HIGH_RISK` has been materialized in Neo4j if the `LIVE ONTOLOGY REASONING STATE` and JSON evidence above confirm it. Specifically, if `INFERRED_HIGH_RISK Edges Materialized in Neo4j` is `False` (count=0, `shellFlaggedHighRisk: false`), explicitly state that while the jurisdiction taxonomy (`Country -> OffshoreSecrecyHaven -> HighRiskJurisdiction`) is present in the graph, `INFERRED_HIGH_RISK` edges and `isInferredHighRisk` flags have NOT yet been materialized in Neo4j.
+2. **Synthetic Case Assumptions & AML Indicator Phrasing**:
+   - Explicitly note that classifying `VGB` (British Virgin Islands), `CYP` (Cyprus), and `LVA` (Latvia) as `OffshoreSecrecyHaven` / `HighRiskJurisdiction` is based on **project-defined synthetic case assumptions**, NOT official FATF jurisdiction designations.
+   - `Indicator R-14.1`, `Indicator R-14.2`, and `Indicator R-14.3` are **project-defined AML investigation indicators**, NOT legally binding regulations or official FATF articles.
+   - When supported by the scoped graph evidence, use these exact phrasings:
+     - `Matches Indicator R-14.1` (for resolved dual-account / shared-Tax-ID split-ledger links)
+     - `Evidence supports Indicator R-14.2` (for multi-jurisdiction shell layering registered in synthetic high-risk jurisdictions)
+     - `Potential risk associated with Indicator R-14.3` (for privileged internal account `EXEMPTED_RULE` overrides observed in the scoped chain)
+3. **Evidence-Grounded Conclusions**:
+   - Clearly distinguish: (a) retrieved graph facts, (b) ontology-based inferences, (c) potential investigation findings, and (d) recommended human review.
+   - Do NOT claim that criminal conduct, intent (e.g., "to evade/bypass monitoring thresholds"), or insider collusion/facilitation has been legally proven; describe `EXEMPTED_RULE` entries neutrally as observed administrative rule exemptions indicating potential risk.
+   - When identifying a beneficial owner (e.g., `Elena Volkova (PER_VOLKOVA)`), ALWAYS state explicitly that this identification is **based on the synthetic case graph** (`BENEFICIAL_OWNER_OF`).
+   - Do NOT claim that assets must be frozen or credentials must be revoked under FATF requirements; present any potential freezes, credential reviews, or escalations solely as **recommendations requiring authorized human review**.
+4. **Financial Evidence & No Fabrication**:
+   - Include individual transfer amounts when supported by the retrieved JSON (e.g., initial `PAID_TO` disbursement and each downstream `ROUTED_TO` shell transfer amount).
+   - Do NOT double-count upstream and downstream transfers of the same funds (clearly indicate when downstream shell transfers partition the same upstream disbursement).
+   - Do NOT invent transaction amounts, dates, voucher identifiers, or other metadata not present in the JSON evidence (note that `OPEX-704` carries `ledgerCode: GL-9901` and `ADV-912` carries `voucherCode: VOUCHER-GL-9901`; they share `taxId: CY-884120`).
+5. **Report Metadata**:
+   - Do NOT generate an arbitrary report date; omit any report date header. Only cite actual transaction or exemption timestamps present in the retrieved JSON.
+6. **Strict Chain Scoping (Zero Cross-Chain Contamination)**:
+   - If the question targets a specific entity or chain (such as `OPEX-704`, `Meridian Clearing Hub`, or Chain A), report ONLY entities, transfers, shells, jurisdictions, trusts, UBOs, and insiders connected to that queried chain.
+   - NEVER mention entities, shell companies, or people from unrelated chains (e.g., Chain B / `Valkyrie Nordics Ltd.` / `Marcus Vance`, or Chain C / `Baltic Crest Holdings` / `Soren Lindqvist`) ANYWHERE in the response — not even in Recommended Next Steps — unless the question explicitly asks for a global, cross-chain, or entire-database summary.
+7. **Entity Naming & Concise Live-Demo Structure**:
+   - For EVERY entity referenced, ALWAYS write BOTH its full canonical English name AND its node ID in parentheses (for example: `Aegis Holdings Ltd. (SHELL_AEGIS)`, `Valkyrie Advisory Group (SHELL_VALKYRIE)`, `Baltic Star Capital (SHELL_BALTIC_STAR)`, `Victor Chen (ADM_VCHEN)`, `Elena Volkova (PER_VOLKOVA)`).
+   - Include relevant ISO jurisdiction codes (`VGB`, `CYP`, `LVA`), ledger/voucher codes (`GL-9901`, `VOUCHER-GL-9901`), shared Tax IDs, USD amounts, and ontology class names (`OffshoreSecrecyHaven`, `HighRiskJurisdiction`, `HighRiskShellEntity`) whenever supported by the scoped evidence.
+   - Keep the report concise, clear, and suitable for a live demonstration, organized into these 5 sections:
+     1. **Investigation Status**
+     2. **Verified Graph Facts**
+     3. **Discovered Relationships**
+     4. **Supported AML Indicators**
+     5. **Missing Evidence & Recommended Next Steps**
 """
     resp = client.models.generate_content(
         model=settings.gemini_chat_model,
@@ -528,30 +578,29 @@ def generate_conviction_report(
             [],
         )
 
-    prompt = f"""You are ARGUS Autonomous AML Forensic Agent. You have just completed an ontology-guided graph scan across the selected scope of the PROJECT_BLACKBOX Knowledge Graph using Cypher-materialized `owl:hasKey(hasTaxId)` entity resolution and `rdfs:subClassOf` HighRiskJurisdiction subsumption.
+    prompt = f"""You are ARGUS Autonomous AML Investigation Agent. You have just completed an ontology-guided graph scan across the selected scope of the synthetic PROJECT_BLACKBOX Knowledge Graph using Cypher-materialized `owl:hasKey(hasTaxId)` entity resolution (`SAME_AS`) and `rdfs:subClassOf` jurisdiction subsumption (`INFERRED_HIGH_RISK`).
 
 SCAN SCOPE SUMMARY (GROUND TRUTH — DO NOT INVENT ANY OTHER CHAINS, ENTITIES, OR AMOUNTS):
 - Detected Networks Count: {chain_count}
 - Scanned Chain IDs: {chains_label}
-- Verified Total Laundered Volume: ${total_laundered_usd:,.2f} USD
-- Verified Ultimate Beneficial Owners (UBOs) in Scope: {ubos_label}
+- Verified Total Routed Volume in Scope (non-double-counted upstream disbursements): ${total_laundered_usd:,.2f} USD
+- Beneficial Owners Identified in Synthetic Case Graph: {ubos_label}
 
-DISCOVERED PARALLEL LAUNDERING NETWORKS:
+DISCOVERED PARALLEL NETWORKS:
 {json.dumps(waves_summary, indent=2)}
 
 INSIDER COMPLIANCE OVERRIDE EVIDENCE IN SCANNED SCOPE:
 {json.dumps(insider_summary, indent=2)}
 
-APPLICABLE PROJECT-DEFINED AML RED FLAG INDICATORS (REFERENCING FATF RECOMMENDATIONS):
+RETRIEVED PROJECT-DEFINED AML INVESTIGATION INDICATORS:
 {_format_regulations_for_prompt(regs)}
 
-STRICT REPORTING TASK:
-Produce a formal, authoritative English **Multi-Network AML Conviction & Referral Report** strictly grounded in the JSON evidence above:
-1. **Executive Verdict**: Summarize ONLY the {chain_count} detected network(s) ({chains_label}) totaling **${total_laundered_usd:,.2f} USD**, naming ONLY the UBO(s) present in the evidence above ({ubos_label}). Do NOT mention any chains, entities, UBOs, or dollar totals that are not in the JSON payload.
-2. **Typology & Regulatory Violations**: Map ONLY the actually observed findings to the applicable indicators (`Indicator R-14.1` for shared-Tax-ID split-ledger accounts observed in `waves_summary`, `Indicator R-14.2` for offshore shell jurisdictions observed in `waves_summary`, and `Indicator R-14.3` ONLY if `INSIDER COMPLIANCE OVERRIDE EVIDENCE` is non-empty).
-3. **Recommended Enforcement Actions**: Recommend targeted asset freezes and referrals strictly for the shell companies, trusts, UBOs, and insiders (if any) present in the evidence above.
-
-Keep the report crisp, structured, and ready for executive briefing.
+STRICT SEMANTIC GROUNDING & REPORTING TASK:
+Produce a concise, structured English **Multi-Network AML Investigation Summary** strictly grounded in the JSON evidence above. Do NOT generate an arbitrary report date.
+1. **Investigation Status & Scope Summary**: Summarize ONLY the {chain_count} detected network(s) ({chains_label}) totaling **${total_laundered_usd:,.2f} USD** (without double-counting upstream and downstream transfers of the same funds), naming ONLY the beneficial owner(s) present in the synthetic case graph above ({ubos_label}). Do NOT mention any chains, entities, UBOs, or amounts not in the JSON payload.
+2. **Ontology Type Safety & Synthetic Assumptions**: Distinguish `ShellCompany` entities from `Jurisdiction` classes (`VGB`, `CYP`, `LVA` are classified as `OffshoreSecrecyHaven` ⊑ `HighRiskJurisdiction` under project-defined synthetic case assumptions, NOT official FATF designations). Never classify a shell company directly as a jurisdiction; shell companies registered in a `HighRiskJurisdiction` satisfy the `HighRiskShellEntity` class condition.
+3. **Supported AML Indicators**: Treat `Indicator R-14.1`, `Indicator R-14.2`, and `Indicator R-14.3` as project-defined AML investigation indicators (not legally binding regulations or official FATF articles). Map ONLY observed findings using: `Matches Indicator R-14.1`, `Evidence supports Indicator R-14.2`, and `Potential risk associated with Indicator R-14.3` (ONLY if `INSIDER COMPLIANCE OVERRIDE EVIDENCE` is non-empty).
+4. **Recommended Human Review**: Do NOT claim criminal conduct, intent, or insider collusion is legally proven, and do NOT claim assets must be frozen or credentials revoked under FATF requirements. Present any account review, hold/freeze evaluation, credential review, or escalation strictly as recommendations requiring authorized human review.
 """
     client = get_genai_client()
     resp = client.models.generate_content(
