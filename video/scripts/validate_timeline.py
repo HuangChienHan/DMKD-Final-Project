@@ -7,6 +7,12 @@ def probe(path):
  return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(path)]))['streams']
 from check_edl import check
 check()
+rubric=json.load(open('src/config/rubric.json'))
+shots=json.load(open('src/config/demo-edl.json'))['shots']
+assert sorted(s for group in rubric['demo'] for s in group['shots'])==sorted(s['id'] for s in shots)
+assert set(rubric['slides'])=={r['id'] for r in rows if not r['demo']}
+for label in [*rubric['slides'].values(),rubric['team'],*(g['label'] for g in rubric['demo'])]:
+ assert label and not re.search(r'%|pts?\b|points?\b|分數|佔比',label,re.I),label
 pos=0
 media={}
 report=['# ARGUS 素材與補錄表','S01 已擷取 P1–14。P4–12 採用 docs/presentation_assets 修訂原圖。S02 使用 ontology/protege_evidence 的 02、03、08。GitHub QR 來源 fig12a。','S03 使用 Test D 錄影第 7、12 秒的定格。S04–08 已使用兩段實錄與五張文件，差異及補錄項目見 DEMO.md。','D03、D07 均使用實錄中的同一個 Scene Quick Query。','S09 每段配音放 public/voiceover/ID.wav，配樂 public/music/ID.wav，選用音效 public/audio/ID.wav。以下路徑均相對 public。']

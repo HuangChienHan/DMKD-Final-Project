@@ -80,3 +80,9 @@ ffmpeg -i src/screen*/*2.29.54.mov -vf fps=30 -frames:v 390 -an -c:v libx264 -cr
 ## 原始錄影
 
 三支 MOV 原始錄影由 Git LFS 管理。重新裁切前請安裝 Git LFS 並執行 `git lfs pull`。Studio 預覽使用已裁切的 public 素材。
+
+## 右上角評分項目
+
+[src/config/rubric.json](src/config/rubric.json) 對照[課程評分標準](https://hackmd.io/@lydia-hmlin/ByDG2XTymg)與簡報各頁的英文短標。Rubric 編號表示項次，Bonus 表示對應選做內容，未列配分。開場、團隊及 Demo 參照第七項影片結構，大綱對應第六項報告結構。Demo 依 EDL 鏡頭切換技術項目，證據 ID、後製和合成說明保留在左側標題旁。
+
+新增場景或鏡頭時要同步更新對照表。執行 `npm run check` 檢查覆蓋範圍，渲染後以 `.venv/bin/python scripts/rubric_review.py` 產生 `output/rubric-review.jpg`。

@@ -108,3 +108,22 @@
   font-size: 34px;
   color: #c0d3df;
 }
+
+.rubric-label {
+  margin-left: auto;
+  flex: none;
+  white-space: nowrap;
+  font: 600 24px/32px Arial, sans-serif;
+  letter-spacing: 0.45px;
+  color: #ffd394;
+  background: rgba(255, 188, 83, 0.09);
+  border: 1px solid rgba(255, 188, 83, 0.38);
+  border-radius: 9px;
+  padding: 5px 16px;
+}
+.source-note {
+  white-space: nowrap;
+  color: #afc6d7;
+  font: 500 19px/26px Arial, sans-serif;
+  letter-spacing: 0.6px;
+}

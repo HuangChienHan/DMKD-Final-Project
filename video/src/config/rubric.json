@@ -1,0 +1,52 @@
+{
+  "source": "https://hackmd.io/@lydia-hmlin/ByDG2XTymg",
+  "slides": {
+    "M01": "Rubric 07 — Project Introduction",
+    "M02": "Rubric 06 — Presentation Structure",
+    "M03": "Rubric 01 — Problem Definition",
+    "M04": "Rubric 01 — Contributions",
+    "M05": "Rubric 01 — Dataset",
+    "M06": "Rubric 02 — Ontology Modeling",
+    "M07": "Rubric 02 + Bonus — Formal Reasoning",
+    "M08": "Rubric 03 — Knowledge Graph Construction",
+    "M09": "Rubric 03 — GraphRAG Implementation",
+    "M10": "Rubric 04 + Bonus — RAG Benchmark",
+    "M11": "Rubric 04 — Retrieval Comparison",
+    "M12": "Rubric 05 — Graph ML",
+    "M13": "References + Bonus — GitHub / iStaging"
+  },
+  "team": "Rubric 07 — Team Introduction",
+  "demo": [
+    {
+      "label": "Rubric 07 + Bonus — iStaging VR",
+      "shots": [
+        "S01",
+        "S02",
+        "S05",
+        "S07",
+        "S09",
+        "S11",
+        "S14",
+        "S16",
+        "S18",
+        "S20",
+        "S22"
+      ]
+    },
+    {
+      "label": "Rubric 07 + Bonus — VR Evidence",
+      "shots": ["S06", "S10", "S15", "S19", "S21"]
+    },
+    {
+      "label": "Rubric 03 + Bonus — KG Visualization",
+      "shots": ["S03", "S23", "S24"]
+    },
+    { "label": "Rubric 03 — GraphRAG Query", "shots": ["S04", "S12", "S13"] },
+    {
+      "label": "Rubric 02 + Bonus — Formal Reasoning",
+      "shots": ["S08", "S17"]
+    },
+    { "label": "Rubric 05 — Graph ML", "shots": ["S25", "S26"] },
+    { "label": "Rubric 07 — System Demo", "shots": ["S27"] }
+  ]
+}

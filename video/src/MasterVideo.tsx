@@ -1,3 +1,4 @@
+import { RubricLabel } from "./RubricLabel";
 import { TestD } from "./DemoStory";
 import { DemoStory } from "./DemoStory";
 import edl from "./config/demo-edl.json";
@@ -398,16 +399,8 @@ export function SlideScene({ s }: { s: Scene }) {
         <div style={{ fontSize: 40, fontWeight: 700 }}>
           {hero ? "Investigation OS" : title}
         </div>
-        <span
-          className="mono"
-          style={{ marginLeft: "auto", color: gold, fontSize: 21 }}
-        >
-          {hero
-            ? s.id + "   /   PROJECT BLACKBOX"
-            : k.outline || k.members
-              ? "PROJECT BLACKBOX"
-              : k.label}
-        </span>
+        {s.id === "M11" && <span className="source-note">{k.label}</span>}
+        <RubricLabel id={s.id} team={Boolean(k.members)} />
       </div>
       <SceneTransition>
         {s.id === "M11" ? (

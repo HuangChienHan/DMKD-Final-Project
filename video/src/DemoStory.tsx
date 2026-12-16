@@ -1,3 +1,4 @@
+import { RubricLabel } from "./RubricLabel";
 import {
   Freeze,
   AbsoluteFill,
@@ -339,28 +340,23 @@ function Compare({ shot }: Props) {
   );
 }
 function ShotView({ shot }: Props) {
+  const sourceNote = shot.image
+    ? "EVIDENCE  /  " + shot.evidenceId
+    : shot.annotation
+      ? "EDITORIAL  /  " + shot.annotation
+      : shot.compare
+        ? "RECORDED EXCERPTS"
+        : shot.portal
+          ? "COMPOSITE  /  iStaging + ARGUS"
+          : null;
   return (
     <AbsoluteFill className="stage">
       <div className="grid" />
       <div className="head" style={{ top: 20, fontSize: 32, fontWeight: 600 }}>
         <span className="mono">◈ ARGUS</span>
         {shot.title}
-        <span
-          className="mono"
-          style={{ marginLeft: "auto", color: "#ffbc53", fontSize: 20 }}
-        >
-          {shot.image
-            ? "EVIDENCE  /  " + shot.evidenceId
-            : shot.annotation
-              ? "EDITORIAL  /  " + shot.annotation
-              : shot.compare
-                ? "RECORDED EXCERPTS"
-                : shot.portal
-                  ? "COMPOSITE  /  iStaging + ARGUS"
-                  : shot.mode === "ImmersiveView"
-                    ? "iStaging"
-                    : "PROJECT BLACKBOX"}
-        </span>
+        {sourceNote && <span className="source-note">{sourceNote}</span>}
+        <RubricLabel id={shot.id} />
       </div>
       {shot.image ? (
         <EvidenceView shot={shot} />
