@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="756.72pt" height="352.8pt" viewBox="0 0 756.72 352.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-15T15:51:09.675462</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 352.8 
+L 756.72 352.8 
+L 756.72 0 
+L 0 0 
+L 0 352.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.168 94.3488 
+L 358.272 94.3488 
+Q 367.2 94.3488 367.2 85.4784 
+L 367.2 30.0384 
+Q 367.2 21.168 358.272 21.168 
+L 30.168 21.168 
+Q 21.24 21.168 21.24 30.0384 
+L 21.24 85.4784 
+Q 21.24 94.3488 30.168 94.3488 
+z
+" clip-path="url(#pdd81635858)" style="fill: #ffffff; stroke: #1e293b; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 398.448 94.3488 
+L 726.552 94.3488 
+Q 735.48 94.3488 735.48 85.4784 
+L 735.48 30.0384 
+Q 735.48 21.168 726.552 21.168 
+L 398.448 21.168 
+Q 389.52 21.168 389.52 30.0384 
+L 389.52 85.4784 
+Q 389.52 94.3488 398.448 94.3488 
+z
+" clip-path="url(#pdd81635858)" style="fill: #fef3c7; stroke: #d97706; stroke-width: 2.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 29.61 176.4 
+L 358.83 176.4 
+Q 367.2 176.4 367.2 168.084 
+L 367.2 115.9704 
+Q 367.2 107.6544 358.83 107.6544 
+L 29.61 107.6544 
+Q 21.24 107.6544 21.24 115.9704 
+L 21.24 168.084 
+Q 21.24 176.4 29.61 176.4 
+z
+" clip-path="url(#pdd81635858)" style="fill: #ffe4e6; stroke: #e11d48; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 397.89 176.4 
+L 727.11 176.4 
+Q 735.48 176.4 735.48 168.084 
+L 735.48 115.9704 
+Q 735.48 107.6544 727.11 107.6544 
+L 397.89 107.6544 
+Q 389.52 107.6544 389.52 115.9704 
+L 389.52 168.084 
+Q 389.52 176.4 397.89 176.4 
+z
+" clip-path="url(#pdd81635858)" style="fill: #ffe4e6; stroke: #e11d48; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 29.052 331.632 
+L 727.668 331.632 
+Q 735.48 331.632 735.48 323.8704 
+L 735.48 197.4672 
+Q 735.48 189.7056 727.668 189.7056 
+L 29.052 189.7056 
+Q 21.24 189.7056 21.24 197.4672 
+L 21.24 323.8704 
+Q 21.24 331.632 29.052 331.632 
+z
+" clip-path="url(#pdd81635858)" style="fill: #ffffff; stroke: #94a3b8; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 22.356 239.0472 
+L 734.364 239.0472 
+L 734.364 217.98 
+L 22.356 217.98 
+z
+" clip-path="url(#pdd81635858)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 22.356 261.2232 
+L 734.364 261.2232 
+L 734.364 240.156 
+L 22.356 240.156 
+z
+" clip-path="url(#pdd81635858)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 22.356 283.3992 
+L 734.364 283.3992 
+L 734.364 262.332 
+L 22.356 262.332 
+z
+" clip-path="url(#pdd81635858)" style="fill: #fef3c7"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 22.356 305.5752 
+L 734.364 305.5752 
+L 734.364 284.508 
+L 22.356 284.508 
+z
+" clip-path="url(#pdd81635858)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 22.356 327.7512 
+L 734.364 327.7512 
+L 734.364 306.684 
+L 22.356 306.684 
+z
+" clip-path="url(#pdd81635858)" style="fill: #fef3c7"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 260.622 79.9344 
+L 346.554 79.9344 
+Q 352.692 79.9344 352.692 73.836 
+L 352.692 54.9864 
+Q 352.692 48.888 346.554 48.888 
+L 260.622 48.888 
+Q 254.484 48.888 254.484 54.9864 
+L 254.484 73.836 
+Q 254.484 79.9344 260.622 79.9344 
+z
+" clip-path="url(#pdd81635858)" style="fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 608.814 79.9344 
+L 714.834 79.9344 
+Q 720.972 79.9344 720.972 73.836 
+L 720.972 54.9864 
+Q 720.972 48.888 714.834 48.888 
+L 608.814 48.888 
+Q 602.676 48.888 602.676 54.9864 
+L 602.676 73.836 
+Q 602.676 79.9344 608.814 79.9344 
+z
+" clip-path="url(#pdd81635858)" style="fill: #f59e0b; stroke: #d97706; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 24.588 216.3168 
+L 732.132 216.3168 
+Q 735.48 216.3168 735.48 212.9904 
+L 735.48 193.032 
+Q 735.48 189.7056 732.132 189.7056 
+L 24.588 189.7056 
+Q 21.24 189.7056 21.24 193.032 
+L 21.24 212.9904 
+Q 21.24 216.3168 24.588 216.3168 
+z
+" clip-path="url(#pdd81635858)" style="fill: #1e293b; stroke: #1e293b; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #64748b" x="37.98" y="43.972972" transform="rotate(-0 37.98 43.972972)">OVERALL RECALL  (Q1–Q5)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 26px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #1e293b" x="37.98" y="78.901316" transform="rotate(-0 37.98 78.901316)">85%  →  100%</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #92400e" x="303.588" y="68.293036" transform="rotate(-0 303.588 68.293036)">+15.0 pp</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #92400e" x="406.26" y="43.97308" transform="rotate(-0 406.26 43.97308)">STRICT CONTAMINATION-FREE PASS RATE</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 26px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #1e293b" x="406.26" y="78.901316" transform="rotate(-0 406.26 78.901316)">3/5  →  5/5</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #ffffff" x="661.824" y="68.034247" transform="rotate(-0 661.824 68.034247)">60% → 100%</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #9f1239" x="37.98" y="128.190016" transform="rotate(-0 37.98 128.190016)">Q3 CROSS-CHAIN ERRORS  (Flat RAG → GraphRAG)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 24px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #e11d48" x="37.98" y="161.543737" transform="rotate(-0 37.98 161.543737)">2  →  0</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; fill: #1e293b" transform="translate(146.79 153.046076)">Flat RAG leaked Chain B &amp; C shells</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; fill: #1e293b" transform="translate(146.79 164.060617)">despite 100% keyword recall</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #9f1239" x="406.26" y="128.190016" transform="rotate(-0 406.26 128.190016)">Q5 GLOBAL AGGREGATION RECALL  (Flat RAG → GraphRAG)</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 24px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #e11d48" x="406.26" y="161.543737" transform="rotate(-0 406.26 161.543737)">25%  →  100%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; fill: #1e293b" transform="translate(587.61 153.079709)">1/4 vs. 4/4 items</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; fill: #1e293b" transform="translate(587.61 163.996633)">Top-5 chunk ceiling</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #ffffff" x="50.256" y="205.85788" transform="rotate(-0 50.256 205.85788)">ID</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #ffffff" x="191.43" y="205.857772" transform="rotate(-0 191.43 205.857772)">Question Type</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #ffffff" x="378.36" y="205.85788" transform="rotate(-0 378.36 205.85788)">Flat RAG</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #ffffff" x="492.75" y="205.85788" transform="rotate(-0 492.75 205.85788)">GraphRAG</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #ffffff" x="635.04" y="205.85788" transform="rotate(-0 635.04 205.85788)">Strict Result</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="50.256" y="231.36028" transform="rotate(-0 50.256 231.36028)">Q1</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #1e293b" x="88.2" y="231.230783" transform="rotate(-0 88.2 231.230783)">Single-hop Fact Retrieval</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="378.36" y="231.308416" transform="rotate(-0 378.36 231.308416)">100% (4/4)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="492.75" y="231.308416" transform="rotate(-0 492.75 231.308416)">100% (4/4)</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #64748b" x="635.04" y="231.308416" transform="rotate(-0 635.04 231.308416)">Tie (Pass)</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="50.256" y="253.53628" transform="rotate(-0 50.256 253.53628)">Q2</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #1e293b" x="88.2" y="253.406783" transform="rotate(-0 88.2 253.406783)">Multi-hop Entity Resolution (owl:sameAs)</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="378.36" y="253.484416" transform="rotate(-0 378.36 253.484416)">100% (4/4)</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="492.75" y="253.484416" transform="rotate(-0 492.75 253.484416)">100% (4/4)</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #64748b" x="635.04" y="253.484416" transform="rotate(-0 635.04 253.484416)">Tie (Pass)</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="50.256" y="275.71228" transform="rotate(-0 50.256 275.71228)">Q3</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #1e293b" x="88.2" y="275.582783" transform="rotate(-0 88.2 275.582783)">Multi-hop Taxonomy (rdfs:subClassOf)</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #e11d48" x="378.36" y="275.660416" transform="rotate(-0 378.36 275.660416)">100%* (+2 FP)</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #b45309" x="492.75" y="275.660416" transform="rotate(-0 492.75 275.660416)">100% (6/6)</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #92400e" x="635.04" y="275.660522" transform="rotate(-0 635.04 275.660522)">GraphRAG Wins</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="50.256" y="297.88828" transform="rotate(-0 50.256 297.88828)">Q4</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #1e293b" x="88.2" y="297.758885" transform="rotate(-0 88.2 297.758885)">6-hop Insider Collusion Attribution</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="378.36" y="297.836416" transform="rotate(-0 378.36 297.836416)">100% (4/4)</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="492.75" y="297.836416" transform="rotate(-0 492.75 297.836416)">100% (4/4)</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #64748b" x="635.04" y="297.836416" transform="rotate(-0 635.04 297.836416)">Tie (Pass)</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #1e293b" x="50.256" y="320.06428" transform="rotate(-0 50.256 320.06428)">Q5</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: start; fill: #1e293b" x="88.2" y="319.934783" transform="rotate(-0 88.2 319.934783)">Global Pattern Aggregation (3 Chains)</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #e11d48" x="378.36" y="320.012416" transform="rotate(-0 378.36 320.012416)">25% (1/4)</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #b45309" x="492.75" y="320.012416" transform="rotate(-0 492.75 320.012416)">100% (4/4)</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'Arial', 'DejaVu Sans', 'Helvetica Neue', sans-serif; text-anchor: middle; fill: #92400e" x="635.04" y="320.012522" transform="rotate(-0 635.04 320.012522)">GraphRAG Wins</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdd81635858">
+   <rect x="10.08" y="10.08" width="736.56" height="332.64"/>
+  </clipPath>
+ </defs>
+</svg>
